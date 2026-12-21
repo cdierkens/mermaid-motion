@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/plans/2026-12-21-accessible-inline-svg-names.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "plan-ticket-fit",
+      "status": "pass",
+      "evidence": "Ticket #2 asks for explicit accessible naming through core, render, and remark, preserving role=img and aria-roledescription, unchanged default output, no added client JavaScript or browser/JSDOM dependencies, tests for load and scroll modes, README documentation, pnpm check, both consumer builds, and an API shape that does not create duplicate label references for repeated diagram ids. The plan covers each: title option across the three entry points, native title/aria-labelledby pattern, no-option preservation, zero new dependencies, unit tests and README updates, pnpm check, pack-install smoke, consumer builds, and human-approved title-only API over ariaLabel. The repeated direct-render gap is tracked under plan-evidence, plan-behavior-paths, and plan-verification."
+    },
+    {
+      "id": "plan-approach",
+      "status": "pass",
+      "evidence": "The approach chooses one explicit title option matching Mermaid 13's native title/aria-labelledby output, implements it in animateMermaidSvg before serialization, passes it through existing option spreads, and keeps native accTitle/accDescr for per-diagram Markdown labels. It is grounded in src/options.ts, src/animate.ts, src/render.ts, and src/remark.ts, states tradeoffs including direct aria-label control, root-id-derived title ids, and idless fallback, and records rejected alternatives."
+    },
+    {
+      "id": "plan-evidence",
+      "status": "fail",
+      "evidence": "Ran pnpm check on HEAD 4f447ca: typecheck, 16 tests in 2 files, tsdown build, and Prettier pass; verified Mermaid 13 flowchart output has role=img and aria-roledescription=flowchart with no title or aria-label, and accTitle/accDescr lines inside the diagram emit native title, aria-labelledby, desc, and aria-describedby. Fail on F1: several cited line ranges run past end of file and baseline test counts are wrong (src/options.ts has 83 lines not 96, src/render.ts has 34 not 39, src/remark.ts has 58 not 61, test/animate.test.ts has 206 not 200 and 12 tests not 11, test/remark.test.ts has 89 not 98 and 4 tests not 3, and 11+3 does not equal the stated total 16). Fail on F2: the claim that title ids derive uniquely through normal entry points is false for repeated direct renderMermaidMotion calls with identical source and default id."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Plan records human decisions for the single title option, native accTitle/accDescr with no fence meta, explicit option override and no-option preservation, and description options out of scope. Agent decisions are recorded for trim/RangeError validation, root-id-derived title ids, description preservation with removal of competing naming attributes, and the already-animated early return. Idless aria-label fallback appears in the behavior model and tradeoffs rather than the agent-decision list, but it is visible rather than hidden, and rejected alternatives are recorded."
+    },
+    {
+      "id": "plan-human-decisions",
+      "status": "pass",
+      "evidence": "Four settled human decisions from planning round 1 on 2026-12-21 are recorded with reasons and resolve the discovery open questions about title versus ariaLabel, fence meta versus native syntax, precedence, and description scope. No product, scope, or hard-to-reverse tradeoff is silently assumed. Assumption: the recorded human decisions are the authoritative settled input because no separate grilling transcript is stored in the repository."
+    },
+    {
+      "id": "plan-behavior-paths",
+      "status": "fail",
+      "evidence": "The plan specifies no-option preservation, explicit override, escaping, whitespace/non-string validation, load/scroll modes, already-animated early return, and remark unique ids. Fail on F2: repeated direct renderMermaidMotion calls with the same source and no explicit id share the default mm-<sha256 prefix> id, producing duplicate root ids and therefore duplicate title ids and aria-labelledby references, which the plan omits. Fail on F3: title insertion order relative to the injected style element is unspecified and conflicts with the stated first-root-child requirement. Fail on F5: the idless fallback says to add a title without id only if needed and does not define handling of existing title children, making that path untestable as written."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "The single slice is a vertical outcome spanning options, animate, render/remark pass-through, tests, and README with observable user value for library and Markdown users. It can be verified independently through pnpm check, built-dist smoke, pack-install, consumer builds, and manual accessibility-tree inspection, and has no impossible ordering dependencies."
+    },
+    {
+      "id": "plan-verification",
+      "status": "fail",
+      "evidence": "Verification includes pnpm check, built dist smoke checks, pnpm pack plus clean install, consumer baseline builds, and manual Chrome accessibility-tree and reduced-motion checks, and unit test acceptance covers core/render/remark titles, override, escaping, validation, load/scroll, and repeated remark diagrams. Fail on F4: consumer commands use ../dierkens.dev and ../skills from this repo, which do not exist; actual checkouts are ../../dierkens.dev (workspace package @dierkens.dev/dierkens.dev) and ../../skills (dierkens-agent-skills, script docs:build). Fail on F2: no acceptance or test covers two direct renderMermaidMotion calls, including identical source with default id or distinct explicit ids. Fail on F3: no assertion fixes whether title or style is the first root child."
+    },
+    {
+      "id": "plan-risk",
+      "status": "fail",
+      "evidence": "The plan records duplicate title ids, accessible-name computation, description loss, escaping, scope creep, and already-animated SVGs, with rollback by reverting the slice commit and explicit stop conditions. Fail on F2: the duplicate title id risk and mitigation only mention callers reusing an explicit root id and claim remark and render title ids are unique, understating the identical-source default-id collision in direct renderMermaidMotion calls. Fail on F3: the markup ordering risk between title and injected style is unstated."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "README updates cover adding title to the options table, remark section guidance for Mermaid accTitle/accDescr per-diagram labels and title override behavior, and a direct title example. The plan justifies no glossary terms or ADRs because changes are reversible library API and markup without a new architecture boundary, and no GLOSSARY.md or docs/adr exists. Documentation should show valid Mermaid 13 placement inside diagram source because frontmatter accTitle is ignored and accTitle before the diagram type errors."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-21. The plan is a new dated file under docs/plans, no earlier dated record was rewritten, the existing discovery challenge reports are unchanged, and no em dashes appear in prose. During this challenge only this round-1 report was created; the plan, code, docs, and consumer repos were not edited."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-21-accessible-inline-svg-names.md Repo facts lines 97-101. Trigger: cited ranges and test counts do not match current files: resolveOptions is cited as src/options.ts:69-96 but the file is 83 lines (function at 69-83), src/render.ts is cited as 4-39 but is 34 lines, src/remark.ts is cited as 8-61 but is 58 lines, test/animate.test.ts is cited as 35-200 and 11 tests but is 206 lines and has 12 tests, test/remark.test.ts is cited as 9-98 and 3 tests but is 89 lines and has 4 tests, and 11+3 does not add up to the stated total 16. Consequence: citations do not resolve to the cited facts, weakening traceability and causing reviewer or implementer confusion about baseline coverage. Fix direction: update each line range and count to the actual files or cite paths without brittle ranges, and reconcile the baseline summary to 12 animate tests plus 4 remark tests equals 16.",
+      "evidence": "wc -l: src/options.ts 83, src/render.ts 34, src/remark.ts 58, test/animate.test.ts 206, test/remark.test.ts 89. Vitest output on HEAD 4f447ca: 16 passed (16) across 2 files; test/animate.test.ts has 6 it cases plus it.each with 3 cases plus 3 it cases (12), test/remark.test.ts has 4 it cases.",
+      "location": "docs/plans/2026-12-21-accessible-inline-svg-names.md lines 97-101"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: docs/plans/2026-12-21-accessible-inline-svg-names.md repeated diagrams at line 50, tradeoff at line 63, acceptance at line 114, and risk at line 127. Trigger: the plan says title ids derive uniquely through normal entry points and blames duplicate ids only on callers repeating an explicit root id, but renderMermaidMotion defaults id to mm-${sha256(source).slice(0,12)}, so two direct renders of identical source receive the same root id and would receive the same ${rootId}-title id and duplicate aria-labelledby references. Consequence: the ticket constraint and done criterion that repeated diagram ids not create duplicate label references is unverified and false for a documented direct entry point, and acceptance only tests repeated remark diagrams. Fix direction: acknowledge same-source default-id collisions alongside explicit id collisions in repeated diagrams, risk, and tradeoffs; require or document distinct explicit ids for repeated direct renders and test both distinct explicit ids and the default-id collision behavior, or adjust the API shape or fallback so duplicate root ids cannot create duplicate label references.",
+      "evidence": "src/render.ts:14-16 defaultMermaidId returns mm-<sha256 prefix>; src/render.ts:32 renders with id ?? defaultMermaidId(source); src/remark.ts:31 assigns ${idPrefix}-${index}; artifact lines 50, 63, 114, 127; ticket #2 constraint Choose the API shape so repeated diagram ids do not create duplicate label references and plan done criteria line 17.",
+      "location": "docs/plans/2026-12-21-accessible-inline-svg-names.md lines 50, 63, 114, 127"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Location: docs/plans/2026-12-21-accessible-inline-svg-names.md behavior model line 47, slice behavior line 114, and docs line 121. Trigger: the plan requires the replacement title to be the first root child, but animateMermaidSvg currently inserts the style element with root.children.unshift(style) at src/animate.ts:565-567, and the plan never states whether title insertion happens before or after that style insertion or what final child order tests should assert. Consequence: a natural implementation inserts the title before the style unshift, leaving style first and title second, contradicting the plan's first-root-child requirement; placing it after could change style precedence or ordering, and no acceptance test catches either result. Fix direction: specify the exact final root child order, for example title first followed by style or the reverse with justification, and add assertions for title position, title content, and presence of the style element.",
+      "evidence": "src/animate.ts:565-569 rootStyle then style unshift then serialize; artifact line 47 says replace existing title elements with one title as the first root child; line 114 acceptance only says emits escaped title and aria-labelledby; Mermaid native output places title before nodes, and current animateMermaidSvg moves style ahead of it.",
+      "location": "docs/plans/2026-12-21-accessible-inline-svg-names.md lines 47, 114"
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "summary": "Location: docs/plans/2026-12-21-accessible-inline-svg-names.md slice verification line 119. Trigger: verification says to run pnpm --filter @dierkens.dev/dierkens.dev build in ../dierkens.dev and pnpm docs:build in ../skills, but from the mermaid-motion repo root those relative paths do not exist. Consequence: the planned consumer baseline and done criterion that both current consumer builds are verified cannot run as written and will cause immediate rework or skipped verification. Fix direction: state correct paths or explicitly name checkout locations, using ../../dierkens.dev and ../../skills relative to this repo, and confirm the dierkens.dev workspace filter command and skills docs:build script from those roots.",
+      "evidence": "From /Users/chris/Code/Personal/opensource/mermaid-motion, ls ../dierkens.dev ../skills reports no such file. Actual checkouts exist at /Users/chris/Code/Personal/dierkens.dev (apps/dierkens.dev package name @dierkens.dev/dierkens.dev, build astro build) and /Users/chris/Code/Personal/skills (package dierkens-agent-skills, docs:build script).",
+      "location": "docs/plans/2026-12-21-accessible-inline-svg-names.md line 119"
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "summary": "Location: docs/plans/2026-12-21-accessible-inline-svg-names.md root lacks id path at lines 48, 65, and 114. Trigger: for an idless root the plan says to set aria-label and remove competing aria-label/aria-labelledby and not add an id-bound title, then says to add a title without id only if needed without defining when it is needed, and it does not state whether existing title children are preserved, replaced, or removed in the idless case (the id case explicitly replaces them). Consequence: implementers and tests can produce different markup for idless input and the acceptance criterion idless root uses aria-label does not pin the exact output. Fix direction: define the exact idless-root transformation, including whether no title element is emitted, and specify what happens to existing title children and competing naming attributes, then add a test asserting the exact markup.",
+      "evidence": "Artifact lines 48, 65, 114; id-present path at line 47 specifies replacing all existing title elements, while line 48 only addresses aria-label/aria-labelledby removal and conditional title addition.",
+      "location": "docs/plans/2026-12-21-accessible-inline-svg-names.md lines 48, 65, 114"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The plan's recorded human decisions from planning round 1 on 2026-12-21 are the authoritative settled human input because no separate grilling transcript or ticket comment records them.",
+      "impact": "medium",
+      "validation": "Confirm the recorded decisions with the human plan approver before spec."
+    },
+    {
+      "text": "The local checkouts at /Users/chris/Code/Personal/dierkens.dev and /Users/chris/Code/Personal/skills represent the two current consumers, with dierkens.dev currently containing unrelated uncommitted changes from other work.",
+      "impact": "low",
+      "validation": "Run consumer builds against clean checkouts after the plan is approved."
+    },
+    {
+      "text": "The baseline at HEAD 4f447ca is representative for this plan review; pnpm check passes with 16 tests and the plan file is the only new artifact in this repository besides this report.",
+      "impact": "low",
+      "validation": "Re-run pnpm check and verify clean state before implementation and release."
+    },
+    {
+      "text": "Manual Chrome accessibility-tree and reduced-motion verification was not run this round; it remains a planned implementation QA step.",
+      "impact": "medium",
+      "validation": "Perform the planned accessibility-tree and reduced-motion checks during implementation and validation."
+    }
+  ],
+  "openQuestions": [
+    "For repeated direct renderMermaidMotion calls with identical source and no explicit id, should the plan rely on documenting distinct explicit ids, or should the API shape avoid duplicate title ids and label references when root ids collide?",
+    "For an idless root SVG, should the exact output be aria-label only with existing title elements removed, or should a title without id be emitted in some defined case?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Verified the plan in full against ticket #2, the discovery and its round-3 pass report, repository HEAD 4f447ca, source and test files, both consumer checkouts, and Mermaid 13 generated SVG. Ran pnpm check and confirmed 16 passing tests, reproduced Mermaid native title and description output, confirmed dom-serializer XML escaping, and checked consumer paths. Open issues are F1 stale citations and counts, F2 repeated direct-render default-id collisions, F3 title versus style child order, F4 invalid consumer verification paths, and F5 underspecified idless fallback. No required audit is missing for plan review; manual browser accessibility-tree verification is deferred to implementation QA and external consumer builds were not run this round. Confidence would rise by fixing the citations and counts, specifying repeated direct-render id behavior and title child order, correcting consumer commands, and defining the idless output. No documented calibration exists for this skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "The plan needs revision for five supported findings before plan approval.",
+      "Confidence 74 is below the default 80 progression threshold.",
+      "Open questions remain on repeated direct-render id collisions and exact idless-root markup."
+    ]
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.confidence": 74,
+    "challenge.findings_total": 5,
+    "challenge.risks_open": 5,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 11,
+    "challenge.checks_failed": 4
+  }
+}

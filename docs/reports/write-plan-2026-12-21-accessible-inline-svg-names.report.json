@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-plan",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/plans/2026-12-21-accessible-inline-svg-names.md",
+  "outcome": "blocked",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "ticket-prerequisites",
+      "status": "pass",
+      "evidence": "Read ticket #2 with stage:plan, linked discovery docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md, discovery report, and discovery challenge round-3 pass report with recommendation proceed and confidence 90. Repo baseline pnpm check passes 16 tests at HEAD 4f447ca; no GLOSSARY.md or docs/adr exists."
+    },
+    {
+      "id": "repo-research",
+      "status": "pass",
+      "evidence": "Verified src/options.ts, src/animate.ts, src/render.ts, src/remark.ts, test/animate.test.ts, test/remark.test.ts, README.md, package.json, and both consumer checkouts. Confirmed Mermaid 13 emits native title/desc attributes for accTitle/accDescr and that the current pipeline preserves them, including style/title/desc child order."
+    },
+    {
+      "id": "frontier-resolved",
+      "status": "pass",
+      "evidence": "Planning round 1 asked 3 human decisions: title-only option shape, native accTitle/accDescr for Markdown without fence meta, and explicit-title override precedence; descriptions out of scope. Human accepted all recommendations on 2026-12-21. Plan open questions is None."
+    },
+    {
+      "id": "plan-structure",
+      "status": "pass",
+      "evidence": "Draft plan has frontmatter title/status/date, Ticket, Scope and non-goals, Behavior and systems model, Approach and tradeoffs, Decisions, Rejected alternatives, Repo facts, one vertical slice with verification and rollback, Risks and stop points, and Open questions None."
+    },
+    {
+      "id": "approach-tradeoffs",
+      "status": "pass",
+      "evidence": "Single title option maps to Mermaid's native title/aria-labelledby pattern through animateMermaidSvg; render/remark inherit it; style stays first and explicit title inserts after style while no-option output order is unchanged; repeated direct default-id coupling and idless aria-label fallback are explicit tradeoffs and risks."
+    },
+    {
+      "id": "glossary-adr-writes",
+      "status": "pass",
+      "evidence": "No glossary terms or ADRs written; reversible markup/API behavior with no new architecture boundary, and no domain term was resolved beyond ordinary accessibility vocabulary."
+    }
+  ],
+  "findings": [],
+  "assumptions": [],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh plan challenge round 3 passed with confidence 88 and no findings after fixing earlier citation, repeated-id, child-order, consumer-path, idless-output, and no-option-order issues. Baseline pnpm check and Mermaid 13 title/description output were verified on HEAD 4f447ca. No required audit is missing; manual Chrome accessibility-tree and consumer build verification remain planned implementation QA. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": ["Plan approval is pending"]
+  },
+  "metrics": {
+    "plan.slices": 1,
+    "plan.questions": 3,
+    "plan.rounds": 1,
+    "plan.confidence": 88,
+    "plan.audits_missing": 0,
+    "plan.glossary_terms": 0,
+    "plan.adrs_written": 0
+  }
+}

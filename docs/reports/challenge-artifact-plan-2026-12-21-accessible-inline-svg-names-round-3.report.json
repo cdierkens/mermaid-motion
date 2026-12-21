@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/plans/2026-12-21-accessible-inline-svg-names.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "plan-ticket-fit",
+      "status": "pass",
+      "evidence": "Ticket #2 asks for explicit accessible naming options across core, render, and remark with role=img and aria-roledescription preserved, existing output unchanged when no naming option is supplied, no added browser/JSDOM/client JavaScript dependencies, load and scroll mode coverage, README updates, pnpm check, both consumer builds, and an API shape that does not create duplicate label references for repeated diagram ids. The plan covers each: single title option across the three entry points, native title id plus aria-labelledby pattern, no-option output preserved with the current style-first child order (style, native title, desc, diagram content), zero new dependencies, load and scroll tests, README updates for the option and native accTitle/accDescr, pnpm check, pack-install smoke, consumer builds, and repeated-id handling with documented distinct explicit direct ids and unique remark ids. F6 is resolved: lines 45, 47, 66, 81, 115, 116, and 132 now all keep the motion style first for both no-option native output and explicit-title output, matching current output and the ticket default-output constraint."
+    },
+    {
+      "id": "plan-approach",
+      "status": "pass",
+      "evidence": "The approach uses one explicit title option mapped to Mermaid 13's native title id plus aria-labelledby pattern, applied in animateMermaidSvg after rendering and before serialization, and inherited by render and remark through existing option spreads with pass-through tests. Grounded in src/options.ts, src/animate.ts, src/render.ts, and src/remark.ts; raw Mermaid 13 output on HEAD 4f447ca for an accTitle plus accDescr flowchart has title, desc, nodes, and renderMermaidMotion with no title option produces style, title, desc, g, matching the plan's stated current order. Tradeoffs cover single option vs direct aria-label control, root-id-derived title ids and direct-render collisions, predictable override removing competing naming while preserving descriptions, idless aria-label fallback, and preserving prepended style-first placement so no-option output order does not change; rejected alternatives are recorded."
+    },
+    {
+      "id": "plan-evidence",
+      "status": "pass",
+      "evidence": "F1 and F2 remain resolved and all Repo facts citations match HEAD 4f447ca. package.json lines 2-4 give name, version, description; lines 30-32 files dist; lines 33-46 exports . ./render ./remark; lines 47-55 scripts with prepublishOnly pnpm check. src/options.ts is 83 lines with MermaidMotionOptions at 5-24, ResolvedMermaidMotionOptions at 26-36, and resolveOptions at 69-83 using RangeError and oneOf. src/animate.ts is 570 lines with rootStyle at 515-529, animateMermaidSvg at 538-570, early return at 550, and root.children.unshift(style) at 565-567. src/render.ts is 34 lines with options at 7-12, defaultMermaidId at 14-16, renderMermaidMotion at 21-34, and animate call at 33. src/remark.ts is 58 lines with options at 8-12, plugin at 17-58, unique id at line 31, and no meta parsing. test/animate.test.ts is 206 lines with 12 tests (6 it plus 3 it.each cases plus 3 it) and test/remark.test.ts is 89 lines with 4 tests; pnpm check passes typecheck, 16/16 tests, tsdown build, and Prettier with no tracked diff. Node checks against built dist confirm plain flowcharts emit role=img and aria-roledescription=flowchart with no title or aria-label; accTitle and accDescr emit title id demo-title with aria-labelledby demo-title and desc id demo-desc with aria-describedby demo-desc; renderMermaidMotion preserves them with child order style, title, desc, g. README ranges 17-23, 25-60, 62-90, and 92-118 match and contain no accessibility or accTitle/accDescr guidance. No GLOSSARY.md or docs/adr exists. Repeated direct-render default mm-sha256 id coupling is stated with tests."
+    },
+    {
+      "id": "plan-decisions",
+      "status": "pass",
+      "evidence": "Four human decisions are recorded with reasons for the single title option, native accTitle and accDescr with no fence meta, explicit override with no-option preservation, and description options out of scope. Agent decisions are recorded for trim and RangeError validation, root-id-derived title ids, description preservation with removal of competing naming, keeping the motion style first with the replacement title immediately after it and desc next while leaving no-option output order unchanged, idless aria-label fallback, and the already-animated early return. Rejected alternatives are listed. F6 is resolved: the agent decision at line 81 no longer moves the style after title and desc, and it agrees with behavior lines 45-49, tradeoff line 66, acceptance line 116, and risk line 132."
+    },
+    {
+      "id": "plan-human-decisions",
+      "status": "pass",
+      "evidence": "Four settled human decisions from planning round 1 on 2026-12-21 are recorded with reasons and resolve the discovery open questions on title versus ariaLabel, fence meta versus native syntax, override precedence, and description scope. Idless output, child ordering, and already-animated handling are recorded as visible agent decisions rather than hidden choices. No separate grilling transcript is stored in the repository, so the recorded human decisions are treated as the authoritative settled input. No product, scope, or hard-to-reverse tradeoff is silently assumed."
+    },
+    {
+      "id": "plan-behavior-paths",
+      "status": "pass",
+      "evidence": "The behavior model specifies no-option naming preservation with style first then native title and desc; trim and validation rejecting non-strings, empty, and whitespace-only strings with RangeError before parsing or mutation (resolveOptions runs before parseDocument at src/animate.ts:542-543); explicit title replacement with title id rootId-title, aria-labelledby, removal of competing aria-label and old aria-labelledby, and preservation of desc and aria-describedby, with final order style, replacement title, optional desc, diagram children; idless root removes existing title children and aria-labelledby, sets aria-label only, preserves descriptions, and emits no generated id, order style, optional desc, diagram children; explicit override preserves native description; repeated diagrams cover the default-id collision and distinct explicit ids with unique remark ids; already-animated early return; load and scroll modes; and contextual remark render failures. F3, F5, and F6 are resolved with exact child order, exact idless markup, and no-option order matching current output."
+    },
+    {
+      "id": "plan-slices",
+      "status": "pass",
+      "evidence": "The single slice is a vertical outcome spanning options, animate, render and remark pass-through, unit tests, and README with observable value for library and Markdown users. It can be verified independently through pnpm check, built-dist smoke checks, pack-install, both consumer builds, and manual Chrome accessibility-tree and reduced-motion checks, with no impossible ordering dependencies and rollback by reverting the slice commit plus explicit stop conditions."
+    },
+    {
+      "id": "plan-verification",
+      "status": "pass",
+      "evidence": "F4 remains resolved: from the repo root ../../dierkens.dev exists with workspace package @dierkens.dev/dierkens.dev whose build script is astro build, and ../../skills exists with name dierkens-agent-skills and a docs:build script; both absolute checkout paths match. Verification includes pnpm check, built-dist smoke checks for plain render, special characters, and accTitle/accDescr preservation, pnpm pack plus clean install, both consumer builds, and manual Chrome accessibility-tree and reduced-motion checks. Unit acceptance covers explicit titles, native preservation and override, escaping, whitespace and non-string validation, load and scroll modes, repeated remark ids, distinct explicit direct-render ids, and the documented default-id coupling. F6 is resolved: line 116 now asserts no-title output preserves Mermaid accTitle/accDescr and keeps the current style, native title, desc order, alongside explicit title output as style, replacement title, optional desc, then diagram children, matching current behavior."
+    },
+    {
+      "id": "plan-risk",
+      "status": "pass",
+      "evidence": "Risks record duplicate title ids with default-id coupling and distinct explicit ids, accessible name computation, description loss, child ordering, escaping and serialization, scope creep, and already-animated SVGs, with stop points and revert-slice rollback. F6 is resolved: line 132 now states the motion style stays first, the replacement title goes immediately after style and before desc and diagram content, and no-option output keeps the current style, native title, desc order, with tests pinning both orders. This records the compatibility constraint instead of changing existing default output."
+    },
+    {
+      "id": "plan-docs",
+      "status": "pass",
+      "evidence": "README updates cover adding title to the options table, remark guidance for per-diagram Mermaid accTitle and accDescr lines placed immediately after the diagram type line rather than frontmatter, title override behavior, and a direct title example with distinct ids for repeated direct renders. The plan justifies no glossary terms or ADRs because changes are reversible library API and markup without a new architecture boundary, and no GLOSSARY.md or docs/adr exists. README at HEAD contains no accessibility or accTitle/accDescr guidance, consistent with the plan's claim."
+    },
+    {
+      "id": "plan-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-21. The plan is a new untracked dated file under docs/plans, no earlier dated record was rewritten, the existing discovery and challenge reports remain unchanged, and no em dash characters appear in prose. pnpm check on HEAD 4f447ca left no tracked diff. During this challenge only this round-3 report was written; the plan, code, docs, and consumer repos were not edited."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The four human decisions recorded from planning round 1 on 2026-12-21 are the authoritative settled input because no separate grilling transcript or ticket comment records them.",
+      "impact": "medium",
+      "validation": "Confirm the recorded decisions with the human plan approver before spec."
+    },
+    {
+      "text": "The local checkouts at /Users/chris/Code/Personal/dierkens.dev and /Users/chris/Code/Personal/skills represent the two current consumers; their package names and build scripts were verified, but consumer builds were not run this round.",
+      "impact": "low",
+      "validation": "Run both consumer builds as the plan specifies during slice verification."
+    },
+    {
+      "text": "Repository HEAD 4f447ca with pnpm check passing 16 tests in 2 files is the baseline for this review; pnpm check rebuilt dist identically with no tracked diff.",
+      "impact": "low",
+      "validation": "Re-run pnpm check before implementation and release."
+    },
+    {
+      "text": "Manual Chrome accessibility-tree and reduced-motion verification was not run this round and remains a planned implementation QA step.",
+      "impact": "medium",
+      "validation": "Perform the planned accessibility-tree and reduced-motion checks during implementation and validation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Independently verified the revised plan in full against ticket #2, the linked discovery and its round-3 pass report, repository HEAD 4f447ca, source and test files, README, package metadata, both consumer checkouts and manifests, current rendered SVG output, and pnpm check. F1 through F6 are resolved: citations and line counts match; repeated direct-render default-id coupling is documented with tests; child order is explicit and tested; consumer verification paths and commands resolve; the idless-root transformation is fully defined; and F6 is resolved because all order statements now keep the motion style first for both no-option native accTitle/accDescr output and explicit-title output, matching current output (style, title, desc, g) and the ticket default-output constraint. No supported findings remain. No required audit is missing for plan review; manual browser accessibility-tree verification and consumer build execution are deferred to implementation QA as planned. Confidence would rise by executing those manual and consumer checks during implementation and validation. No documented calibration exists for this skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.confidence": 88,
+    "challenge.findings_total": 0,
+    "challenge.risks_open": 0,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 11,
+    "challenge.checks_failed": 0
+  }
+}
