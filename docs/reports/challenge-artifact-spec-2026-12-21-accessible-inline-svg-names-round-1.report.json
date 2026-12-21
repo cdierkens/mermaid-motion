@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Spec source line links ticket #2 and the approved active plan docs/plans/2026-12-21-accessible-inline-svg-names.md; plan status active and plan challenge round-3 report outcome pass recommendation proceed confidence 88 were verified in files. Every plan requirement appears in the spec: single optional title option across core, render, and remark; trim plus RangeError validation in resolveOptions; explicit title replacing root title children with title id rootId-title and aria-labelledby while removing competing aria-label and old aria-labelledby; idless root aria-label-only fallback with no title or generated id; description preservation; style-first child order for no-option and explicit-title paths; load and scroll coverage; repeated remark unique ids and documented direct default-id coupling; already-animated early return; README updates; pnpm check, built-dist, pack/install, consumer builds, and manual QA verification; rollback and stop points. No required plan scope dropped."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "Spec matches the plan's recorded human decisions and agent decisions without introducing a new product, scope, or behavior choice: one title option (no ariaLabel or description option), Mermaid native accTitle/accDescr with no fence-meta parsing, explicit title override with no-option preservation, trim and RangeError validation, root-id-derived title ids, description preservation, motion style first with replacement title second, idless aria-label fallback, and early return for already-animated SVG. No gap required routing back to planning."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "Verified all citations against HEAD 9c7f20a (source unchanged from 4f447ca): src/options.ts is 83 lines with MermaidMotionOptions at 5-24, ResolvedMermaidMotionOptions at 26-36, nonNegative at 42-54, oneOf at 56-67, and resolveOptions at 69-83; src/animate.ts is 570 lines with rootStyle at 515-530, animateMermaidSvg at 538-570, early return at line 550, rootStyle call at 565, style unshift at 566-567, and serialize at 569; src/render.ts is 34 lines with options at 7-12, destructure at 25, mermaid.render with id ?? defaultMermaidId(source) at 32, and animateMermaidSvg call at 33; src/remark.ts is 58 lines with options at 8-12, renderOptions spread at 20, id assignment at 31, render call at 35-38, and contextual error wrapper at 39-45; src/index.ts re-exports resolveOptions and option types; test/animate.test.ts has 12 tests across lines 35-206 and test/remark.test.ts has 4 tests across lines 9-89; README Options table spans lines 92-104, Remark/Astro section ends at line 60 with line 52 available for insertion, and Direct usage spans lines 62-90. Element, Text, and isTag imports needed by applyAccessibleTitle are already present in src/animate.ts:2."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Spec defines MermaidMotionOptions.title?: string readonly, ResolvedMermaidMotionOptions.title: string | undefined, RenderMermaidMotionOptions and RemarkMermaidMotionOptions inheritance with no added fields, runtime validation for non-string and whitespace-only values with exact RangeError message, trim-before-store behavior, and exact DOM mutation shapes for titled-with-id, titled-idless, and no-option inputs including attribute deletions, title element id and text, and child order. Compatibility requirement keeps no-option output byte-compatible except existing motion markup and documents default-id collision behavior. Removal of direct root title children, deletion of aria-labelledby and competing aria-label, and preservation of desc, aria-describedby, role, and aria-roledescription are unambiguous."
+    },
+    {
+      "id": "spec-tests",
+      "status": "fail",
+      "evidence": "Three test cases are not mechanically exact as written. F1: T2 at line 57 asserts aria-labelledby=\"titled-scroll-title\" and title id titled-scroll-title without specifying id: \"titled-scroll\"; renderMermaidMotion defaults id to mm-<sha256 prefix> (src/render.ts:14-16,32), so the literal call produces a default hash id and fails. F2: T10 and T11 at lines 65-66 specify fence values beginning accTitle: without a diagram type line, unlike T3 at line 58; running Mermaid 13 through current dist on 'accTitle: Old title\\n accDescr: Old description\\n A --> B' throws 'No diagram type detected matching given configuration for text: accTitle: Old title'. F3: T7 at line 62 omits an explicit id and asserts that 'the emitted title text and aria-labelledby shape use Trimmed title with no surrounding spaces', but aria-labelledby contains the root id plus -title and never contains the title text; the expected assertion cannot be implemented literally. Other test cases trace to plan acceptance criteria and state pre-implementation failure modes; test count math (existing 12 animate + 4 remark plus 8 new animate and 3 new remark tests = 27) is correct."
+    },
+    {
+      "id": "spec-verification",
+      "status": "pass",
+      "evidence": "Verification commands are from the repo and runnable after implementation: pnpm check matches package.json scripts check (typecheck, test, build, format:check) and the 27-test expectation matches the enumerated tests; built-dist smoke check uses existing export path ./dist/render.js and XML escaping expectations match dom-serializer xmlMode output verified by simulating the title element and attributes (title text serializes as Smoke &amp; &lt;test&gt; and aria-label escapes &); pack/install smoke uses pnpm pack with files: [\"dist\"] and mermaid-motion/render export; consumer commands run from the mermaid-motion root resolve ../../dierkens.dev with workspace package @dierkens.dev/dierkens.dev build script astro build and ../../skills with docs:build script tsx site/scripts/render-workflow-diagram.ts && vite build; manual Chrome accessibility-tree and reduced-motion QA are stated. Manual and consumer-build checks were not executed in this read-only challenge and remain planned implementation QA as in the approved plan."
+    },
+    {
+      "id": "spec-docs",
+      "status": "fail",
+      "evidence": "README updates in Spec lines 85-88 match the plan: title row in options table with default none, trim/validation and id/idless naming behavior, Remark/Astro placement of accTitle/accDescr immediately after diagram type line not frontmatter, override and no-option preservation, direct usage title example and distinct explicit ids for repeated renders. No generated source files or exports need updates, and dist is correctly noted as rebuilt by pnpm check at line 89. F4: line 93 rollback states the change is 'options, markup insertion, tests, and README only' while omitting rebuilt dist/ files that are tracked in git (8 files under dist/) and that line 89 and docs/agents/release.md line 4 say are committed; line 89 also cites a 'release workflow' although the repo has only .github/workflows/ci.yml and the committed-dist rule lives in docs/agents/release.md."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Spec stays within the plan's single vertical slice: src/options.ts, src/animate.ts, tests, and README change, with src/render.ts, src/remark.ts, and src/index.ts explicitly required to need no logic edit and verified as already carrying or re-exporting the option. No consumer code, dependency, fence-meta syntax, description option, auto-labeling, release publication, or animation scheduling work is added. Stop and rollback conditions are stated."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None and no hidden plan gap remains: repeated direct-render default-id collision, explicit-id uniqueness, idless-root markup, description preservation, child order, already-animated early return, and failure paths are all settled in the approved plan and carried into the spec. The three test exactness issues in F1-F3 are spec wording fixes, not unresolved design choices. Manual browser accessibility-tree and consumer build verification are explicitly deferred to implementation QA by the plan."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Spec frontmatter has title, status: draft, and date: 2026-12-21. The spec is a new untracked dated file under docs/specs/ with no prior version rewritten; existing plan, discovery, and challenge reports are unchanged. No em dash characters appear in the spec. During this challenge only this round-1 report is written; spec, code, docs, and consumer repos are not edited."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names.md Test cases T2 at line 57. Trigger: T2 says to render the source with mode scroll and title Scroll flow, then asserts aria-labelledby=\"titled-scroll-title\" and <title id=\"titled-scroll-title\">, but never specifies the id option \"titled-scroll\"; without it renderMermaidMotion uses the default mm-<sha256 prefix> root id. Consequence: a literal implementation produces a different title id and fails the assertion, or the implementer must guess the missing option, so the test is not mechanically implementable. Fix direction: state the exact call with options { id: \"titled-scroll\", title: \"Scroll flow\", mode: \"scroll\" }, or change the expected id to the default-id-derived title id.",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names.md line 57; src/render.ts lines 14-16 defaultMermaidId returns mm-${sha256(source).slice(0,12)} and line 32 renders with id ?? defaultMermaidId(source).",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names.md Test cases T2 line 57"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names.md Test cases T10 and T11 at lines 65-66. Trigger: both remark tests specify the mermaid fence value as accTitle: ...\\n accDescr: ...\\n A --> B without a diagram type line, unlike T3 at line 58 which starts with flowchart LR. Consequence: Mermaid 13 rejects the source with No diagram type detected matching given configuration for text: accTitle: Old title, so the tests would fail for a parse error instead of exercising plugin title override or native preservation, and an implementer must invent the missing source line. Fix direction: write the full fence source starting with flowchart LR\\n accTitle: ...\\n accDescr: ...\\n A --> B (and use the same header in the T10 and T11 fixtures).",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names.md lines 65-66 versus line 58; node check on current dist Mermaid 13.0.0 rendering 'accTitle: Old title\\n accDescr: Old description\\n A --> B' throws 'No diagram type detected matching given configuration for text: accTitle: Old title', while 'flowchart LR\\n accTitle: Old title\\n accDescr: Old description\\n A --> B' renders title id diagram-1-title and desc id diagram-1-desc.",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names.md Test cases T10 and T11 lines 65-66"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names.md Test cases T7 at line 62. Trigger: after the validation assertions, T7 renders with title \"  Trimmed title  \" without specifying an id and says to assert the emitted title text and aria-labelledby shape use Trimmed title with no surrounding spaces. aria-labelledby is set to ${rootId}-title and never contains the title text, and with no id option the root id is the default hash. Consequence: the required assertion is ambiguous and cannot be implemented literally, so different implementers would pin different attributes and the trim case would not be exact. Fix direction: specify an explicit id such as trimmed, assert the exact <title id=\"trimmed-title\">Trimmed title</title> and aria-labelledby=\"trimmed-title\" strings with no leading or trailing spaces in the title text, and optionally add an idless assertion for aria-label=\"Trimmed title\".",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names.md Test cases T7 line 62; spec Code touchpoints line 30 sets aria-labelledby to ${rootId}-title; src/render.ts line 32 defaults missing id to defaultMermaidId(source).",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names.md Test cases T7 line 62"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names.md Docs and generated updates line 89 and Rollback line 93. Trigger: line 89 says dist/ is rebuilt by pnpm check and committed, but line 93 says rollback reverts a change that is 'options, markup insertion, tests, and README only', omitting the tracked dist/ output; line 89 also attributes the requirement to a 'release workflow' although the repo has only .github/workflows/ci.yml and the committed-dist rule is in docs/agents/release.md. Consequence: an implementer following the rollback summary could omit rebuilt dist/ from the implementation commit, leaving git-based consumers on stale build output, and the traceability citation does not resolve to a workflow file. Fix direction: include rebuilt dist/ in the change summary and rollback statement, and cite docs/agents/release.md or the tracked dist/ convention instead of 'release workflow'.",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names.md lines 89 and 93; git ls-files dist lists 8 tracked files; .github/workflows contains only ci.yml; docs/agents/release.md line 4 says GitHub main holds repository source, docs, and the committed dist/ build; package.json lines 30-32 declare files: [\"dist\"].",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names.md lines 89 and 93"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Repository HEAD 9c7f20a differs from the plan baseline 4f447ca only by docs commits; src, test, README, package, and dist behavior were verified at current HEAD.",
+      "impact": "low",
+      "validation": "Re-check source and line references if implementation starts from a later commit."
+    },
+    {
+      "text": "Manual Chrome accessibility-tree and reduced-motion QA and consumer baseline builds were not executed in this read-only challenge; they remain planned implementation verification steps from the approved plan.",
+      "impact": "medium",
+      "validation": "Run both consumer builds and the manual Chrome accessibility-tree and reduced-motion checks during implementation validation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Independently read the spec, approved active plan, plan challenge round-3 pass report, ticket #2 and approval comment, all cited source/test/README/package files at HEAD 9c7f20a, consumer checkout paths and package scripts, and ran read-only Node checks against current dist with Mermaid 13.0.0 and dom-serializer xmlMode to verify native title/desc output, indented accTitle parsing, missing-diagram-type failure, and escaping behavior. The design and plan fit are sound; four supported findings remain (three medium test exactness issues in T2, T10/T11, and T7, plus one low rollback/change-scope omission for dist/). No required audit is missing for spec review; manual browser QA and consumer builds are deferred to implementation validation as planned. Confidence would rise by fixing the four findings and re-checking exact test calls and rollback scope. No documented calibration exists for this skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.confidence": 82,
+    "challenge.findings_total": 4,
+    "challenge.risks_open": 4,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 2
+  }
+}

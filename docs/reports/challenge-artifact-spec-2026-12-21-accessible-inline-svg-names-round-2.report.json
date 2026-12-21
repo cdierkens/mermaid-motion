@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Spec Source lines 11-13 link ticket #2, approved active plan docs/plans/2026-12-21-accessible-inline-svg-names.md (frontmatter status: active), and the plan challenge round-3 report verified in file as outcome pass, recommendation proceed, confidence 88, findings 0, audits_missing 0. Every plan requirement appears: single title option across core, render, and remark; trim plus RangeError validation; replacement root title with id rootId-title and aria-labelledby; competing aria-label and old aria-labelledby removal; idless aria-label fallback with no title or generated id; description preservation; style-first order for no-option and explicit-title paths; load and scroll tests; repeated remark ids and documented direct default-id coupling; already-animated early return; README updates; pnpm check, built dist smoke, pack/install, consumer builds, and manual QA; rollback and stop points. The partial coverage of plan line 119's three-item built-dist smoke requirement is tracked under spec-verification F5 rather than dropped scope."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "Spec records plan decisions without introducing a new product, scope, or behavior choice: one title option (no ariaLabel or description option), Mermaid native accTitle/accDescr with no fence-meta parsing, explicit title override with no-option preservation, trim and RangeError validation, root-id-derived title ids, description preservation, motion style first with replacement title second, idless aria-label fallback, and early return for already-animated SVG. Open gaps is None and no gap needs routing to planning."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "Verified all citations against HEAD 9c7f20a (working tree unchanged except untracked spec and round-1 report). src/options.ts is 83 lines with MermaidMotionOptions at 5-24, ResolvedMermaidMotionOptions at 26-36, nonNegative at 42-54, oneOf at 56-67, and resolveOptions at 69-83. src/animate.ts is 570 lines with rootStyle at 515-530, animateMermaidSvg at 538-570, early return at line 550, rootStyle call at 565, style unshift at 566-567, serialize at 569, and Element, Text, isTag imports at line 2. src/render.ts is 34 lines with options at 7-12, defaultMermaidId at 14-16, destructure at 25, render with id ?? defaultMermaidId(source) at 32, and animateMermaidSvg at 33. src/remark.ts is 58 lines with options at 8-12, renderOptions spread at 20, per-fence id at line 31, render call at 35-38, and contextual error wrapper at 39-45. src/index.ts re-exports resolveOptions and option types. test/animate.test.ts has 12 tests and test/remark.test.ts has 4 tests in the cited ranges. README Options table spans lines 92-104, Remark/Astro line 52 is the insertion point, and Direct usage spans 62-90. Tracked dist contains 8 files and docs/agents/release.md line 4 records the committed dist/ rule."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Spec defines readonly MermaidMotionOptions.title?: string, ResolvedMermaidMotionOptions.title: string | undefined, RenderMermaidMotionOptions and RemarkMermaidMotionOptions inheritance with no added fields, runtime validation for non-string and whitespace-only values with exact RangeError message, trim-before-store behavior, and exact DOM mutation shapes for titled-with-id, titled-idless, and no-option inputs including attribute deletions, title element id and text, and child order. Compatibility requirement keeps no-option output byte-compatible with current motion markup and documents default-id collision behavior. Read-only domhandler/dom-serializer simulation confirmed XML serialization escapes title text quotes and angle brackets and removes leading title while preserving desc."
+    },
+    {
+      "id": "spec-tests",
+      "status": "pass",
+      "evidence": "F1, F2, and F3 are resolved. F1: T2 line 58 now specifies { id: \"titled-scroll\", title: \"Scroll flow\", mode: \"scroll\" }, matching asserted aria-labelledby=\"titled-scroll-title\" and title id. F2: T10 line 66 and T11 line 67 now specify full sources starting with flowchart LR, matching verified Mermaid 13 rendering of accTitle/accDescr. F3: T7 line 63 now specifies { id: \"trimmed\", title: \"  Trimmed title  \" } and asserts exact <title id=\"trimmed-title\">Trimmed title</title> and aria-labelledby=\"trimmed-title\" with no surrounding spaces. Re-verified T1-T13 against current source shapes and Mermaid 13 output: T5 escaping expected string matches verified dom-serializer xmlMode output; T6 idless mutation matches verified serialization; T8 default id mm-919f7bf25c14 for flowchartSource and explicit first/second ids are mechanically derivable; T9 and T12 extend existing tests in test/animate.test.ts lines 188-191 and test/remark.test.ts lines 57-74; T10/T11/T12/T13 remark flows and error message match src/remark.ts and src/render.ts. Failure-before-implementation statements are accurate (T4/T11 pass now; T9 passes after type addition; T12 fails on missing title ids). Test counts 12+8=20 animate and 4+3=7 remark, total 27, are correct."
+    },
+    {
+      "id": "spec-verification",
+      "status": "fail",
+      "evidence": "pnpm check matches package.json check (typecheck, test, build, format:check) and the 27-test count; built dist smoke uses existing ./dist/render.js and verified escaping output; pack/install smoke uses files: [\"dist\"] and mermaid-motion/render; consumer commands match scripts in ../../dierkens.dev package @dierkens.dev/dierkens.dev and ../../skills docs:build; manual Chrome accessibility-tree and reduced-motion QA are stated. F5: approved plan line 119 requires a built dist Node smoke check for plain render, title with special characters, and source accTitle/accDescr preservation, but spec lines 76-77 run only the special-character title render and the pack/install smoke at lines 78-79 also checks only title/labelledby. Plain render and accTitle/accDescr preservation are not verified against built dist, and the plan's third smoke input is missing from the spec command set."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "F4 is resolved. README updates at lines 86-89 match plan line 123: title row with default none, trim/validation and id/idless naming behavior, Remark/Astro accTitle/accDescr placement immediately after the diagram type line not frontmatter, no-option preservation and explicit override applying to all fences, direct usage title example, and distinct explicit ids for repeated direct renders. Line 90 correctly states no generated source files or exports change and tracked dist/ changes on pnpm check (tsdown) and must be committed citing package.json:30-46 and docs/agents/release.md (the unsupported 'release workflow' citation is gone). Rollback line 94 now includes rebuilt tracked dist/ outputs and no storage, migration, or release publication changes."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Spec stays within the plan's single vertical slice: src/options.ts, src/animate.ts, tests, README, and rebuilt dist/. src/render.ts, src/remark.ts, and src/index.ts are explicitly no-logic-edit and verified to already carry or re-export the option. No consumer edits, dependency, fence-meta syntax, description option, auto-labeling, release publication, or animation scheduling work is added. Stop and rollback conditions are stated."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None and no hidden plan gap remains: repeated direct-render default-id collision, explicit-id uniqueness, idless-root markup, description preservation, child order, already-animated early return, and failure paths are settled in the approved plan and carried into the spec. F1-F3 were wording precision issues now fixed; F4 rollback/citation issue is fixed; F5 is an omitted verification command variant rather than an unresolved design choice. Manual browser QA and consumer builds remain planned implementation validation per the approved plan."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Spec frontmatter has title, status: draft, and date: 2026-12-21. The spec is a new untracked dated file under docs/specs/ with no prior version rewritten; existing plan, discovery, and challenge reports are unchanged per git status. Zero em dash characters appear in the spec. During this challenge only this round-2 report is written; spec, code, docs, and consumer repos are not edited."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F5",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names.md Verification commands lines 76-77. Trigger: the approved plan line 119 requires a built dist Node smoke check for three cases (plain render, title with special characters, and source accTitle/accDescr preservation), but the spec's built-dist smoke command renders only the special-character title case and the pack/install smoke at lines 78-79 checks only title and aria-labelledby. Consequence: an implementer following the spec verification list does not verify plain render or native accTitle/accDescr preservation against the bundled dist output, so a build-only regression in the published artifacts could pass spec verification and the plan's verification requirement is only partly satisfied. Fix direction: expand the built output smoke check to also render the plain flowchart and a source containing accTitle and accDescr from ./dist/render.js, asserting preserved native title id, desc id, aria-labelledby and aria-describedby with style-first order, and keep expected outputs stated; or add a second Node smoke command covering those two cases."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Repository HEAD 9c7f20a differs from the plan baseline 4f447ca only by docs commits; src, test, README, package, and dist behavior were verified at current HEAD.",
+      "impact": "low",
+      "validation": "Re-check source and line references if implementation starts from a later commit."
+    },
+    {
+      "text": "Manual Chrome accessibility-tree and reduced-motion QA and the consumer baseline builds were not executed in this read-only challenge; they remain planned implementation verification steps from the approved plan.",
+      "impact": "medium",
+      "validation": "Run both consumer builds and the manual Chrome accessibility-tree and reduced-motion checks during implementation validation."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Independently read the spec, approved active plan, plan challenge round-3 pass report, round-1 spec challenge report, ticket #2 and comments, all cited source/test/README/package files at HEAD 9c7f20a, docs/agents/release.md, and consumer package scripts. Re-verified F1-F4 are resolved in the spec and ran read-only Node checks against current dist with Mermaid 13.0.0, dom-serializer xmlMode, and remark to confirm native title/desc output and ordering, idless mutation and escaping, scroll mode, and default id. One supported finding remains (F5, medium): built-dist smoke verification covers only the special-character title case and omits the plan-required plain render and accTitle/accDescr preservation cases. No required audit is missing; manual browser QA and consumer builds are deferred implementation validation as planned. Confidence would rise by adding those two dist smoke cases to the verification commands and re-checking. No documented calibration exists for this skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.confidence": 84,
+    "challenge.findings_total": 1,
+    "challenge.risks_open": 1,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 1
+  }
+}

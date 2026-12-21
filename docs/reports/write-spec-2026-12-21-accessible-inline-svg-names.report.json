@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "skill": "write-spec",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names.md",
+  "outcome": "blocked",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "plan-prerequisites",
+      "status": "pass",
+      "evidence": "Plan docs/plans/2026-12-21-accessible-inline-svg-names.md is status active, approved 2026-12-21, with write-plan report outcome pass and plan challenge round 3 pass confidence 88. Ticket #2 is in stage:spec."
+    },
+    {
+      "id": "plan-checker",
+      "status": "pass",
+      "evidence": "docs/reports/challenge-artifact-plan-2026-12-21-accessible-inline-svg-names-round-3.report.json has outcome pass, recommendation proceed, confidence 88, findings 0, and audits_missing 0."
+    },
+    {
+      "id": "repo-grounding",
+      "status": "pass",
+      "evidence": "Spec cites src/options.ts lines 5-24/26-36/69-83, src/animate.ts lines 515-529/538-570 and early return 550, src/render.ts lines 7-12/14-16/21-34, src/remark.ts lines 8-12/17-58, test/animate.test.ts lines 35-206, test/remark.test.ts lines 9-89, README.md lines 17-118, package.json lines 30-46, and current consumer checkout paths; current baseline pnpm check passes 16 tests at HEAD 4f447ca."
+    },
+    {
+      "id": "code-touchpoints",
+      "status": "pass",
+      "evidence": "Concrete edits named for src/options.ts optionalTitle validation and resolved title field, src/animate.ts applyAccessibleTitle root title/aria mutation and insertion after motion style, pass-through no-edit confirmations for render/remark/index, test additions, README updates, and tracked dist rebuild/commit. Exact DOM attribute and child order shapes are defined."
+    },
+    {
+      "id": "test-cases",
+      "status": "pass",
+      "evidence": "13 numbered tests T1-T13 cover load/scroll title order, native accTitle/accDescr preservation and override, escaping, idless aria-label fallback, validation and trimming, repeated direct-render ids, already-animated early return, remark pass-through/override/preservation, unique remark title ids, and contextual remark validation errors. Each states what it proves and before-implementation behavior; expected 27 tests."
+    },
+    {
+      "id": "verification-commands",
+      "status": "pass",
+      "evidence": "Commands include pnpm check, built-dist Node smoke for plain/title-special/accTitle/accDescr, pnpm pack plus clean temp install, both consumer baseline builds from ../../dierkens.dev and ../../skills, and manual Chrome accessibility-tree and reduced-motion QA."
+    },
+    {
+      "id": "no-design-decisions",
+      "status": "pass",
+      "evidence": "Spec follows the approved plan decisions: single title option, native accTitle/accDescr in Markdown, explicit override, no description option, style-first no-option order, explicit title after style, idless aria-label fallback, and repeated-id documentation. No plan gap was silently decided; Open gaps is None."
+    }
+  ],
+  "findings": [],
+  "assumptions": [],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh spec challenge round 3 passed with confidence 88 and no findings after fixing explicit ids, diagram type headers, trim assertions, tracked dist rollback/docs, and expanded dist smoke assertions. Plan is active and plan challenge round 3 passed with confidence 88; baseline pnpm check passes 16 tests at HEAD 4f447ca. No required audit is missing; manual Chrome accessibility-tree QA and consumer baseline builds remain planned implementation verification. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": ["Spec approval is pending"]
+  },
+  "metrics": {
+    "spec.test_cases": 13,
+    "spec.touchpoints": 9,
+    "spec.confidence": 88,
+    "spec.audits_missing": 0,
+    "spec.gaps": 0
+  }
+}
