@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Review-2 traces ticket #2, active plan docs/plans/2026-12-21-accessible-inline-svg-names.md (status active; plan challenge round 3 outcome pass/proceed confidence 88 verified in report), review report docs/reports/review-change-accessible-inline-svg-names-round-2.report.json J1 (whitespace-id fallback), and the recorded 2026-12-21 human decision at Source line 16. J1 is addressed by changing applyAccessibleTitle to treat empty or ASCII-whitespace-containing root ids as unusable and extend the approved idless aria-label fallback (plan lines 48, 82) without rejecting or sanitizing ids. All review-1 R1-R4 coverage remains retained (line 32). No required plan scope is dropped; T15 covers animate and render, T16 covers remark, matching J1's fix direction."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "No new product, scope, or behavior decision is introduced by the spec beyond the documented human decision at Source line 16. The policy is explicitly settled: fall back to aria-label when root id is not a single usable IDREF token (empty or contains ASCII whitespace), as an extension of the existing idless fallback; do not reject ids or sanitize ids into new id values. Shapes line 45 records the consequence that raw ids with surrounding spaces are unusable rather than trimmed into new ids, and line 28 gives mechanical code implementing that policy. No gap requires routing back to planning."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "fail",
+      "evidence": "F2: Most anchors match HEAD ea015ecf27e8223a5933d891742375349665171c exactly: src/options.ts title lines 24-25, Resolved title line 38, optionalTitle 72-82, resolveOptions 84-99; src/animate.ts applyAccessibleTitle 521-542, call site line 597; src/render.ts options 7-12 and pass-through 25-33; src/remark.ts options 8-12, spread line 20 and 35-38, per-fence id line 31; src/index.ts exports; README.md:119 title row; package.json:30-46 exports/files and docs/agents/release.md committed-dist requirement. However, line 32 cites stale current line ranges for retained review-1 tests: T4 is actually test/animate.test.ts lines 266-288 (not 266-285) and T8 is actually lines 343-371 (not 340-366); T14 spans 373-398. The old ranges matched commit 712c706 before ea015ec added assertions inside T4 and T8."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Shapes lines 39-46 match current types and behavior: MermaidMotionOptions.title?: string readonly and ResolvedMermaidMotionOptions.title string | undefined; optionalTitle throws RangeError('title must be a non-empty string.') for non-string or whitespace-only values and stores trimmed text; RenderMermaidMotionOptions and RemarkMermaidMotionOptions inherit title with no extra fields. Proposed usableRootId logic at line 28 uses raw root.attribs['id'] with length > 0 and regex /[\\t\\n\\f\\r ]/ rejection, matching the human policy and the listed ASCII whitespace characters. DOM mutation shapes preserve descriptions, role/roledescription, motion attributes, style-first order, and retain the existing id string while emitting aria-label only for unusable ids. Read-only Node runs against current dist confirmed the J1 defect and fixture behavior: renderMermaidMotion id 'order flow' emits root id='order flow' with aria-labelledby='order flow-title'; animateMermaidSvg with id 'a b' or a tab emits whitespace title references; remark idPrefix 'my prefix' emits root id='my prefix-0' and title id='my prefix-0-title'. No storage or migration change."
+    },
+    {
+      "id": "spec-tests",
+      "status": "fail",
+      "evidence": "F1: T15/T16 at lines 67-68 address the main J1 triggers (interior space in direct animateMermaidSvg fixture, renderMermaidMotion id 'order flow', tab id, remark idPrefix 'my prefix') and both would fail on current code as claimed (line 50). However, the policy and shapes line 45 explicitly include empty id and raw surrounding-whitespace id as unusable, and T15/T16 do not assert either boundary. A wrong implementation that trims before checking (const rootId = root.attribs['id']?.trim(); then non-empty/no-whitespace check) would pass T15/T16 yet emit a title reference for id=' order ', and an implementation omitting the length check could emit '-title' for id=''. Read-only Node run confirmed current code emits aria-labelledby='order-title' for id=' order ', showing raw-vs-trimmed behavior is unpinned. Fix direction: add assertions in T15 (and optionally a leading/trailing-space prefix in T16) for id='' and id=' order ' expecting aria-label fallback, retained id, no aria-labelledby or <title>, preserved desc/order. T15/T16 still count as one test each, so totals remain 30."
+    },
+    {
+      "id": "spec-verification",
+      "status": "pass",
+      "evidence": "Verification lines 74-80 use repo-valid commands and outcomes. package.json check runs typecheck, Vitest, tsdown build, and Prettier check; expected 30 tests verified by arithmetic and vitest list: animate currently 21 tests (19 declared specs with it.each producing 3 cases, including T14), plus T15 makes 22; remark currently 7 tests, plus T16 makes 8; total 30. Built-dist Node smoke command is identical to the verified review-1 command expecting false false true true true true true true; pack/install smoke, both consumer baseline builds, and manual Chrome accessibility-tree plus reduced-motion QA remain valid deferred validation from the approved plan. No new build command is needed for the whitespace behavior because unit tests cover animate, render, and remark."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "Docs and generated updates lines 84-85 specify the README.md:119 title row addition (root id containing whitespace falls back to aria-label instead of deriving a title reference) while keeping review-1 validation wording; current README line 119 indeed lacks the whitespace condition. Tracked dist change is correctly scoped: changing src/animate.ts changes dist/animate-4a65f09b.js content and must be committed per package.json:30-46 and docs/agents/release.md; dist/index.js, dist/render.js, and dist/remark.js import the same stable animate chunk filename and need no separate edit unless build output requires it. Rollback lines 89-90 correctly separate review-2 rollback from full feature rollback including ea015ec and 712c706 and their dist output; listing spec revision metadata in the review-2 commit matches repo convention (ea015ec included review-1 spec metadata). Stop points retain the plan conditions, though browser-name failure is covered through verification rather than the stop list."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Scope stays within the approved plan and accepted J1 human policy: change only applyAccessibleTitle id-usability handling, add T15/T16 coverage, adjust README title row, rebuild tracked dist/animate chunk, keep review-1 fixes intact. No runtime API shape change, no new option, no consumer edits, no dependency, fence-meta, release, or animation scheduling work. Rollback and stop points are stated."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None; the J1 policy decision is explicitly recorded at line 16 and implemented mechanically at line 28, with shapes lines 44-45 spelling out idless, empty-id, tab/newline/form-feed/carriage-return/space, and surrounding-space cases. No hidden product, scope, or behavior decision remains. The two findings are stale line anchors and missing boundary test assertions, not unstated decisions."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Artifact docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md is a new untracked dated review-2 spec with frontmatter title, status: draft, date: 2026-12-21, and Supersedes: docs/specs/2026-12-21-accessible-inline-svg-names-review-1.md at lines 1-6. Review-1 remains active and byte-unchanged; original spec status is superseded from prior commit. No earlier challenge report exists for artifact key 2026-12-21-accessible-inline-svg-names-review-2, so this is round 1. Zero em dash or en dash characters in the revision. Only this report was written; artifact, code, docs, and tracker were not modified."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md Test cases T15/T16 lines 67-68, against policy line 16 and shapes line 45. Trigger: the spec explicitly treats empty id ('') and raw ids with leading or trailing spaces (' order ') as unusable and requires aria-label fallback without trimming the id into a usable one, but T15 only exercises interior space ('order flow') and tab ('order\\tflow'), and T16 only exercises interior space in idPrefix ('my prefix'). Consequence: an implementer who keeps an edge trim before checking whitespace, or omits the raw-id length guard, would still pass T15/T16 while emitting aria-labelledby='order-title' for id=' order ' or '-title' for id='', violating the stated policy and leaving the accessible name unresolved for those inputs. Fix direction: add direct animateMermaidSvg assertions in T15 for id='' and id=' order ' (and optionally a leading/trailing-space idPrefix case in T16) expecting retained id, aria-label fallback, no aria-labelledby or <title>, preserved desc/aria-describedby, and style/desc/content order.",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md lines 16, 28, 45, 67, 68; test/animate.test.ts current T15-relevant fixtures; read-only Node run at HEAD ea015ec against dist/index.js: animateMermaidSvg('<svg id=\"order\\tflow\" ...>', {title:'Order flow'}) emitted aria-labelledby='order\\tflow-title', animateMermaidSvg('<svg id=\" order \" ...>', {title:'Order flow'}) emitted aria-labelledby='order-title' and title id='order-title' (showing trimmed-id behavior is unpinned), and the interior-space direct/remark fixtures emitted whitespace title ids as reported by J1.",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md Test cases T15/T16 lines 67-68 and shapes line 45"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md Code touchpoints line 32. Trigger: the spec labels review-1 retained test ranges as 'current lines' T4 266-285 and T8 340-366, but those numbers were measured before commit ea015ec added assertions inside T4 and T8. Consequence: current HEAD ea015ec has T4 at test/animate.test.ts lines 266-288 and T8 at lines 343-371 (T14 is 373-398), so the cited ranges are stale and omit the added assertions an implementer is told to retain. Fix direction: update line 32 to current HEAD ranges (T4 266-288, T8 343-371, optionally T14 373-398) or reference tests by name without stale line numbers.",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md line 32; test/animate.test.ts lines 266-288 (T4), 343-371 (T8), 373-398 (T14); commit ea015ec diff added three assertions in T4 and two in T8 relative to 712c706 where the cited 266-285 and 340-366 ranges matched.",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md Code touchpoints line 32"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The 2026-12-21 human decision recorded in Source line 16 is authoritative settled input for the whitespace-id fallback policy, and the active plan is treated as covering it as an extension of the approved idless aria-label fallback without a new plan revision.",
+      "impact": "low",
+      "validation": "Plan frontmatter status active and plan challenge round 3 pass/proceed confidence 88 verified; review report J1 open question is answered by line 16; spec line 50 still preserves J1 fail-before-implementation rationale."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh challenge on 2026-12-21 at branch ticket-2-accessible-inline-svg-names HEAD ea015ecf27e8223a5933d891742375349665171c with untracked review-2 spec and review-2 report. Read review-2 spec, review-1 active spec, original superseded spec, active plan, plan round-3 report, review-2 report J1, src/options.ts, src/animate.ts, src/render.ts, src/remark.ts, src/index.ts, test/animate.test.ts, test/remark.test.ts, README.md, package.json, tsdown.config.ts, docs/agents/release.md, and git history for 712c706 and ea015ec. Verified J1 is addressed in runtime touchpoint and shapes with mechanical code, test counts total 30 (21 current animate plus T15 = 22; 7 current remark plus T16 = 8), exact current line anchors for source and README, dist chunk behavior, rollback, and no hidden decisions. Read-only Node runs against dist confirmed current whitespace-id defects, render/remark root ids, and surrounding-space behavior; vitest list confirmed current test counts. Two low-severity findings remain: missing boundary assertions in T15/T16 for empty and surrounding-whitespace ids, and stale T4/T8 current line ranges at line 32. No required audits are missing for spec review; planned pack, consumer-build, and manual accessibility checks remain deferred validation steps. Confidence would rise by adding the boundary assertions, refreshing the line ranges, and rechecking in a fresh round. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.confidence": 84,
+    "challenge.findings_total": 2,
+    "challenge.risks_open": 2,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 2
+  }
+}

@@ -150,6 +150,40 @@ describe("remarkMermaidMotion", () => {
     expect(groupIndex).toBeGreaterThan(descIndex);
   });
 
+  it("falls back to aria-label for whitespace-containing idPrefix", async () => {
+    const makeTree = () =>
+      ({
+        type: "root",
+        children: [
+          { type: "code", lang: "mermaid", meta: null, value: diagram },
+        ],
+      }) as unknown as Root;
+
+    const result = await remarkMermaidMotion({
+      idPrefix: "my prefix",
+      title: "Diagram name",
+    })(makeTree());
+    const html = (result.children[0] as { value: string }).value;
+    const rootTag = html.slice(0, html.indexOf(">"));
+    expect(rootTag).toContain('id="my prefix-0"');
+    expect(rootTag).toContain('aria-label="Diagram name"');
+    expect(rootTag).not.toContain("aria-labelledby=");
+    expect(html).not.toContain("<title");
+    expect(html).toContain("<style");
+    expect(html).toContain("<g");
+
+    const leading = await remarkMermaidMotion({
+      idPrefix: " my-prefix ",
+      title: "Diagram name",
+    })(makeTree());
+    const leadingHtml = (leading.children[0] as { value: string }).value;
+    const leadingRoot = leadingHtml.slice(0, leadingHtml.indexOf(">"));
+    expect(leadingRoot).toContain('id=" my-prefix -0"');
+    expect(leadingRoot).toContain('aria-label="Diagram name"');
+    expect(leadingRoot).not.toContain("aria-labelledby=");
+    expect(leadingHtml).not.toContain("<title");
+  });
+
   it("reports invalid titles with the contextual diagram id", async () => {
     const tree = {
       type: "root",

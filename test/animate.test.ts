@@ -370,6 +370,51 @@ describe("animateMermaidSvg", () => {
     expect(one).not.toEqual(two);
   });
 
+  it("falls back to aria-label for whitespace-containing root ids", async () => {
+    const input =
+      '<svg id="order flow" role="img" aria-roledescription="flowchart" aria-label="Old label" aria-labelledby="old-ref" aria-describedby="existing-desc"><title id="old-ref">Old title</title><desc id="existing-desc">Existing description</desc><g></g></svg>';
+    const svg = animateMermaidSvg(input, { title: "Order flow" });
+    const rootTag = svg.slice(0, svg.indexOf(">"));
+
+    expect(rootTag).toContain('id="order flow"');
+    expect(rootTag).toContain('aria-label="Order flow"');
+    expect(rootTag).not.toContain("aria-labelledby=");
+    expect(svg).not.toContain("<title");
+    expect(svg).toContain(
+      '<desc id="existing-desc">Existing description</desc>',
+    );
+    expect(rootTag).toContain('aria-describedby="existing-desc"');
+    const styleIndex = svg.indexOf("<style");
+    const descIndex = svg.indexOf('<desc id="existing-desc">');
+    const groupIndex = svg.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(descIndex).toBeGreaterThan(styleIndex);
+    expect(groupIndex).toBeGreaterThan(descIndex);
+
+    const rendered = await renderMermaidMotion(flowchartSource, {
+      id: "order flow",
+      title: "Order flow",
+    });
+    expect(rendered).toContain('id="order flow"');
+    expect(rendered).toContain('aria-label="Order flow"');
+    expect(rendered).not.toContain("aria-labelledby=");
+    expect(rendered).not.toContain("<title");
+
+    for (const id of ["order\tflow", "", " order "]) {
+      const boundaryInput = `<svg id="${id}" role="img" aria-labelledby="old-ref" aria-describedby="old-desc"><title id="old-ref">Old</title><desc id="old-desc">Details</desc><g></g></svg>`;
+      const boundarySvg = animateMermaidSvg(boundaryInput, {
+        title: "Order flow",
+      });
+      const boundaryRoot = boundarySvg.slice(0, boundarySvg.indexOf(">"));
+      expect(boundaryRoot).toContain(`id="${id}"`);
+      expect(boundaryRoot).toContain('aria-label="Order flow"');
+      expect(boundaryRoot).not.toContain("aria-labelledby=");
+      expect(boundarySvg).not.toContain("<title");
+      expect(boundarySvg).toContain('<desc id="old-desc">Details</desc>');
+      expect(boundaryRoot).toContain('aria-describedby="old-desc"');
+    }
+  });
+
   it("replaces competing names on an id-bearing root and preserves description", () => {
     const input =
       '<svg id="existing" role="img" aria-roledescription="flowchart" aria-label="Old label" aria-labelledby="old-ref" aria-describedby="existing-desc"><title id="old-ref">Old title</title><desc id="existing-desc">Existing description</desc><g></g></svg>';

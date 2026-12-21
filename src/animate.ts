@@ -526,9 +526,15 @@ function applyAccessibleTitle(
 
   removeRootTitleElements(root);
   delete root.attribs["aria-labelledby"];
-  const rootId = root.attribs["id"]?.trim();
+  const rawRootId = root.attribs["id"];
+  const rootId =
+    rawRootId !== undefined &&
+    rawRootId.length > 0 &&
+    !/[\t\n\f\r ]/.test(rawRootId)
+      ? rawRootId
+      : undefined;
 
-  if (rootId !== undefined && rootId.length > 0) {
+  if (rootId !== undefined) {
     delete root.attribs["aria-label"];
     root.attribs["aria-labelledby"] = `${rootId}-title`;
     const titleElement = new Element("title", { id: `${rootId}-title` }, [
