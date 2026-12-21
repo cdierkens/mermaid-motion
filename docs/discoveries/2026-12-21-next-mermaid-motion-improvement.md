@@ -1,6 +1,6 @@
 ---
 title: Next highest-impact improvement for mermaid-motion
-status: draft
+status: active
 date: 2026-12-21
 ---
 
@@ -193,4 +193,12 @@ Immediate small alternative outside the ranking: fix the false README install in
 
 ## Selection
 
-Pending H1 selection.
+H1 approved the ranking order on 2026-12-21. Backlog tickets, in approved order:
+
+1. Accessible inline SVG naming and titles: https://github.com/cdierkens/mermaid-motion/issues/2
+2. Publish mermaid-motion to npm and replace Git commit pins: https://github.com/cdierkens/mermaid-motion/issues/6
+3. Diagram-scoped scroll timeline that preserves flow order: https://github.com/cdierkens/mermaid-motion/issues/4
+4. Public docs and demo site with theming recipes: https://github.com/cdierkens/mermaid-motion/issues/5
+5. Test the generic fallback and clarify coverage claims: https://github.com/cdierkens/mermaid-motion/issues/3
+
+No stage label is set on these backlog tickets. Planning starts only after a human pulls a ticket into planning.
