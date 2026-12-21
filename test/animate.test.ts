@@ -442,6 +442,64 @@ describe("animateMermaidSvg", () => {
     expect(groupIndex).toBeGreaterThan(descIndex);
   });
 
+  it("rejects titles containing XML 1.0-invalid characters", async () => {
+    const invalidTitles = [
+      "a\u0000b",
+      "a\u000Bb",
+      "a\u000Cb",
+      "a\uD800b",
+      "a\uFFFEb",
+      "a\uFFFFb",
+      "\u000BValid",
+      "Valid\u000C",
+    ];
+
+    for (const title of invalidTitles) {
+      expect(() => animateMermaidSvg("<svg></svg>", { title })).toThrow(
+        RangeError,
+      );
+      expect(() => animateMermaidSvg("<svg></svg>", { title })).toThrow(
+        "title contains characters that are not valid in XML 1.0.",
+      );
+      await expect(
+        renderMermaidMotion(flowchartSource, { id: "invalid-title", title }),
+      ).rejects.toThrow(
+        "title contains characters that are not valid in XML 1.0.",
+      );
+    }
+
+    expect(() =>
+      animateMermaidSvg('<svg role="img"></svg>', { title: "a\u000Bb" }),
+    ).toThrow("title contains characters that are not valid in XML 1.0.");
+
+    const valid = await renderMermaidMotion(flowchartSource, {
+      id: "valid-xml",
+      title: "Line\tBreak 😀",
+    });
+    expect(valid).toContain('aria-labelledby="valid-xml-title"');
+    expect(valid).toContain(
+      '<title id="valid-xml-title">Line\tBreak &#128512;</title>',
+    );
+  });
+
+  it("characterizes explicit ids that collide with a derived title id", async () => {
+    const first = await renderMermaidMotion(flowchartSource, {
+      id: "foo",
+      title: "First",
+    });
+    const second = await renderMermaidMotion(flowchartSource, {
+      id: "foo-title",
+      title: "Second",
+    });
+
+    expect(first).toContain('id="foo"');
+    expect(first).toContain('aria-labelledby="foo-title"');
+    expect(first).toContain('<title id="foo-title">First</title>');
+    expect(second).toContain('id="foo-title"');
+    expect(second).toContain('aria-labelledby="foo-title-title"');
+    expect(second).toContain('<title id="foo-title-title">Second</title>');
+  });
+
   it("rejects invalid options and non-SVG input", () => {
     expect(() => animateMermaidSvg("<svg></svg>", { delay: -1 })).toThrow(
       RangeError,

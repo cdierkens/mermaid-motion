@@ -23,9 +23,17 @@ function oneOf(value, allowed, fallback, name) {
 	if (!allowed.includes(resolved)) throw new RangeError(`${name} must be one of ${allowed.join(", ")}.`);
 	return resolved;
 }
+function isXml10Text(value) {
+	for (const character of value) {
+		const codePoint = character.codePointAt(0);
+		if (codePoint === void 0 || codePoint !== 9 && codePoint !== 10 && codePoint !== 13 && (codePoint < 32 || codePoint >= 55296 && codePoint <= 57343 || codePoint === 65534 || codePoint === 65535)) return false;
+	}
+	return true;
+}
 function optionalTitle(value) {
 	if (value === void 0) return void 0;
 	if (typeof value !== "string") throw new RangeError("title must be a non-empty string.");
+	if (!isXml10Text(value)) throw new RangeError("title contains characters that are not valid in XML 1.0.");
 	const trimmed = value.trim();
 	if (trimmed.length === 0) throw new RangeError("title must be a non-empty string.");
 	return trimmed;

@@ -69,10 +69,34 @@ function oneOf<T extends string>(
   return resolved;
 }
 
+function isXml10Text(value: string): boolean {
+  for (const character of value) {
+    const codePoint = character.codePointAt(0);
+    if (
+      codePoint === undefined ||
+      (codePoint !== 0x9 &&
+        codePoint !== 0xa &&
+        codePoint !== 0xd &&
+        (codePoint < 0x20 ||
+          (codePoint >= 0xd800 && codePoint <= 0xdfff) ||
+          codePoint === 0xfffe ||
+          codePoint === 0xffff))
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
 function optionalTitle(value: string | undefined): string | undefined {
   if (value === undefined) return undefined;
   if (typeof value !== "string") {
     throw new RangeError("title must be a non-empty string.");
+  }
+  if (!isXml10Text(value)) {
+    throw new RangeError(
+      "title contains characters that are not valid in XML 1.0.",
+    );
   }
   const trimmed = value.trim();
   if (trimmed.length === 0) {

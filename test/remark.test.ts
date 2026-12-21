@@ -197,6 +197,30 @@ describe("remarkMermaidMotion", () => {
     );
   });
 
+  it("reports XML 1.0-invalid titles with the contextual diagram id", async () => {
+    const tree = {
+      type: "root",
+      children: [{ type: "code", lang: "mermaid", meta: null, value: diagram }],
+    } as unknown as Root;
+
+    await expect(
+      remarkMermaidMotion({ idPrefix: "bad-xml", title: "Bad\u0000title" })(
+        tree,
+      ),
+    ).rejects.toThrow(
+      "mermaid-motion failed to render diagram bad-xml-0: title contains characters that are not valid in XML 1.0.",
+    );
+
+    await expect(
+      remarkMermaidMotion({
+        idPrefix: "leading-bad",
+        title: "\u000BLeadingTitle",
+      })(tree),
+    ).rejects.toThrow(
+      "mermaid-motion failed to render diagram leading-bad-0: title contains characters that are not valid in XML 1.0.",
+    );
+  });
+
   it("reports the diagram id when Mermaid fails", async () => {
     const tree = {
       type: "root",
