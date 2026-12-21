@@ -1,0 +1,71 @@
+{
+  "name": "mermaid-motion",
+  "version": "0.1.0",
+  "description": "Build-time animated Mermaid diagrams with CSS, no client JavaScript.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "keywords": [
+    "mermaid",
+    "diagrams",
+    "svg",
+    "animation",
+    "css",
+    "remark",
+    "astro",
+    "markdown"
+  ],
+  "homepage": "https://github.com/cdierkens/mermaid-motion#readme",
+  "bugs": {
+    "url": "https://github.com/cdierkens/mermaid-motion/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cdierkens/mermaid-motion.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./render": {
+      "types": "./dist/render.d.ts",
+      "default": "./dist/render.js"
+    },
+    "./remark": {
+      "types": "./dist/remark.d.ts",
+      "default": "./dist/remark.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm typecheck && pnpm test && pnpm build && pnpm format:check",
+    "prepublishOnly": "pnpm check"
+  },
+  "dependencies": {
+    "dom-serializer": "^3.2.0",
+    "domhandler": "^6.0.1",
+    "htmlparser2": "^12.0.0",
+    "mermaid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.0.0",
+    "@types/unist": "^3.0.3",
+    "prettier": "^3.6.0",
+    "tsdown": "^0.23.0",
+    "typescript": "^6.0.0",
+    "vitest": "^5.0.0"
+  }
+}
