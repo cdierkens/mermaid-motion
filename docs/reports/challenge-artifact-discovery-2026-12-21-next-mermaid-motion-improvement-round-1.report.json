@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "discovery-goal-fit",
+      "status": "fail",
+      "evidence": "All five candidates advance the stated public open-source goal and preserve CSS-only output, Mermaid 13, existing exports/options, and both consumers. Fail on F1: candidate 3 effort at line 123 proposes adding browser or headless tests, while line 17 says do not add a headless browser, Playwright, JSDOM, or a client Mermaid runtime without limiting that ban to runtime/build dependencies; package.json has no browser test tooling today. The candidate therefore conflicts with or leaves ambiguous a stated constraint and hides the test-tooling decision inside medium effort."
+    },
+    {
+      "id": "discovery-evidence",
+      "status": "fail",
+      "evidence": "Verified on HEAD 851fed3: pnpm check passes typecheck, 16 tests in 2 files, tsdown build, and Prettier; package.json is mermaid-motion@0.1.0 with exports ., ./render, ./remark and prepublishOnly; npm view mermaid-motion returns E404; npm whoami returns E401; dierkens.dev and skills both pin the commit 851fed374d3bc4e632ccdf4559e76bf0985cdf84 and both lockfiles use the codeload tarball; CI workflow runs pnpm check; a rendered flowchart LR; A --> B root has role=img and aria-roledescription=flowchart with no aria-label, aria-labelledby, or title; options/render/remark expose no naming option; timeline renders 4 generic and 0 node/edge elements; live blog HTML has 4 inline motion SVGs with no title child, aria-label, or aria-labelledby; headless Chrome measured 4 motion SVGs and 167 ViewTimeline animations; dierkens.dev global.css has 73 --mermaid-* lines 59-151 and astro.config.mjs:25 sets theme base; skills renders sdlc-workflow.svg at build time and wraps it in img alt. Fail on F5: several cited line ranges and counts do not match sources, and the line 32 build-output reduction claim has no reproducible command or artifact."
+    },
+    {
+      "id": "discovery-duplicates",
+      "status": "fail",
+      "evidence": "Direct read-only GitHub reads on 2026-12-21 show 0 issues, open PR #1 Configure Renovate (author app/renovate, created 2026-12-21T17:42:55Z, adds renovate.json), and branch renovate/configure. Artifact line 163 says no existing issues or PRs were found, which is contradicted by PR #1. PR #1 is unrelated to all five candidates, and no existing discovery, spec, plan, or shipped code covers any candidate, so no product duplicate is missed. docs/agents/issue-tracker.md is absent and setup-repo is still required before ticket capture, but direct gh reads made duplicate evaluation possible. See F6."
+    },
+    {
+      "id": "discovery-patterns",
+      "status": "fail",
+      "evidence": "Audited all five comparables and their cited README/npm/GitHub metadata on 2026-12-21: animate-mermaid 0.3.0 MIT with flow-ordered reveal, node/edge effects, pure CSS keyframes, adapters and animated-mermaid element, SVG/GIF/PNG export, playback controls, reduced motion, and img playback claim; rehype-mermaid 3.0.0 and mermaid-isomorphic 3.1.0 MIT with Playwright peer/README requirement, four output strategies, and no motion model; diagraw GitHub MIT with npm E404, flow-axis ordering, pathLength/dashoffset draw, fade cascade, baked stylesheet, scroll mode, Next.js editor, and portability table; mermaid-animator 0.9.1 MIT with all-types claim, glowing dots, flow scripts, pan/zoom/inspect, themes, GIF/WebM/SVG export, ESM/UMD, and CLI --check; pele-animate 0.19.1 MIT with plain Mermaid source, comment-pinned steps, controls, keyboard, icons, reduced motion, themes, diagram types, and DOM runtime. Table stakes, strengths, gaps, non-examples, differentiation, and not-audited pages are recorded. Fail on F4: animate-mermaid peer range and stylesheet size are misstated, and rehype-mermaid Astro compatibility is asserted without README support."
+    },
+    {
+      "id": "discovery-ranking",
+      "status": "pass",
+      "evidence": "The ranking is explicit from 1 to 5 and each candidate records impact, confidence with a basis, effort, risk, reversibility, unknowns, and what evidence would change the order. Candidate 1 leads on the smallest high-confidence accessibility gap; candidate 2 on adoption and the false install command with credential and irreversibility risk; candidate 3 on the signature scroll feature with browser compatibility risk; candidate 4 on adoption with inferred demand, hosting risk, and API coupling; candidate 5 on completeness with lower current consumer demand. Findings F1-F3 require reworking candidate scope, constraint, and alternatives before final ranking, but the ranking method itself uses the required criteria."
+    },
+    {
+      "id": "discovery-hidden-cost",
+      "status": "pass",
+      "evidence": "Hidden costs are recorded for every candidate: candidate 2 records npm auth and ownership, release gate, publishing irreversibility, patch-only recovery, committed dist status, and consumer lock updates; candidate 3 records cross-browser named view-timeline risk, browser or headless test work, initial-viewport behavior, and standalone img behavior, with the constraint ambiguity captured in F1; candidate 4 records hosting ownership, deployment credentials and domain, and maintenance surface; candidate 5 records Mermaid 13 AST stability, nested animation/layout risk, and fixture maintenance; candidate 1 records duplicate ids and snapshot-preserving opt-in risk. No material migration, dependency, operational, support, or cross-repo cost is omitted."
+    },
+    {
+      "id": "discovery-alternatives",
+      "status": "fail",
+      "evidence": "Alternatives and non-goals exclude client playback controls, raster or video export, hosted editors, framework adapters, flow scripts/icons, Playwright/JSDOM rendering, and tracker setup. Fail on F2: candidate 5 bundles two different outcomes, extending flow-aware scheduling versus documenting and testing the existing generic fallback, across many diagram types, leaving effort and acceptance ambiguous. Fail on F3: no smaller safer alternative corrects the false README install command while npm publication is credential-blocked and irreversible; README install correction is absent from both candidates and alternatives."
+    },
+    {
+      "id": "discovery-unknowns",
+      "status": "pass",
+      "evidence": "Every candidate has explicit unknowns and ranking-change evidence. Assumptions and open questions cover the immediate goal, consumer baseline, npm login/token, external page freshness, accessible naming API shape, scroll interaction model, 0.1.0 release timing, non-flow diagram demand, and hosting/release ownership. Demand is marked as inferred, observable behavior is separated from guesses, and the missing tracker configuration is stated with setup-repo as the required action. Incorrect factual claims are recorded under F4-F6 rather than hidden as unknowns."
+    },
+    {
+      "id": "discovery-status",
+      "status": "pass",
+      "evidence": "Frontmatter has title, status: draft, and date: 2026-12-21; the discover template requires draft before human selection, and Selection says Pending H1 selection. The artifact is a new dated file under docs/discoveries with no earlier dated record rewritten or duplicated and no em dashes. No earlier report exists for this key, so this is round 1. During this challenge only this round-1 report was created; the artifact, code, docs, consumer repos, and tracker state were not edited."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md constraint at line 17 and candidate 3 effort at line 123. Trigger: line 17 says do not add a headless browser, Playwright, JSDOM, or a client Mermaid runtime, while candidate 3 proposes adding browser or headless tests without limiting that ban to runtime or build-rendering dependencies; package.json has no browser test tooling today. Consequence: planning candidate 3 could either violate the stated constraint or leave its verification method and dependency cost unresolved, changing feasibility and effort. Fix direction: state explicitly whether dev-only browser or headless test tooling is allowed, or change the candidate to use manual browser checks or existing tooling without adding a headless browser or Playwright, and account for that test approach in effort and risk.",
+      "evidence": "Artifact lines 17 and 123; package.json:47-55 shows pnpm check runs typecheck, vitest, tsdown build, and Prettier; package.json:62-70 has no playwright, jsdom, or browser test dependency.",
+      "location": "docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md lines 17, 123"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "Location: docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md candidate 5 outcome at line 143, effort and risk at lines 147-148, and ranking item 5 at line 159. Trigger: candidate 5 says extend flow-aware scheduling beyond n:/e: and m:/p:, or explicitly document and test the generic fallback, and groups clusters/subgraphs, timeline, journey, pie, gantt, mindmap, and other Mermaid 13 types into one item. Consequence: selecting candidate 5 leaves unclear whether the unit is a small documentation and test task or a broader per-type scheduling project, so effort, risk, acceptance, and rank cannot be compared reliably. Fix direction: split it into a fallback documentation and fixture-test candidate and a separate flow-aware cluster or diagram-type scheduling candidate, then rank each independently or move the unchosen direction to alternatives.",
+      "evidence": "Artifact lines 143-150 and 159; src/animate.ts:379-461; README.md:118; a rendered subgraph diagram produced 3 node, 2 edge, and 1 generic s:S element, showing cluster behavior differs from non-graph generic fallback.",
+      "location": "docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md lines 143-150, 159"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Location: docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md candidate 2 outcome, evidence, risk, and reversibility at lines 107-113, ranking item 2 at line 156, and alternatives at lines 170-176. Trigger: README line 20 tells users to run pnpm add -D mermaid-motion while npm returns E404 and the current shell has no npm auth (E401), but the only proposed fix is irreversible npm publication bundled with consumer pin migration; neither candidates nor alternatives include correcting the README install instruction or adding a Git-install fallback now. Consequence: a false public install command stays live until owner credentials and release approval arrive, and H1 has no small reversible option for the documentation part of the gap. Fix direction: add an explicit small alternative or candidate to make README install instructions truthful now, such as a Git pin or not-yet-published note, and keep npm publication plus semver pin migration as the gated release candidate.",
+      "evidence": "README.md:20; npm view mermaid-motion returns E404; npm whoami returns E401; artifact lines 108, 112-115, 156, and 170-176; package.json:54 prepublishOnly: pnpm check.",
+      "location": "docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md lines 107-113, 156, 170-176"
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "summary": "Location: docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md animate-mermaid bullets at lines 41-42 and rehype-mermaid bullet at line 50. Trigger: line 41 calls Mermaid 12 a peer dependency, but animate-mermaid 0.3.0 package metadata declares mermaid >=10.9.0 and react >=17, with Mermaid ^12.3.0 only as a devDependency tested in the README; line 42 calls the stylesheet about 6 KB gzipped core, while README line 6 says the core is about 6 KB gzipped and the published package has no CSS file; line 50 asserts Astro compatibility for rehype-mermaid although its README documents remark, React, and MDX, not Astro. Consequence: comparable metadata and feature gaps are overstated or unsupported, weakening the pattern-matching evidence used to differentiate mermaid-motion. Fix direction: describe animate-mermaid as peer range >=10.9.0 and tested with Mermaid 12, describe the core as about 6 KB gzipped without calling it a stylesheet, and cite an Astro integration source for rehype-mermaid or drop Astro from observed table stakes.",
+      "evidence": "npm view animate-mermaid --json: version 0.3.0, license MIT, peerDependencies mermaid >=10.9.0 and react >=17; animate-mermaid README lines 6, 7, and 12; unpkg animate-mermaid@0.3.0 metadata lists dist JS/d.ts plus README, CHANGELOG, LICENSE, and no CSS; rehype-mermaid README lines 35-52 and 267-368 cover unified, remark, React, and MDX with no Astro mention; npm view rehype-mermaid returns 3.0.0 MIT.",
+      "location": "docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md lines 41-42, 50"
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "summary": "Location: docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md lines 29, 30, 31, 32, 120, 132, 144 and package.json citations at lines 25 and 108. Trigger: several evidence citations and counts do not match repository sources. Lines 29 and 120 cite src/animate.ts:463-484 as computing flow-ordered --mm-delay variables, but those lines are motionCss keyframes and base rules; scheduleGraph computes delays at 88-227, apply functions attach them at 235-377, and the scroll override is at 494-512. Lines 30 and 132 call the skills themeVariables object 12-key, but site/scripts/render-workflow-diagram.ts:19-32 defines 11 keys and lines 34-43 are a helper. Lines 25 and 108 attach package.json files:['dist'] to lines 47-55, while files is lines 30-32. Lines 31 and 144 cite test ranges 104-183 and 175-186 for coverage that starts with flowchart tests at 36-102 and ends with Gantt assertions at 179-186. Line 32 states build output was reduced without a path, command, or log citation. Consequence: reviewers following the citations find the wrong code or counts, weakening auditability and risking mis-scoped planning. Fix direction: correct each line reference and count against current files, cite the exact delay computation and attachment ranges plus the scroll override, and add a reproducible command or artifact for the consumer build-output claim or narrow it to the current verified state.",
+      "evidence": "src/animate.ts:88-227, 235-377, 463-512; skills site/scripts/render-workflow-diagram.ts:19-43 defines keys background, clusterBkg, clusterBorder, edgeLabelBackground, fontFamily, lineColor, primaryBorderColor, primaryColor, primaryTextColor, secondaryColor, and tertiaryColor (11 keys); package.json:30-32 and 47-55; test/animate.test.ts:36-102, 104-183, 175-186; current dierkens.dev package.json and source show no MermaidLoader or mermaid dependency, but no historical build-output diff is cited.",
+      "location": "docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md lines 25, 29-32, 108, 120, 132, 144"
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "summary": "Location: docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md Duplicates and already-solved work at line 163 and repo status at line 19. Trigger: line 163 says no existing issues or PRs were found, but read-only GitHub reads on 2026-12-21 show 0 issues, 1 open PR #1 Configure Renovate (app/renovate, created 2026-12-21T17:42:55Z, adds renovate.json), and remote branch renovate/configure. Consequence: duplicate accounting reports a false repository state, and a human could miss the open Renovate onboarding PR even though it does not cover any product candidate. Fix direction: replace the no-PR wording with the verified state of 0 issues, one unrelated open Renovate onboarding PR #1 and branch renovate/configure, and no product PR covering the candidates, while keeping the explicit note that docs/agents/issue-tracker.md is absent so setup-repo is required before ticket creation.",
+      "evidence": "gh pr list --repo cdierkens/mermaid-motion --state all --json number,title,state,author,createdAt,files,url returns PR #1 OPEN by app/renovate adding renovate.json; gh api repos/cdierkens/mermaid-motion reports issues.totalCount 0 and pullRequests.totalCount 1; gh api repos/cdierkens/mermaid-motion/branches lists main and renovate/configure; git ls-remote --heads origin lists 851fed374d3bc4e632ccdf4559e76bf0985cdf84 main and 699b3b3529bedafcd8f98e97093b6ded98b3c3aa renovate/configure.",
+      "location": "docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md lines 19, 163"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The artifact's stated goal and constraints are the authoritative goal because no separate ticket or prompt was supplied for this challenge.",
+      "impact": "low",
+      "validation": "Confirm the goal and constraints when H1 selects candidates."
+    },
+    {
+      "text": "The local dierkens.dev and skills checkouts represent the two consumers named by the discovery at challenge time.",
+      "impact": "low",
+      "validation": "Re-check both consumer manifests and run their builds when implementing a selected candidate."
+    },
+    {
+      "text": "External npm and GitHub metadata observed on 2026-12-21 is current for this round and can change before planning or release.",
+      "impact": "low",
+      "validation": "Re-fetch all comparable package versions and GitHub state before planning a selected candidate."
+    },
+    {
+      "text": "Direct read-only gh issue and PR reads are sufficient to evaluate duplicate coverage even though docs/agents/issue-tracker.md is absent; configured tracker operations remain unavailable.",
+      "impact": "medium",
+      "validation": "Run setup-repo before creating or reading tracker tickets after human selection."
+    }
+  ],
+  "openQuestions": [
+    "Should candidate 3 allow dev-only browser or headless test tooling, or must it avoid adding Playwright and any headless browser entirely?",
+    "Should candidate 5 be split into generic fallback documentation and tests versus per-type flow-aware scheduling, and which piece should be ranked?",
+    "Should the false README install instruction be corrected now as a small reversible candidate independent of npm publication?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Verified the artifact in full against repository HEAD 851fed3; ran pnpm check (16 tests pass, typecheck, build, and Prettier pass); rendered flowchart, timeline, pie, and subgraph fixtures; inspected local src, test, README, CI, and both consumer checkouts; measured the live blog with curl and headless Chrome (4 inline motion SVGs, 167 ViewTimeline animations); re-fetched all five comparable READMEs, npm metadata, and GitHub repository state; and ran direct gh issue, PR, and branch reads (0 issues, open Renovate PR #1, branch renovate/configure). No required audit is missing for the discovery checks: docs/agents/issue-tracker.md is absent, so configured tracker operations and ticket capture remain unverified and setup-repo is required before tickets, but direct GitHub reads covered duplicate evidence. Open risks are F1-F3 (candidate 3 constraint and test-tooling conflict, candidate 5 bundled scope, missing smaller README-install alternative) and F4-F6 (animate-mermaid and rehype-mermaid metadata inaccuracies, mismatched citations and counts, false no-PR duplicate statement). Confidence would rise by fixing those items, confirming the constraint and candidate splits, and running a fresh challenge. The consumer historical build-output reduction and the skills SVG image-animation observation were not independently re-measured beyond current source and the live blog check. External pages and package metadata can change. No documented calibration exists for this skill version, model, and harness, so uncertainty is uncalibrated.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "Confidence 70 is below the default 80 progression threshold because F1-F6 leave a constraint conflict, bundled candidate scope, a missing smaller alternative, and evidence and duplicate-accounting defects unresolved.",
+      "The discovery needs revision and a fresh challenge before it is clear for H1 selection.",
+      "docs/agents/issue-tracker.md is absent, so setup-repo is still required before ticket creation after human selection."
+    ]
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.confidence": 70,
+    "challenge.findings_total": 6,
+    "challenge.risks_open": 6,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 9,
+    "challenge.checks_failed": 5
+  }
+}

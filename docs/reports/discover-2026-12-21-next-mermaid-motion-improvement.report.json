@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "skill": "discover",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md",
+  "outcome": "blocked",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "repo-context",
+      "status": "pass",
+      "evidence": "Read README.md, package.json, src/index.ts, src/options.ts, src/animate.ts, src/render.ts, src/remark.ts, test/animate.test.ts, test/remark.test.ts, CI workflow, package metadata, and git history at HEAD 851fed3 on 2026-12-21. pnpm check passed typecheck, 16 Vitest tests across 2 files, tsdown build, and Prettier check. Inspected both consumer checkouts: dierkens.dev at commit ed38906 and skills at commit 3447a09."
+    },
+    {
+      "id": "issue-scan",
+      "status": "not_run",
+      "evidence": "docs/agents/issue-tracker.md and AGENTS.md are absent, so configured issue and PR tracker operations were not run. Read-only gh issue, PR, and branch reads on 2026-12-21 found 0 issues, open PR #1 Configure Renovate (author app/renovate, created 2026-12-21T17:42:55Z, adds renovate.json), and branch renovate/configure. PR #1 is unrelated and excluded. Run setup-repo before creating or reading tickets through the tracker."
+    },
+    {
+      "id": "pattern-matching",
+      "status": "pass",
+      "evidence": "Framed the public build-time Mermaid animation library category and audited 5 comparable sections with URLs and 2026-12-21 access dates: animate-mermaid (npm 0.3.0), rehype-mermaid/mermaid-isomorphic (npm 3.0.0/3.1.0), diagraw (GitHub), mermaid-animator (npm 0.9.1), and pele-animate (npm 0.19.1). Recorded table stakes, observed strengths, gaps here, non-examples, differentiation, and pages not audited."
+    },
+    {
+      "id": "evidence",
+      "status": "pass",
+      "evidence": "Every material claim cites repository paths and line ranges, npm/GitHub metadata, generated SVG checks (role=img without accessible name, timeline generic output, subgraph cluster output, mindmap node output), consumer package pins and theming counts, or comparable README URLs with access date. Unverified credentials, external page freshness, and tracker behavior are explicit unknowns. Fresh challenge round 3 verified the evidence and assigned confidence 90."
+    },
+    {
+      "id": "ranking",
+      "status": "pass",
+      "evidence": "Five distinct candidates ranked with impact, confidence, effort, risk, reversibility, unknowns, and what would change the ranking. Open PR #1 excluded; prior art documented. Alternatives record the small reversible README install correction, deferred flow-aware scheduling, and excluded client/runtime features."
+    },
+    {
+      "id": "artifact",
+      "status": "pass",
+      "evidence": "Wrote docs/discoveries/2026-12-21-next-mermaid-motion-improvement.md with status draft, date 2026-12-21, and Pending H1 selection, plus this report. Challenge rounds: round 1 partial/revise confidence 70 (F1-F6), round 2 partial/revise confidence 78 (F7-F8), round 3 pass/proceed confidence 90 with no findings. No library code, package, consumer repo, or tracker state changed."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The immediate goal is making mermaid-motion useful and credible as a public open-source library, not expanding into a hosted player or interactive authoring app.",
+      "impact": "high",
+      "validation": "Confirm during H1 selection."
+    },
+    {
+      "text": "The two current consumers remain the acceptance baseline during small changes; any new option should be backwards compatible.",
+      "impact": "high",
+      "validation": "Run both consumer builds when implementing a selected candidate."
+    },
+    {
+      "text": "npm publication requires the owner's npm login or token; the current shell has no valid npm auth (npm whoami returned 401).",
+      "impact": "medium",
+      "validation": "Owner runs npm login and approves release."
+    },
+    {
+      "text": "External README and npm observations from 2026-12-21 remain representative; comparable pages can change.",
+      "impact": "low",
+      "validation": "Recheck live URLs before planning a release or feature comparison."
+    }
+  ],
+  "openQuestions": [
+    "Should inline accessibility use an explicit title or ariaLabel option, derive a label from the Mermaid source, or require consumers to supply their own figure wrapper?",
+    "Should scroll mode be a flow-scrubbed diagram timeline or the current per-element spatial reveal, and what should a diagram in the first viewport do?",
+    "Is 0.1.0 the right npm release before or after accessible naming and scroll improvements?",
+    "Which non-flow Mermaid diagram types do either consumer expect next?",
+    "Who owns docs/demo hosting and release credentials if a release or docs candidate is selected?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Verified repo baseline, 16 passing tests, generated SVG behavior, both consumer integrations, npm E404/E401 state, and five comparable READMEs/metadata on 2026-12-21. Fresh challenge rounds 1 and 2 found documentation and evidence defects that were fixed; round 3 passed with confidence 90 and no remaining findings. Missing audit: docs/agents/issue-tracker.md is absent, so configured issue/PR tracker operations and ticket capture are unverified; direct GitHub reads observed 0 issues, open PR #1, and branch renovate/configure. npm credentials, release timing, hosted docs ownership, and cross-browser scroll-timeline behavior remain unverified. What would raise confidence: run setup-repo, confirm npm authentication, and test scroll timelines in target browsers.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "H1 focus selection is pending",
+      "docs/agents/issue-tracker.md is missing; run setup-repo before ticket creation"
+    ]
+  },
+  "metrics": {
+    "discovery.candidates": 5,
+    "discovery.comparables": 5,
+    "discovery.tickets_created": 0,
+    "discovery.confidence": 90,
+    "discovery.audits_missing": 1
+  }
+}
