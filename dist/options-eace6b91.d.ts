@@ -20,6 +20,8 @@ export interface MermaidMotionOptions {
   readonly edgeEffect?: EdgeEffect;
   /** Disable all motion under `prefers-reduced-motion: reduce`. Default `true`. */
   readonly respectReducedMotion?: boolean;
+  /** Optional accessible name; trimmed and applied as a title or aria-label on the root SVG. */
+  readonly title?: string;
 }
 export interface ResolvedMermaidMotionOptions {
   readonly mode: MotionMode;
@@ -31,5 +33,6 @@ export interface ResolvedMermaidMotionOptions {
   readonly nodeEffect: NodeEffect;
   readonly edgeEffect: EdgeEffect;
   readonly respectReducedMotion: boolean;
+  readonly title: string | undefined;
 }
 export declare function resolveOptions(options?: MermaidMotionOptions): ResolvedMermaidMotionOptions;

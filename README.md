@@ -51,6 +51,17 @@ flowchart LR
 
 The fence becomes an inline `<svg>` at build time. You can remove any client-side Mermaid loader from that page.
 
+For per-diagram accessible labels in Markdown, use Mermaid's native `accTitle:` and `accDescr:` lines immediately after the diagram type line, not in frontmatter:
+
+```mermaid
+flowchart LR
+  accTitle: Order flow
+  accDescr: Customers place orders and pay
+  A --> B
+```
+
+When no `title` option is passed, `mermaid-motion` preserves the native `<title>`, `<desc>`, `aria-labelledby`, and `aria-describedby` output. Passing `title` to the plugin overrides those accessible names for every diagram it renders. Use `accTitle` for individual fences and `title` when one label applies to all diagrams or when calling the API directly.
+
 The plugin accepts every motion option plus:
 
 | Option     | Default | Description                       |
@@ -72,9 +83,11 @@ const svg = await renderMermaidMotion(
     participant S as Server
     U->>S: Request
     S-->>U: Response`,
-  { mode: "scroll" },
+  { mode: "scroll", title: "Request flow" },
 );
 ```
+
+Repeat direct renders of the same source in one page with distinct `id` values so root and `<title>` ids stay unique.
 
 Animate an SVG that Mermaid already rendered:
 
@@ -84,6 +97,7 @@ import { animateMermaidSvg } from "mermaid-motion";
 const animated = animateMermaidSvg(existingMermaidSvg, {
   mode: "load",
   edgeEffect: "draw",
+  title: "Order flow",
 });
 ```
 
@@ -91,17 +105,18 @@ const animated = animateMermaidSvg(existingMermaidSvg, {
 
 ## Options
 
-| Option                 | Default  | Description                                                                         |
-| ---------------------- | -------- | ----------------------------------------------------------------------------------- |
-| `mode`                 | `"load"` | `"load"` runs timed animations on load. `"scroll"` attaches CSS `view()` timelines. |
-| `delay`                | `0`      | Initial delay in milliseconds.                                                      |
-| `stagger`              | `70`     | Extra gap between siblings and sequential messages, in milliseconds.                |
-| `nodeDuration`         | `260`    | Node animation duration in milliseconds.                                            |
-| `edgeDuration`         | `320`    | Edge animation duration in milliseconds.                                            |
-| `labelDuration`        | `220`    | Edge label animation duration in milliseconds.                                      |
-| `nodeEffect`           | `"pop"`  | `"pop"`, `"fade"`, or `"none"`.                                                     |
-| `edgeEffect`           | `"draw"` | `"draw"`, `"fade"`, or `"none"`.                                                    |
-| `respectReducedMotion` | `true`   | Keep motion behind `prefers-reduced-motion: no-preference`.                         |
+| Option                 | Default  | Description                                                                                                       |
+| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
+| `mode`                 | `"load"` | `"load"` runs timed animations on load. `"scroll"` attaches CSS `view()` timelines.                               |
+| `delay`                | `0`      | Initial delay in milliseconds.                                                                                    |
+| `stagger`              | `70`     | Extra gap between siblings and sequential messages, in milliseconds.                                              |
+| `nodeDuration`         | `260`    | Node animation duration in milliseconds.                                                                          |
+| `edgeDuration`         | `320`    | Edge animation duration in milliseconds.                                                                          |
+| `labelDuration`        | `220`    | Edge label animation duration in milliseconds.                                                                    |
+| `nodeEffect`           | `"pop"`  | `"pop"`, `"fade"`, or `"none"`.                                                                                   |
+| `edgeEffect`           | `"draw"` | `"draw"`, `"fade"`, or `"none"`.                                                                                  |
+| `respectReducedMotion` | `true`   | Keep motion behind `prefers-reduced-motion: no-preference`.                                                       |
+| `title`                | none     | Optional accessible name; trimmed; emits `<title>` and `aria-labelledby` with an id, or `aria-label` without one. |
 
 Scroll mode uses `animation-timeline: view()` and `animation-range: entry 0% entry 100%`. Browsers without view timelines keep the timed animation. Browsers with reduced motion enabled show the finished diagram immediately.
 

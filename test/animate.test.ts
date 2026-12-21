@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { animateMermaidSvg } from "../src/index.js";
-import { renderMermaidMotion } from "../src/render.js";
+import { defaultMermaidId, renderMermaidMotion } from "../src/render.js";
 
 const flowchartSource = `flowchart LR
   A[Receive ticket] --> B{Severity?}
@@ -9,6 +9,11 @@ const flowchartSource = `flowchart LR
   B -->|P2| D[Create incident]
   C --> E[Mitigate]
   D --> E`;
+
+const titledSource = `flowchart LR
+ accTitle: Old title
+ accDescr: Old description
+ A --> B`;
 
 function delayFor(svg: string, pattern: RegExp): number {
   const tag = svg.match(pattern)?.[0];
@@ -188,6 +193,176 @@ describe("animateMermaidSvg", () => {
   it("returns an already animated SVG unchanged", async () => {
     const svg = await renderMermaidMotion(flowchartSource, { id: "once" });
     expect(animateMermaidSvg(svg)).toBe(svg);
+    expect(animateMermaidSvg(svg, { title: "Ignored" })).toBe(svg);
+  });
+
+  it("adds an explicit title with aria-labelledby and style-first order", async () => {
+    const svg = await renderMermaidMotion(flowchartSource, {
+      id: "titled",
+      mode: "load",
+      title: "Order flow",
+    });
+
+    expect(svg).toContain('id="titled"');
+    expect(svg).toContain('role="img"');
+    expect(svg).toContain('aria-roledescription="flowchart"');
+    expect(svg).toContain('aria-labelledby="titled-title"');
+    expect(svg).not.toContain("aria-label=");
+    expect(svg.match(/<title\b/g)).toHaveLength(1);
+    expect(svg).toContain('<title id="titled-title">Order flow</title>');
+    const styleIndex = svg.indexOf("<style");
+    const titleIndex = svg.indexOf('<title id="titled-title">');
+    const groupIndex = svg.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(titleIndex).toBeGreaterThan(styleIndex);
+    expect(groupIndex).toBeGreaterThan(titleIndex);
+    expect(svg).toContain('data-mermaid-motion="true"');
+    expect(svg).toContain('data-mm-mode="load"');
+  });
+
+  it("adds an explicit title in scroll mode while preserving timeline CSS", async () => {
+    const svg = await renderMermaidMotion(flowchartSource, {
+      id: "titled-scroll",
+      mode: "scroll",
+      title: "Scroll flow",
+    });
+
+    expect(svg).toContain('data-mm-mode="scroll"');
+    expect(svg).toContain("@supports (animation-timeline: view())");
+    expect(svg).toContain('aria-labelledby="titled-scroll-title"');
+    expect(svg).toContain(
+      '<title id="titled-scroll-title">Scroll flow</title>',
+    );
+    const styleIndex = svg.indexOf("<style");
+    const titleIndex = svg.indexOf('<title id="titled-scroll-title">');
+    const groupIndex = svg.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(titleIndex).toBeGreaterThan(styleIndex);
+    expect(groupIndex).toBeGreaterThan(titleIndex);
+  });
+
+  it("overrides native accTitle while preserving accDescr and order", async () => {
+    const svg = await renderMermaidMotion(titledSource, {
+      id: "diagram-1",
+      title: "New title",
+    });
+
+    expect(svg.match(/<title\b/g)).toHaveLength(1);
+    expect(svg).toContain('<title id="diagram-1-title">New title</title>');
+    expect(svg).not.toContain("Old title");
+    expect(svg).toContain('aria-labelledby="diagram-1-title"');
+    expect(svg).toContain('aria-describedby="diagram-1-desc"');
+    expect(svg).toContain('<desc id="diagram-1-desc">Old description</desc>');
+    const styleIndex = svg.indexOf("<style");
+    const titleIndex = svg.indexOf('<title id="diagram-1-title">');
+    const descIndex = svg.indexOf('<desc id="diagram-1-desc">');
+    const groupIndex = svg.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(titleIndex).toBeGreaterThan(styleIndex);
+    expect(descIndex).toBeGreaterThan(titleIndex);
+    expect(groupIndex).toBeGreaterThan(descIndex);
+  });
+
+  it("preserves native accTitle and accDescr in current style-first order when title is omitted", async () => {
+    const svg = await renderMermaidMotion(titledSource, {
+      id: "diagram-1",
+    });
+
+    const rootContent = svg.slice(svg.indexOf(">") + 1);
+    expect(rootContent.startsWith("<style")).toBe(true);
+    expect(svg).toContain('<title id="diagram-1-title">Old title</title>');
+    expect(svg).toContain('<desc id="diagram-1-desc">Old description</desc>');
+    expect(svg).toContain('aria-labelledby="diagram-1-title"');
+    expect(svg).toContain('aria-describedby="diagram-1-desc"');
+    const styleIndex = svg.indexOf("<style");
+    const titleIndex = svg.indexOf('<title id="diagram-1-title">');
+    const descIndex = svg.indexOf('<desc id="diagram-1-desc">');
+    const groupIndex = svg.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(titleIndex).toBeGreaterThan(styleIndex);
+    expect(descIndex).toBeGreaterThan(titleIndex);
+    expect(groupIndex).toBeGreaterThan(descIndex);
+  });
+
+  it("escapes markup characters in explicit title text", async () => {
+    const svg = await renderMermaidMotion(flowchartSource, {
+      id: "escaped",
+      title: 'Orders & payments <v2> "quoted"',
+    });
+
+    expect(svg).toContain('aria-labelledby="escaped-title"');
+    expect(svg).toContain(
+      '<title id="escaped-title">Orders &amp; payments &lt;v2&gt; &quot;quoted&quot;</title>',
+    );
+    expect(svg).not.toContain("<v2>");
+  });
+
+  it("uses aria-label only for an idless root and preserves description", () => {
+    const input =
+      '<svg role="img" aria-roledescription="flowchart" aria-label="Old" aria-labelledby="old-title" aria-describedby="old-desc"><title id="old-title">Old</title><desc id="old-desc">Details</desc><g></g></svg>';
+    const svg = animateMermaidSvg(input, { title: "Orders & payments" });
+    const rootTag = svg.slice(0, svg.indexOf(">"));
+
+    expect(rootTag).not.toContain(' id="');
+    expect(rootTag).toContain('aria-label="Orders &amp; payments"');
+    expect(rootTag).not.toContain("aria-labelledby=");
+    expect(svg).not.toContain("<title");
+    expect(svg).toContain('<desc id="old-desc">Details</desc>');
+    expect(rootTag).toContain('aria-describedby="old-desc"');
+    expect(rootTag).toContain('role="img"');
+    expect(rootTag).toContain('aria-roledescription="flowchart"');
+    const styleIndex = svg.indexOf("<style");
+    const descIndex = svg.indexOf('<desc id="old-desc">');
+    const groupIndex = svg.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(descIndex).toBeGreaterThan(styleIndex);
+    expect(groupIndex).toBeGreaterThan(descIndex);
+  });
+
+  it("validates and trims explicit titles", async () => {
+    for (const title of ["", "   ", 42 as never]) {
+      expect(() => animateMermaidSvg("<svg></svg>", { title })).toThrow(
+        RangeError,
+      );
+      expect(() => animateMermaidSvg("<svg></svg>", { title })).toThrow(
+        "title must be a non-empty string.",
+      );
+    }
+
+    const svg = await renderMermaidMotion(flowchartSource, {
+      id: "trimmed",
+      title: "  Trimmed title  ",
+    });
+    expect(svg).toContain('<title id="trimmed-title">Trimmed title</title>');
+    expect(svg).toContain('aria-labelledby="trimmed-title"');
+  });
+
+  it("characterizes repeated direct renders and distinct explicit ids", async () => {
+    const defaultId = defaultMermaidId(flowchartSource);
+    const first = await renderMermaidMotion(flowchartSource, {
+      title: "Shared",
+    });
+    const second = await renderMermaidMotion(flowchartSource, {
+      title: "Shared",
+    });
+    expect(first).toContain(`id="${defaultId}"`);
+    expect(second).toContain(`id="${defaultId}"`);
+    expect(first).toContain(`aria-labelledby="${defaultId}-title"`);
+    expect(second).toContain(`aria-labelledby="${defaultId}-title"`);
+
+    const one = await renderMermaidMotion(flowchartSource, {
+      id: "first",
+      title: "Shared",
+    });
+    const two = await renderMermaidMotion(flowchartSource, {
+      id: "second",
+      title: "Shared",
+    });
+    expect(one).toContain('id="first"');
+    expect(one).toContain('aria-labelledby="first-title"');
+    expect(two).toContain('id="second"');
+    expect(two).toContain('aria-labelledby="second-title"');
+    expect(one).not.toEqual(two);
   });
 
   it("rejects invalid options and non-SVG input", () => {

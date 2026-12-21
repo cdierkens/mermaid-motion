@@ -63,13 +63,103 @@ describe("remarkMermaidMotion", () => {
       ],
     } as unknown as Root;
 
-    const transform = remarkMermaidMotion({ idPrefix: "d" });
+    const transform = remarkMermaidMotion({
+      idPrefix: "d",
+      title: "Shared title",
+    });
     const result = await transform(tree);
-    expect((result.children[0] as { value: string }).value).toContain(
-      'id="d-0"',
+    const first = (result.children[0] as { value: string }).value;
+    const second = (result.children[1] as { value: string }).value;
+    expect(first).toContain('id="d-0"');
+    expect(first).toContain('<title id="d-0-title">Shared title</title>');
+    expect(first).toContain('aria-labelledby="d-0-title"');
+    expect(second).toContain('id="d-1"');
+    expect(second).toContain('<title id="d-1-title">Shared title</title>');
+    expect(second).toContain('aria-labelledby="d-1-title"');
+  });
+
+  it("applies the title option and overrides native accTitle while preserving accDescr", async () => {
+    const tree = {
+      type: "root",
+      children: [
+        {
+          type: "code",
+          lang: "mermaid",
+          meta: null,
+          value: `flowchart LR
+ accTitle: Old title
+ accDescr: Old description
+ A --> B`,
+        },
+      ],
+    } as unknown as Root;
+
+    const result = await remarkMermaidMotion({
+      idPrefix: "diagram",
+      title: "Plugin title",
+    })(tree);
+    const html = (result.children[0] as { value: string }).value;
+    expect(html).toContain('id="diagram-0"');
+    expect(html).toContain('<title id="diagram-0-title">Plugin title</title>');
+    expect(html).toContain('aria-labelledby="diagram-0-title"');
+    expect(html).toContain('aria-describedby="diagram-0-desc"');
+    expect(html).toContain('<desc id="diagram-0-desc">Old description</desc>');
+    expect(html).not.toContain("Old title");
+    const styleIndex = html.indexOf("<style");
+    const titleIndex = html.indexOf('<title id="diagram-0-title">');
+    const descIndex = html.indexOf('<desc id="diagram-0-desc">');
+    const groupIndex = html.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(titleIndex).toBeGreaterThan(styleIndex);
+    expect(descIndex).toBeGreaterThan(titleIndex);
+    expect(groupIndex).toBeGreaterThan(descIndex);
+  });
+
+  it("preserves native accTitle and accDescr without a title option", async () => {
+    const tree = {
+      type: "root",
+      children: [
+        {
+          type: "code",
+          lang: "mermaid",
+          meta: null,
+          value: `flowchart LR
+ accTitle: Native title
+ accDescr: Native description
+ A --> B`,
+        },
+      ],
+    } as unknown as Root;
+
+    const result = await remarkMermaidMotion({ idPrefix: "native" })(tree);
+    const html = (result.children[0] as { value: string }).value;
+    expect(html).toContain('<title id="native-0-title">Native title</title>');
+    expect(html).toContain(
+      '<desc id="native-0-desc">Native description</desc>',
     );
-    expect((result.children[1] as { value: string }).value).toContain(
-      'id="d-1"',
+    expect(html).toContain('aria-labelledby="native-0-title"');
+    expect(html).toContain('aria-describedby="native-0-desc"');
+    expect(html.slice(html.indexOf(">") + 1).startsWith("<style")).toBe(true);
+    const styleIndex = html.indexOf("<style");
+    const titleIndex = html.indexOf('<title id="native-0-title">');
+    const descIndex = html.indexOf('<desc id="native-0-desc">');
+    const groupIndex = html.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(titleIndex).toBeGreaterThan(styleIndex);
+    expect(descIndex).toBeGreaterThan(titleIndex);
+    expect(groupIndex).toBeGreaterThan(descIndex);
+  });
+
+  it("reports invalid titles with the contextual diagram id", async () => {
+    const tree = {
+      type: "root",
+      children: [{ type: "code", lang: "mermaid", meta: null, value: diagram }],
+    } as unknown as Root;
+
+    await expect(
+      remarkMermaidMotion({ idPrefix: "bad", title: "   " })(tree),
+    ).rejects.toThrow(
+      "mermaid-motion failed to render diagram bad-0: title must be a non-empty string.",
     );
   });
 
