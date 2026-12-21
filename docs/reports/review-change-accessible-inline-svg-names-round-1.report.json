@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit 712c706aa854e0c9c4ba7fe6a834d0db505416b6)",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "Reviewed full commit 712c706aa854e0c9c4ba7fe6a834d0db505416b6 on branch ticket-2-accessible-inline-svg-names, one commit over main 7459235; working tree clean before and after reading; pnpm check passed typecheck, 27/27 Vitest tests, build, and Prettier."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "All four required fresh-context lenses ran: behavior and plan conformance, architecture and maintainability, tests and edge cases, security and data safety. No risk-specific lens was needed for this local SVG markup/options change."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Independent judge adjudicated four reported findings, accepted four with low severity and no rejected findings. R1/R2 disposition fix, R3/R4 advisory; verdict revise with overall confidence 86 and no missing audits."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings were rejected; judge verified each reported finding is supported by the approved spec/plan and current source/tests."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "fail",
+      "evidence": "R1: README.md:119 title row documents trimming but omits the non-empty/string validation and RangeError required by spec line 86. R2: T4 test/animate.test.ts:266-285 omits the no-extra naming elements assertion required by spec T4 line 60."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "pass",
+      "evidence": "Architecture and maintainability lens found no supported defects; title handling stays in src/options.ts and src/animate.ts, follows existing option/validation and DOM mutation patterns, and render/remark pass-through inherits cleanly."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "fail",
+      "evidence": "R2: T4 omits aria-label absence and title/desc count assertions. R3: T8 checks ids and aria-labelledby but omits explicit title element assertions. R4: no test covers an id-bearing root with competing aria-label and a different old aria-labelledby. Current runtime output is correct for these cases, but regressions would keep all 27 tests green."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "pass",
+      "evidence": "Security and data safety lens found no supported defects; label text is inserted through Text/dom-serializer escaping, idless and id-bearing attribute paths were inspected, and no unsafe side effects, permissions, or data changes were introduced."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "low",
+      "location": "README.md:119",
+      "summary": "fix: README Options table omits title validation behavior. Trigger: reader supplies empty, whitespace-only, or runtime non-string title. Consequence: rendering throws RangeError(\"title must be a non-empty string.\") while README only says trimmed, and spec line 86 requires documenting trim/validation. Fix: state the non-empty string requirement and RangeError in the title row.",
+      "evidence": "README.md:119 says 'Optional accessible name; trimmed; ...' only. src/options.ts:72-81 throws RangeError for non-string/empty/whitespace-only title. docs/specs/2026-12-21-accessible-inline-svg-names.md:86 requires describing trim/validation."
+    },
+    {
+      "id": "R2",
+      "severity": "low",
+      "location": "test/animate.test.ts:266-285",
+      "summary": "fix: T4 no-option test omits the required no-extra naming elements assertion. Trigger: no-option rendering adds aria-label or duplicate title/desc while preserving checked presence/order. Consequence: T4 stays green despite violating spec T4 line 60's no extra naming elements condition. Fix: assert absence of aria-label and exact one title/desc count.",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names.md:60 requires 'and no extra naming elements'. T4 checks toContain title/desc/order only, with no absence/count assertions."
+    },
+    {
+      "id": "R3",
+      "severity": "low",
+      "location": "test/animate.test.ts:340-366",
+      "summary": "advisory: T8 explicit-id path does not assert the emitted title elements. Trigger: aria-labelledby matches but title element id/text is wrong or missing. Consequence: T8 can pass while distinct title-id assertion in spec T8 line 64 is unverified for direct renders. Fix: assert <title id=\"first-title\">Shared</title> and <title id=\"second-title\">Shared</title>.",
+      "evidence": "T8 checks root ids and aria-labelledby values only; spec docs/specs/2026-12-21-accessible-inline-svg-names.md:64 requires asserting distinct root/title ids."
+    },
+    {
+      "id": "R4",
+      "severity": "low",
+      "location": "test/animate.test.ts:199-264",
+      "summary": "advisory: id-bearing competing name removal is not pinned by tests. Trigger: explicit title applied to an id-bearing root that already has aria-label and a different old aria-labelledby. Consequence: deleting aria-label or failing to replace the old aria-labelledby would leave all 27 tests green because T1 uses no pre-existing label, T3's old/new labelledby ids match, and T6 is idless. Fix: add a direct animateMermaidSvg test with id-bearing root carrying aria-label, old aria-labelledby, title, desc, and g; assert removal/replacement and preserved description/order.",
+      "evidence": "Test/animate.test.ts T1/T3/T6 coverage; plan.md:64 says overriding names removes pre-existing aria-label/aria-labelledby and must be covered by tests; direct Node inspection confirms current output is correct."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "No rejected findings exist; every reported finding maps to explicit approved plan/spec text and is supported by code/test inspection.",
+      "impact": "low",
+      "validation": "Fold R1-R4 into the same review-fix spec revision and re-run fresh multi-lens review after implementation."
+    },
+    {
+      "text": "Browser accessibility-tree, reduced-motion, pack/install, and consumer baseline runs were reported by the implementation stage and not independently repeated by every lens.",
+      "impact": "low",
+      "validation": "Keep implementation verification evidence; verify-change will rerun repository and acceptance checks."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed full commit 712c706aa854e0c9c4ba7fe6a834d0db505416b6 against ticket #2, active plan, active spec, and round-3 challenge reports; pnpm check passes 27/27 tests; all four lenses ran in fresh contexts and judge accepted four low-severity findings with confidence 86. Residual risk is test/docs coverage only; no missing audits. What would raise confidence: fold R1-R4 into a spec revision, add docs/assertions, and run fresh multi-lens review. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 1,
+    "review.lenses": 4,
+    "review.findings_reported": 4,
+    "review.findings_accepted": 4,
+    "review.findings_rejected": 0,
+    "review.confidence": 86,
+    "review.audits_missing": 0,
+    "review.escalations": 0
+  }
+}

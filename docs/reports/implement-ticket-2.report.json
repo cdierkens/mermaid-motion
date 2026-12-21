@@ -24,7 +24,7 @@
     {
       "id": "tests-pass",
       "status": "pass",
-      "evidence": "Post-implementation pnpm test passed 27 tests in 2 files; pnpm check also passed typecheck, tsdown build, and Prettier check."
+      "evidence": "Post-implementation pnpm test passed 27 tests in 2 files; after review-fix round 1 (README validation wording and T4/T8/T14 assertions) pnpm test passed 28 tests in 2 files; pnpm check also passed typecheck, tsdown build, and Prettier check."
     },
     {
       "id": "repo-checks",
@@ -34,7 +34,7 @@
     {
       "id": "scope",
       "status": "pass",
-      "evidence": "Changed only README.md, tracked dist outputs (animate chunk and options declaration), src/animate.ts, src/options.ts, test/animate.test.ts, and test/remark.test.ts. Added accessible title validation/markup, style-first order preservation, docs, and 13 tests; no consumer edits, push, PR, release, or unrelated tracker changes."
+      "evidence": "Changed only README.md, tracked dist outputs (animate chunk and options declaration in initial commit), src/animate.ts, src/options.ts, test/animate.test.ts, and test/remark.test.ts. Added accessible title validation/markup, style-first order preservation, docs, and 13 initial tests; review-fix round 1 added README validation wording and T4/T8/T14 assertions without runtime source or dist changes. No consumer edits, push, PR, release, or unrelated tracker changes."
     }
   ],
   "findings": [],
@@ -57,9 +57,9 @@
   },
   "metrics": {
     "implement.tests_failed_before": 10,
-    "implement.tests_passed": 27,
+    "implement.tests_passed": 28,
     "implement.files_changed": 7,
-    "implement.fix_round": 0,
+    "implement.fix_round": 1,
     "implement.confidence": 90,
     "implement.audits_missing": 0
   }

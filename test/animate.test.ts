@@ -274,6 +274,9 @@ describe("animateMermaidSvg", () => {
     expect(svg).toContain('<desc id="diagram-1-desc">Old description</desc>');
     expect(svg).toContain('aria-labelledby="diagram-1-title"');
     expect(svg).toContain('aria-describedby="diagram-1-desc"');
+    expect(svg).not.toContain("aria-label=");
+    expect(svg.match(/<title\b/g)).toHaveLength(1);
+    expect(svg.match(/<desc\b/g)).toHaveLength(1);
     const styleIndex = svg.indexOf("<style");
     const titleIndex = svg.indexOf('<title id="diagram-1-title">');
     const descIndex = svg.indexOf('<desc id="diagram-1-desc">');
@@ -360,9 +363,38 @@ describe("animateMermaidSvg", () => {
     });
     expect(one).toContain('id="first"');
     expect(one).toContain('aria-labelledby="first-title"');
+    expect(one).toContain('<title id="first-title">Shared</title>');
     expect(two).toContain('id="second"');
     expect(two).toContain('aria-labelledby="second-title"');
+    expect(two).toContain('<title id="second-title">Shared</title>');
     expect(one).not.toEqual(two);
+  });
+
+  it("replaces competing names on an id-bearing root and preserves description", () => {
+    const input =
+      '<svg id="existing" role="img" aria-roledescription="flowchart" aria-label="Old label" aria-labelledby="old-ref" aria-describedby="existing-desc"><title id="old-ref">Old title</title><desc id="existing-desc">Existing description</desc><g></g></svg>';
+    const svg = animateMermaidSvg(input, { title: "New title" });
+    const rootTag = svg.slice(0, svg.indexOf(">"));
+
+    expect(rootTag).toContain('id="existing"');
+    expect(rootTag).not.toContain("aria-label=");
+    expect(rootTag).toContain('aria-labelledby="existing-title"');
+    expect(rootTag).toContain('aria-describedby="existing-desc"');
+    expect(svg.match(/<title\b/g)).toHaveLength(1);
+    expect(svg).toContain('<title id="existing-title">New title</title>');
+    expect(svg).not.toContain("Old title");
+    expect(svg).not.toContain('id="old-ref"');
+    expect(svg).toContain(
+      '<desc id="existing-desc">Existing description</desc>',
+    );
+    const styleIndex = svg.indexOf("<style");
+    const titleIndex = svg.indexOf('<title id="existing-title">');
+    const descIndex = svg.indexOf('<desc id="existing-desc">');
+    const groupIndex = svg.indexOf("<g");
+    expect(styleIndex).toBeGreaterThan(-1);
+    expect(titleIndex).toBeGreaterThan(styleIndex);
+    expect(descIndex).toBeGreaterThan(titleIndex);
+    expect(groupIndex).toBeGreaterThan(descIndex);
   });
 
   it("rejects invalid options and non-SVG input", () => {

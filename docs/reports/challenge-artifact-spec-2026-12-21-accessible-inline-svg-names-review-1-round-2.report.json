@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names-review-1.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Revision Source lines 12-16 trace ticket #2 (verified OPEN with stage:spec via gh), the approved active plan docs/plans/2026-12-21-accessible-inline-svg-names.md (round-3 challenge pass/proceed confidence 88 verified in report), and review report R1-R4. All four findings map to plan behavior and docs/tests without dropping scope: R1 README title validation/RangeError wording at revision lines 33, 81; R2 T4 no-aria-label and exact title/desc counts at line 54; R3 T8 explicit title elements at line 58; R4 new T14 competing-name removal and description preservation at line 64. Test counts updated to 28 (21 animate, 7 remark) at line 66. No plan scope dropped."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "Revision introduces no new product, scope, or behavior decision. Source line 15 states R1-R4 are docs/test coverage only with no runtime behavior change; all deltas (README wording, T4/T8 assertions, T14 regression coverage, counts) implement accepted findings inside the approved plan's single title option, trim/RangeError validation, root-id-derived title id with aria-labelledby, competing aria-label/old aria-labelledby removal, idless aria-label fallback, description preservation, style-first child order, and repeated-id guidance. Open gaps is None; no gap needs routing to planning."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "F2 resolved. Rechecked every cited anchor against HEAD 712c706: src/options.ts title field at 24-25, Resolved title at 38, optionalTitle at 72-82, resolveOptions at 84-99; src/animate.ts removeRootTitleElements at 515-519, applyAccessibleTitle at 521-542, style unshift at 596, apply title call at 597, serialize at 599; src/render.ts options at 7-12 and pass-through at 25-33; src/remark.ts options at 8-12, renderOptions pass-through at 20, 35-38, per-fence id at 31; src/index.ts already re-exports options and resolveOptions. Pending review-fix test edits cite current T4 lines 266-285 and T8 lines 340-366 exactly, add T14, and leave remark tests unchanged. README title row pending edit is cited at current line 119. All anchors match."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Data and DOM mutation shapes at revision lines 38-45 match implemented source at 712c706: MermaidMotionOptions.title?: string readonly and ResolvedMermaidMotionOptions.title string | undefined; RangeError('title must be a non-empty string.') for runtime non-string/whitespace-only values with trimming before store; RenderMermaidMotionOptions and RemarkMermaidMotionOptions inherit title with no extra fields; id-bearing root replaces root title children, removes competing aria-label and old aria-labelledby, sets aria-labelledby='${rootId}-title', keeps desc/aria-describedby/role/roledescription, order style/title/optional desc/content; idless root sets aria-label only, removes title children and aria-labelledby, adds no id or title; no-option native accTitle/accDescr output preserved. Read-only Node run against dist confirmed the T14 fixture yields id, no aria-label, aria-labelledby='existing-title', aria-describedby='existing-desc', exactly one title with New title, no Old title or old-ref, preserved desc, and style/title/desc/g order. No storage or migration change."
+    },
+    {
+      "id": "spec-tests",
+      "status": "pass",
+      "evidence": "F1 resolved. Revision line 49 now states original T1-T13 were pre-implementation tests satisfied at current HEAD 712c706, while the review-fix adds T4/T8 assertions and T14 as post-implementation regression/coverage pins that pass at current HEAD and fail on regression; only R1 README wording remains pending. T4 line 54 adds no aria-label anywhere plus exact one root title and one desc counts; T8 line 58 adds explicit <title id='first-title'>Shared</title> and <title id='second-title'>Shared</title> assertions; T14 line 64 pins removal of competing aria-label/old aria-labelledby, one title id existing-title with New title, preserved desc/aria-describedby, and style/title/desc/g order. Independently ran focused Vitest at HEAD 712c706: 27/27 tests passed; read-only Node checks on dist confirmed T14 passes all stated assertions and order. T1-T13 assertions match existing tests at test/animate.test.ts and test/remark.test.ts. No unsupported fail-before-implementation rationale remains."
+    },
+    {
+      "id": "spec-verification",
+      "status": "pass",
+      "evidence": "Verification commands at revision lines 70-76 are repo-valid: package.json check runs typecheck, Vitest, tsdown build, and Prettier; expected 28 tests matches 21 animate (12 original plus T1-T8 and T14) plus 7 remark. Re-ran built-dist Node smoke read-only and observed expected false false true true true true true true. Vitest run at HEAD confirmed current 27 tests across the two files, consistent with the single remaining T14 addition. Pack/install smoke, consumer baseline builds, and manual Chrome accessibility-tree/reduced-motion QA remain planned implementation/validation steps from the approved plan; no missing audit for spec review."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "F2 resolved. Revision line 81 specifies updating only the README:119 title row with trim/non-empty string validation, RangeError for empty/whitespace-only/non-string values, and title/aria-labelledby vs aria-label output; current README:119 omits validation and RangeError as expected for the pending R1 edit, and remark/direct-usage docs were already updated in 712c706. Line 82 states no generated source or package exports change and no tracked dist change expected for the review-fix because runtime source matches 712c706, while committed dist remains required by package.json exports and release docs. Rollback lines 86-87 correctly distinguish reverting only the review-fix commit (README/tests) from full feature rollback including 712c706 and dist."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Scope stays within the approved plan's single slice and accepted findings R1-R4: README validation wording, T4/T8 assertions, T14 test, no runtime source edit, no consumer edits, dependency, fence-meta syntax, ariaLabel/description option, auto-labeling, animation scheduling, release publication, or storage work. Tests/docs-only review-fix matches Source line 15 and review report severity/scope."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None at lines 91-93. R1-R4 are fully specified mechanically: README wording, T4 absence/count assertions, T8 explicit title assertions, T14 fixture/assertions. Stop points cover Mermaid accDescr preservation, XML escaping, child order, consumer build failure, repeated-id behavior, and stale plan/challenge status. No hidden product, scope, behavior, or hard-to-reverse decision remains."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Artifact docs/specs/2026-12-21-accessible-inline-svg-names-review-1.md is a new untracked dated review-1 spec with frontmatter title, status: draft, date: 2026-12-21, and Supersedes: docs/specs/2026-12-21-accessible-inline-svg-names.md at lines 1-6. Superseded active spec file matches commit 7459235 with no tracked diff and status: active. No earlier challenge report exists beyond round 1 for artifact key 2026-12-21-accessible-inline-svg-names-review-1, so this is round 2. Zero em dash or en dash characters in the revision. Only this report was written; artifact, code, docs, and tracker were not modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Accepted findings R1-R4 in docs/reports/review-change-accessible-inline-svg-names-round-1.report.json (all low severity, fix/advisory coverage gaps) define the review-fix scope and remain within the approved active plan, so no new planning or spec approval is needed for the docs/test-only revision.",
+      "impact": "low",
+      "validation": "Plan frontmatter status active and plan challenge round 3 pass/proceed confidence 88 verified; review report R1-R4 verified; revision Source lines 12-16 map each accepted finding to a concrete docs/test change."
+    },
+    {
+      "text": "No structured JSON report schema file was read this round; report fields follow the caller-supplied ReportSchema v1 requirements and the round-1 report shape.",
+      "impact": "low",
+      "validation": "Compare written report against caller field list and round-1 report structure."
+    },
+    {
+      "text": "Manual Chrome accessibility-tree/reduced-motion QA, pack/install smoke, and both consumer baseline builds remain deferred implementation and validation steps from the approved plan, not spec-stage missing audits.",
+      "impact": "low",
+      "validation": "Verification commands retained in revision lines 70-76; re-run during implementation and verify-change."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh review on 2026-12-21 at branch ticket-2-accessible-inline-svg-names HEAD 712c706aa854e0c9c4ba7fe6a834d0db505416b6. Read revision spec in full, superseded spec, approved active plan, plan challenge round 3 report, review round 1 report R1-R4, ticket #2 via gh (OPEN, stage:spec), src/options.ts, src/animate.ts, src/render.ts, src/remark.ts, src/index.ts, test/animate.test.ts, test/remark.test.ts, README.md, and package.json. Verified F1 and F2 are resolved: test rationale now labels T4/T8/T14 as post-implementation pins passing at current HEAD, and all touchpoints/docs/dist/rollback text is re-grounded to HEAD 712c706. Re-ran read-only Node assertions against dist confirming T14 output and order and built-dist smoke output false false true true true true true true; ran focused Vitest 27/27 passing at HEAD, consistent with 28 expected after adding T14. No supported findings remain, no required audits are missing for spec review, and residual risk is limited to unexecuted implementation/QA verification steps already planned. Confidence would rise by executing those planned pack, consumer-build, and manual accessibility checks during implementation and validation. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.confidence": 88,
+    "challenge.findings_total": 0,
+    "challenge.risks_open": 0,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 0
+  }
+}
