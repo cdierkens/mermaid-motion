@@ -1,0 +1,35 @@
+export type MotionMode = "load" | "scroll";
+export type NodeEffect = "pop" | "fade" | "none";
+export type EdgeEffect = "draw" | "fade" | "none";
+export interface MermaidMotionOptions {
+  /** Start the animation on page load, or link it to scroll progress via CSS `view()`. Default `"load"`. */
+  readonly mode?: MotionMode;
+  /** Initial delay before the first element animates, in milliseconds. Default `0`. */
+  readonly delay?: number;
+  /** Extra gap between sibling nodes and sequential messages, in milliseconds. Default `70`. */
+  readonly stagger?: number;
+  /** Duration of node animations, in milliseconds. Default `260`. */
+  readonly nodeDuration?: number;
+  /** Duration of edge animations, in milliseconds. Default `320`. */
+  readonly edgeDuration?: number;
+  /** Duration of edge label animations, in milliseconds. Default `220`. */
+  readonly labelDuration?: number;
+  /** How nodes appear. Default `"pop"`. */
+  readonly nodeEffect?: NodeEffect;
+  /** How edges appear. Default `"draw"`. */
+  readonly edgeEffect?: EdgeEffect;
+  /** Disable all motion under `prefers-reduced-motion: reduce`. Default `true`. */
+  readonly respectReducedMotion?: boolean;
+}
+export interface ResolvedMermaidMotionOptions {
+  readonly mode: MotionMode;
+  readonly delay: number;
+  readonly stagger: number;
+  readonly nodeDuration: number;
+  readonly edgeDuration: number;
+  readonly labelDuration: number;
+  readonly nodeEffect: NodeEffect;
+  readonly edgeEffect: EdgeEffect;
+  readonly respectReducedMotion: boolean;
+}
+export declare function resolveOptions(options?: MermaidMotionOptions): ResolvedMermaidMotionOptions;
