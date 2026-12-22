@@ -17,7 +17,7 @@ Build-time animated Mermaid diagrams with CSS. No client JavaScript.
 ## Install
 
 ```bash
-pnpm add -D mermaid-motion
+pnpm add -D @dierkens.dev/mermaid-motion
 ```
 
 Requires Node.js 20 or newer. Mermaid 13 is installed as a dependency.
@@ -27,7 +27,7 @@ Requires Node.js 20 or newer. Mermaid 13 is installed as a dependency.
 ```js
 // astro.config.mjs
 import { defineConfig } from "astro/config";
-import remarkMermaidMotion from "mermaid-motion/remark";
+import remarkMermaidMotion from "@dierkens.dev/mermaid-motion/remark";
 
 export default defineConfig({
   markdown: {
@@ -75,7 +75,7 @@ Any remaining render options are passed through, including `id` and `mermaidConf
 Render Mermaid source to an animated SVG string:
 
 ```ts
-import { renderMermaidMotion } from "mermaid-motion/render";
+import { renderMermaidMotion } from "@dierkens.dev/mermaid-motion/render";
 
 const svg = await renderMermaidMotion(
   `sequenceDiagram
@@ -92,7 +92,7 @@ Repeat direct renders of the same source in one page with distinct `id` values s
 Animate an SVG that Mermaid already rendered:
 
 ```ts
-import { animateMermaidSvg } from "mermaid-motion";
+import { animateMermaidSvg } from "@dierkens.dev/mermaid-motion";
 
 const animated = animateMermaidSvg(existingMermaidSvg, {
   mode: "load",

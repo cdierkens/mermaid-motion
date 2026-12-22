@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "skill": "verify-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit b7d16ae378b3a8c3b6f8019b43895ebfdce17794)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "HEAD is b7d16ae378b3a8c3b6f8019b43895ebfdce17794 on branch ticket-2-accessible-inline-svg-names; reviewed commit in docs/reports/review-change-accessible-inline-svg-names-round-4.report.json matches. git status --porcelain --untracked-files=all showed only docs/reports/review-change-accessible-inline-svg-names-round-4.report.json (exact docs/reports/*.report.json ignored); no other changes. Latest review is outcome pass, recommendation proceed, confidence 93, audits_missing 0."
+    },
+    {
+      "id": "command-pnpm-check",
+      "status": "pass",
+      "evidence": "`pnpm check` exited 0. TypeScript typecheck passed; Vitest reported 2 files passed and 33 tests passed; tsdown build complete; Prettier reported all matched files use Prettier code style. Node v26.5.0, pnpm 11.9.0."
+    },
+    {
+      "id": "command-built-dist-smoke",
+      "status": "pass",
+      "evidence": "Built-dist Node smoke against dist/render.js exited 0 and printed `false false true true true true true true`: plain render has no title/aria-labelledby; titled render has aria-labelledby=\"smoke-title\" and escaped `<title id=\"smoke-title\">Smoke &amp; &lt;test&gt;</title>`; native render preserves accTitle `<title id=\"native-title\">Native</title>`/aria-labelledby and accDescr `<desc id=\"native-desc\">Details</desc>`/aria-describedby."
+    },
+    {
+      "id": "command-xml-smoke-and-xmllint",
+      "status": "pass",
+      "evidence": "Built-dist XML smoke exited 0 and printed `true true true,true,true,true,true`: valid emoji/interior-tab title contains aria-labelledby=\"xml-valid-title\" and serialized `&#128512;`; NUL, vertical tab, form feed, lone high surrogate, and U+FFFE titles each threw RangeError with `title contains characters that are not valid in XML 1.0.` xmllint --noout on the written valid SVG exited 0."
+    },
+    {
+      "id": "command-pack-install-smoke",
+      "status": "pass",
+      "evidence": "`pnpm pack --pack-destination /tmp` then clean temp `pnpm add` and Node import from `mermaid-motion/render` exited 0 and printed `true true true`: packed render title is present, aria-labelledby is present, and a vertical-tab title rejects with RangeError."
+    },
+    {
+      "id": "command-consumer-dierkens-build",
+      "status": "pass",
+      "evidence": "`(cd ../../dierkens.dev && pnpm --filter @dierkens.dev/dierkens.dev build)` exited 0; Astro build completed (`Complete!`). Consumer repo unmodified."
+    },
+    {
+      "id": "command-consumer-skills-build",
+      "status": "pass",
+      "evidence": "`(cd ../../skills && pnpm docs:build)` exited 0; Vite build completed (`built in 9ms`). Consumer repo unmodified."
+    },
+    {
+      "id": "criterion-1",
+      "status": "pass",
+      "evidence": "`title` is accepted through animateMermaidSvg, renderMermaidMotion, and remarkMermaidMotion (T1-T3, T5-T7, T10, T12-T13, T15, T17-T18 pass; built-dist and packed smoke pass)."
+    },
+    {
+      "id": "criterion-2",
+      "status": "pass",
+      "evidence": "No-title output preserves native accTitle/accDescr and existing `<style>`, native `<title>`, `<desc>`, content order with no extra naming nodes (T4, T11 pass; built-dist plain/native smoke)."
+    },
+    {
+      "id": "criterion-3",
+      "status": "pass",
+      "evidence": "Explicit title overrides existing accTitle while preserving accDescr/aria-describedby and description element (T3, T10 pass; built-dist native smoke confirms preservation)."
+    },
+    {
+      "id": "criterion-4",
+      "status": "pass",
+      "evidence": "Explicit-title order is motion `<style>`, replacement `<title>`, optional `<desc>`, diagram children; both load and scroll modes retain motion attributes and timelines (T1, T2, T3, T14 pass)."
+    },
+    {
+      "id": "criterion-5",
+      "status": "pass",
+      "evidence": "Title text with `&`, `<`, `>` and quotes serializes escaped (T5 pass; built-dist smoke). Valid astral and interior XML whitespace titles serialize validly with `&#128512;` (T17 pass; xmllint exit 0)."
+    },
+    {
+      "id": "criterion-6",
+      "status": "pass",
+      "evidence": "Idless, empty-id, and ASCII-whitespace-id roots use aria-label only with no `<title>`/aria-labelledby/new id, preserving description and order (T6, T15, T16 pass; T17 idless XML error path passes)."
+    },
+    {
+      "id": "criterion-7",
+      "status": "pass",
+      "evidence": "Empty, whitespace-only, non-string, and XML 1.0-invalid titles throw RangeError; validation precedes trimming and surfaces contextual diagram ids through remark (T7, T13, T17, T18 pass; XML smoke and packed-install smoke)."
+    },
+    {
+      "id": "criterion-8",
+      "status": "pass",
+      "evidence": "Distinct explicit direct-render ids and remark repeated diagrams get distinct root/title ids; default-id coupling and reserved `${id}-title` foo/foo-title collision are characterized, README documents both (T8, T12, T19 pass; README line 90/119)."
+    },
+    {
+      "id": "criterion-9",
+      "status": "pass",
+      "evidence": "Already-animated SVG remains unchanged even when title option supplied (T9 pass)."
+    },
+    {
+      "id": "criterion-10",
+      "status": "pass",
+      "evidence": "README documents `title`, native `accTitle`/`accDescr`, override precedence, XML 1.0 rejection, unchanged no-option order, distinct repeated ids, and reserved `${id}-title` suffix; README updates committed."
+    },
+    {
+      "id": "criterion-11",
+      "status": "pass",
+      "evidence": "No browser, Playwright, JSDOM, client JavaScript, or new dependency added; package.json dependencies unchanged (dom-serializer/domhandler/htmlparser2/mermaid) and CSS-only dist output passes 33 tests."
+    },
+    {
+      "id": "criterion-12",
+      "status": "pass",
+      "evidence": "All required automated verification commands passed: pnpm check (exit 0, 33/33 tests), built-dist smoke, XML smoke with xmllint, packed install smoke, and both consumer baseline builds."
+    },
+    {
+      "id": "criterion-13",
+      "status": "pass",
+      "evidence": "Automated real-browser QA in installed Google Chrome 159.0.8154.113 (headless new mode via CDP against built dist/render.js) exposed role image, name \"Order flow\", description \"Order details\" in the accessibility tree in both normal and `prefers-reduced-motion: reduce` emulation; DOM had the expected title/desc/aria attributes and style/title/desc/g order, diagram visible at 370x57 with opacity 1 under reduced motion, zero failures. Human confirmed the automated run satisfies Manual QA on 2026-12-21."
+    },
+    {
+      "id": "manual-qa",
+      "status": "pass",
+      "evidence": "Ticket #2 Manual QA checklist steps were verified by installed Chrome 159 CDP run (exit 0) and human confirmation on 2026-12-21; both checklist items marked complete."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Consumer baseline builds verify compatibility with the current checkout's pinned dependency, not the new branch package; release/integration must relink or publish.",
+      "impact": "low",
+      "validation": "Rerun consumer builds during release with the published package version."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "All 13 acceptance criteria and 6 required commands passed at b7d16ae378b3a8c3b6f8019b43895ebfdce17794, with no missing audits (audits_missing 0). Manual Chrome accessibility-tree and reduced-motion QA was automated in installed Google Chrome 159.0.8154.113 via CDP with zero failures and accepted by the human on 2026-12-21. Browser accessibility tree exposes role image/name Order flow/description Order details and reduced-motion diagram stays visible. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "verify.checks_run": 6,
+    "verify.checks_failed": 0,
+    "verify.criteria_total": 13,
+    "verify.criteria_verified": 13,
+    "verify.manual_qa_required": true,
+    "verify.confidence": 92,
+    "verify.audits_missing": 0
+  }
+}

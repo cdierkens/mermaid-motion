@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "skill": "release-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit b7d16ae378b3a8c3b6f8019b43895ebfdce17794)",
+  "outcome": "blocked",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "release-contract",
+      "status": "pass",
+      "evidence": "Read docs/agents/release.md in full. Release action is publish mermaid-motion to npm and merge approved changes to main; environments, verification commands, no feature flags, rollback path, observability, post-release checks, and one-business-day follow-up window are present. Contract records first publish and npm ownership as Unknown due to unconfigured auth; execution gaps are tracked as findings."
+    },
+    {
+      "id": "prerequisites",
+      "status": "pass",
+      "evidence": "HEAD b7d16ae378b3a8c3b6f8019b43895ebfdce17794 matches review-4 (pass/proceed, confidence 93, audits_missing 0) and verify-change (pass/proceed, confidence 92, 13/13 criteria, audits_missing 0). Plan and review-3 spec are active; ticket #2 Manual QA checklist checked and human accepted automated Chrome QA; working tree has only allowed untracked reports. Explicit release approval has not been granted."
+    },
+    {
+      "id": "readiness",
+      "status": "fail",
+      "evidence": "Fresh challenge-artifact release check round 1 returned blocked/escalate confidence 42: npm publish auth fails (npm whoami E401), first-publish ownership/2FA unknown, package is 404 before first publish; branch has no upstream or PR and no CI run for b7d16ae, with no merge-versus-publish order; consumer post-release check still builds old Git pins instead of the published package and lacks exact relink commands. Report: docs/reports/challenge-artifact-release-2026-12-21-accessible-inline-svg-names-round-1.report.json."
+    },
+    {
+      "id": "release-approval",
+      "status": "not_run",
+      "evidence": "No explicit human release approval has been requested or granted because readiness is blocked on npm credentials/ownership and release execution gaps."
+    },
+    {
+      "id": "release-action",
+      "status": "not_run",
+      "evidence": "Performed no push, PR, merge, publish, deploy, flag, or consumer changes. Branch is local at b7d16ae."
+    },
+    {
+      "id": "release-result",
+      "status": "not_run",
+      "evidence": "No release action occurred; no npm version, merged commit, or production state changed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "Location: docs/agents/release.md Commands and Rollback path; npm config and registry. Trigger: release runs pnpm publish without valid npm credentials or confirmed ownership of the unscoped mermaid-motion package. Consequence: npm whoami returns E401, publish cannot proceed, and first-publish ownership/2FA is unverified. Fix direction: human must re-authenticate or replace the npm token with publish rights and 2FA/OTP readiness, confirm the owning npm account for mermaid-motion@0.1.0, record owner/access in docs/agents/release.md, and re-run npm whoami.",
+      "evidence": "Challenge report F1: npm whoami E401, /Users/chris/.npmrc redacted token, no repo .npmrc, npm view mermaid-motion version E404, registry probes 404, docs/agents/release.md ownership Unknown."
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "summary": "Location: docs/agents/release.md Release action and Commands; branch git state and PR list. Trigger: release attempts merge and publish. Consequence: branch ticket-2-accessible-inline-svg-names has no upstream, origin has only main and renovate/configure, no PR exists for the ticket, no PR CI run for b7d16ae, and no merge-versus-publish order. Fix direction: human approves push/PR creation, push branch, open PR referencing #2 without closing keyword, get CI green, and record merge/publish order using recorded gh pr merge --squash --delete-branch --match-head-commit <sha>.",
+      "evidence": "Challenge report F2: git branch -vv shows no upstream; git ls-remote --heads origin shows main 7459235 and renovate/configure; gh pr list --state all shows only PR #1 Configure Renovate."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "summary": "Location: docs/agents/release.md Observability/Post-release checks; consumer manifests. Trigger: operator runs both consumer builds as the post-publish success signal without relinking. Consequence: both consumers pin github:cdierkens/mermaid-motion#851fed374d3bc4e632ccdf4559e76bf0985cdf84, so builds exercise an old commit rather than the published version, giving a false pass. Fix direction: add exact temporary-install and consumer-relink verification commands to the release contract or explicitly name a follow-up owner for consumer pin updates, with expected outputs.",
+      "evidence": "Challenge report F3: dierkens.dev apps/dierkens.dev/package.json:23 and skills package.json:47 pin Git commit 851fed3; verify report assumption says baseline builds tested current pinned checkout."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "HEAD b7d16ae378b3a8c3b6f8019b43895ebfdce17794 is the intended release commit and untracked docs/reports files are allowed work products.",
+      "impact": "low",
+      "validation": "Review and validation reports cite the same commit; only allowed reports are untracked."
+    },
+    {
+      "text": "The rejected token in /Users/chris/.npmrc is unusable for publish until the human fixes npm authentication.",
+      "impact": "high",
+      "validation": "Re-run npm whoami and npm publish authorization check after human supplies valid access."
+    },
+    {
+      "text": "The release contract consumer signal is intended to exercise the published npm version, not the old Git commit pins.",
+      "impact": "medium",
+      "validation": "Confirm with human and record exact relink or pin-update steps before release."
+    }
+  ],
+  "openQuestions": [
+    "Which npm account or organization owns or will claim mermaid-motion, and is publish 2FA/OTP or a granular automation token ready?",
+    "Should merge to main happen before or after pnpm publish, and should 0.1.0 include a git tag or GitHub release notes?",
+    "Should dierkens.dev and skills switch from the Git pin to mermaid-motion@0.1.0 during this release, or be temporarily relinked with pin updates deferred to a named follow-up?",
+    "Should ticket #2 follow-up checklist be populated with immediate checks and the one-business-day health check before release?"
+  ],
+  "uncertainty": {
+    "level": "high",
+    "basis": "Fresh release-readiness check inspected contract, ticket, plan, spec, review/verify reports, source/diff, GitHub remote/PR state, npm auth/registry state, and consumer manifests. Blocked on npm publish authentication and first-publish ownership/2FA, missing branch push/PR and CI, unspecified merge-versus-publish order, and consumer verification still targeting old Git pins. Missing audit: npm ownership and publish authorization could not be verified (npm whoami E401, package metadata 404). No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "blocked readiness on npm publish auth and first-publish ownership",
+      "high findings F1 (credentials/ownership) and F2 (branch unpushed, no PR, merge order)",
+      "medium finding F3 (consumer post-release check does not exercise published version)",
+      "missing audit: npm ownership and publish authorization",
+      "explicit human release approval required before any push, PR, merge, or publish"
+    ]
+  },
+  "metrics": {
+    "release.confidence": 42,
+    "release.audits_missing": 1,
+    "release.actions": 0,
+    "release.flags_enabled": 0,
+    "release.success": false
+  }
+}
