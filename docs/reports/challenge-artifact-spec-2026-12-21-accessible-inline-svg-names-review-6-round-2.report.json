@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names-review-6.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Read docs/specs/2026-12-21-accessible-inline-svg-names-review-6.md in full (working tree and HEAD 9db48dc versions), the approved active plan docs/plans/2026-12-21-accessible-inline-svg-names.md, and the round-1 challenge report docs/reports/challenge-artifact-spec-2026-12-21-accessible-inline-svg-names-review-6-round-1.report.json (pass, proceed, confidence 93, 10 checks, 0 findings). Review-6 remains a traceability-only revision of review-5: runtime behavior T1-T19, test count 33, and build outputs are unchanged and traced. Source line 15 cites the review-5 F1/F3/F2 status, review-6 F1-F2, and review-7 F1 findings; review-6 report F1/F2 and review-7 report F1 were read and match those descriptions. Source line 16 restates the 2026-12-21 human decision for the @dierkens.dev scope and public access."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "The only change from round 1 (git diff on the working tree) replaces the explicit commit list in line 15 and rollback line 107 with the range revert git revert --no-edit b7d16ae..HEAD and states it restores the exact b7d16ae tree and active review-3 spec. No new product, behavior, API, or scope policy is introduced. The review-7 F1 finding at docs/reports/review-change-accessible-inline-svg-names-round-7.report.json:55 asks to either include 9fb25e5 and state reverse chronological order or narrow the claim; the range revert resolves the defect without inventing policy. XML validation, whitespace-id fallback, reserved-suffix guidance, and scoped package identity remain prior settled decisions."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "Verified cited touchpoints against current files at HEAD 9db48dc: src/options.ts isXml10Text lines 72-89 and optionalTitle lines 91-106; src/animate.ts applyAccessibleTitle lines 521-548; src/render.ts lines 7-12 and 21-34; src/remark.ts lines 8-11, 20, 35-38, 39-46; src/index.ts re-exports options and resolveOptions; package.json:1-6 scoped name @dierkens.dev/mermaid-motion, version 0.1.0, publishConfig access public; README.md:20,30,78,95 scoped specifiers and docs at lines 90 and 119; docs/agents/release.md 15 lines with scoped contract lines 3-14; tracked dist/animate-4a65f09b.js and dist/options-eace6b91.d.ts exist. git diff --name-only b7d16ae HEAD touches only package.json, README.md, docs/agents/release.md, and docs specs/reports; no src, test, or dist changes since b7d16ae."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Spec lines 48-56 match current source: optional readonly title, validation order non-string then XML 1.0 before trim then empty trim, exact RangeError messages, DOM mutation shapes for usable id, idless/whitespace-id aria-label fallback, reserved ${id}-title collision, and preserved Mermaid accTitle/accDescr output. Unchanged by this traceability edit. Round-1 test evidence plus fresh pnpm test (2 files, 33 tests passing) confirm current runtime behavior still matches."
+    },
+    {
+      "id": "spec-tests",
+      "status": "pass",
+      "evidence": "Spec lines 62-80 enumerate T1-T19 matching test/animate.test.ts and test/remark.test.ts. Fresh pnpm test at HEAD 9db48dc passed 2 files and 33 tests (test/animate.test.ts 24 cases from 21 it declarations plus it.each with 3 cases; test/remark.test.ts 9 cases), matching line 82 and line 86. Review-6 adds no tests and changes no test files (git diff b7d16ae HEAD excludes test/)."
+    },
+    {
+      "id": "spec-verification",
+      "status": "pass",
+      "evidence": "Verification commands lines 86-94 use scoped @dierkens.dev/mermaid-motion, expected tarball dierkens.dev-mermaid-motion-0.1.0.tgz, scoped import @dierkens.dev/mermaid-motion/render, post-publish scoped npm view, and consumer baseline builds with no stale HEAD pin. package.json check script at line 56 matches the described typecheck, test, tsdown build, and Prettier sequence. This edit changes no verification command. Round-1 executed built-dist and XML smokes against unchanged src/dist; fresh pnpm test passed 33 tests. Pack/install smoke, full pnpm check build, and consumer builds were not rerun to avoid writing pack artifacts, rewriting tracked dist, or touching consumer checkouts."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "Docs and generated updates lines 98-103 remain accurate for scoped package.json, README, docs/agents/release.md, README reserved-suffix and title rows, and unchanged tracked dist from b7d16ae. Rollback line 107 now uses git revert --no-edit b7d16ae..HEAD and claims it reverts every commit after b7d16ae in reverse chronological order with no conflicts, restores the exact b7d16ae tree including unscoped mermaid-motion package.json, unscoped README install/import paths, prior release contract, active review-3 spec, and the report set as of b7d16ae, with runtime source, tests, and dist unchanged. Verified in two temporary clones: (1) committing the current review-6 spec edit plus a simulated round-2 report commit after HEAD, then running git revert --no-edit b7d16ae..HEAD exited 0, reverted five commits newest-first (future report/edit commit, 9db48dc, 9fb25e5, fe17967, d3fe805), and left git diff b7d16ae HEAD at 0 lines with a clean worktree; review-3 frontmatter restored to status active, review-4/5/6 specs removed, reports directory matched git ls-tree b7d16ae docs/reports exactly, package.json name mermaid-motion with no publishConfig, release.md restored unscoped. (2) A future review-7 commit superseding review-6 plus README and release.md edits, with an untracked file present, also reverted cleanly with 0-line diff versus b7d16ae and the untracked file left in place. Range revert is therefore valid now and stays valid after future linear documentation commits because each commit is inverted newest-first."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "git status at HEAD 9db48dc shows only modified docs/specs/2026-12-21-accessible-inline-svg-names-review-6.md (2 changed lines, the line 15 and line 107 edits). Commits after b7d16ae change only package.json, README.md, docs/agents/release.md, and docs specs/reports. Spec lines 21 and 23 scope review-6 to traceability only with no source, package, contract, test, or build output changes beyond this spec and its challenge/review records. No implementation or consumer work is smuggled in."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None. Review-7 F1 is resolved: the rollback now covers every commit after b7d16ae by range instead of a mutable list, and temp-clone tests confirm exact b7d16ae tree restoration through current and simulated future documentation commits. Review-6 F1/F2 deferral and completed fixes remain accurately traced at line 15. Review-5 F1/F3 fixes and F2 deferral are stated consistently. No hidden behavioral decision found."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Artifact is docs/specs/2026-12-21-accessible-inline-svg-names-review-6.md with frontmatter title, status active, date 2026-12-21, Supersedes review-5. Earlier review-1 through review-5 specs are status superseded at HEAD and were not rewritten in body by the uncommitted edit. Existing reports for this artifact key include only round 1 (outcome pass), so this challenge is round 2 with no revise streak; no cap applies. Latest pass does not itself activate any gate. Only this round-2 report file was written; spec, code, docs, and tracker state were not modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The range rollback is run from a committed branch tip on a clean working tree (the current uncommitted review-6 spec edit is committed first, and this untracked round-2 report either remains untracked or is committed as an in-range docs commit).",
+      "impact": "low",
+      "validation": "Tested both cases in temporary clones: after committing the review-6 edit and after committing an additional report, git revert --no-edit b7d16ae..HEAD exited 0 with 0-line diff versus b7d16ae; an untracked file was untouched by the revert."
+    },
+    {
+      "text": "Exact b7d16ae tree restoration applies to the tracked commit tree; untracked files left in the worktree remain on disk.",
+      "impact": "low",
+      "validation": "Temp clone with an untracked file reverted cleanly and left only that untracked file in git status; git diff b7d16ae HEAD was empty."
+    },
+    {
+      "text": "Fresh scoped verify-change and release-change reports at post-review HEAD remain downstream-stage artifacts deferred by Source line 15, with b7d16ae-pinned reports preserved as history and removed by rollback because they were added in d3fe805.",
+      "impact": "low",
+      "validation": "git show --name-status d3fe805 confirms verify-change and release-change reports were added there; revert removed them and reports directory matched b7d16ae exactly."
+    },
+    {
+      "text": "Prior passing built-dist smoke, XML smoke, pack/install smoke, full pnpm check build, and consumer baseline build evidence remains valid because no source, test, package, contract, or tracked dist changed after those checks.",
+      "impact": "low",
+      "validation": "git diff b7d16ae HEAD shows only documentation, package scope metadata, and README/release contract changes; fresh pnpm test passed 33 tests at HEAD 9db48dc."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh round-2 challenge on 2026-12-21 at HEAD 9db48dcd4653561b61b0ac00a5e15392d273c600 on branch ticket-2-accessible-inline-svg-names with only the 2-line uncommitted review-6 spec edit. Read review-6 spec at HEAD and working tree, round-1 challenge report, review-6 and review-7 review-change reports, challenge-artifact skill and spec checklist, and inspected git history, source, tests, package.json, README.md, docs/agents/release.md, and docs trees at HEAD and b7d16ae. Ran pnpm test (2 files, 33 tests passed). Ran two temp-clone revert experiments: current HEAD plus simulated future documentation commits (spec edit, report add, review-7 supersede with README/release edits) reverted cleanly with exit 0 and 0-line diff versus b7d16ae, restoring active review-3 spec, unscoped package metadata, and exact b7d16ae report set. Did not rerun pnpm check build, pack/install smoke, or consumer builds to avoid writing pack artifacts, rewriting tracked dist, or touching consumer checkouts; unchanged source/dist and prior passing evidence support them. No findings remain, no missing audits, no open risks. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.confidence": 95,
+    "challenge.findings_total": 0,
+    "challenge.risks_open": 0,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 0
+  }
+}
