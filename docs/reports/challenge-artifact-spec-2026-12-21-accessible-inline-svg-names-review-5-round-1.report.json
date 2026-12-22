@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names-review-5.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Read docs/specs/2026-12-21-accessible-inline-svg-names-review-5.md in full, the approved active plan docs/plans/2026-12-21-accessible-inline-svg-names.md (status active, date 2026-12-21), and docs/reports/challenge-artifact-plan-2026-12-21-accessible-inline-svg-names-round-3.report.json (outcome pass, recommendation proceed, confidence 88, findings_total 0, audits_missing 0). Spec traces ticket #2, the active plan, and the 2026-12-21 human decision to publish @dierkens.dev/mermaid-motion publicly. Review-5 is a traceability-only revision of review-4; runtime behavior T1-T19 and test count 33 remain traced and unchanged."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "No new behavior, API, or scope decision is introduced at HEAD fe17967. Source line 16 records the existing 2026-12-21 human decision for the @dierkens.dev scope and public access; line 15 records review-5 F1/F3 as fixed in review-4 and review-5 F2 scoped verify/release reports as deferred to verify-change and release-change stages, with b7d16ae reports preserved as history. Review-6 F1/F2 wording matches docs/reports/review-change-accessible-inline-svg-names-round-6.report.json. XML validation, whitespace-id fallback, and reserved-suffix behavior remain prior settled decisions."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "Verified every cited touchpoint against HEAD fe17967c9c557dddc745086632164f36b8488961. src/options.ts isXml10Text lines 72-89 and optionalTitle lines 91-106 match; src/animate.ts applyAccessibleTitle lines 521-548 matches; src/render.ts options lines 7-12 and renderMermaidMotion lines 21-34 match; src/remark.ts options lines 8-11, line 20, lines 35-38, and lines 39-46 match; src/index.ts exports match. package.json lines 1-6 have scoped name @dierkens.dev/mermaid-motion, version 0.1.0, publishConfig access public; files lines 33-35, exports lines 36-49, scripts lines 50-58, and prepublishOnly line 57 match. README.md lines 20,30,78,95 carry scoped specifiers; lines 90 and 119 carry reserved-suffix and title validation docs. docs/agents/release.md is 15 lines; lines 3-14 carry scoped contract text, exact temporary install smoke at lines 8-9, and consumer dependency/import migration at line 10. Tracked dist outputs dist/animate-4a65f09b.js and dist/options-eace6b91.d.ts exist. test/animate.test.ts has 24 cases (21 declarations plus it.each with 3 cases) and test/remark.test.ts has 9, total 33 passing."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "MermaidMotionOptions.title?: string and ResolvedMermaidMotionOptions.title: string | undefined match src/options.ts and spec lines 46-48. XML 1.0 Char validation before trim, exact RangeError messages, whitespace-containing id fallback through /[\\t\\n\\f\\r ]/ at src/animate.ts:533, and ${rootId}-title generation at src/animate.ts:539-543 match spec lines 47-52. No-option order and explicit-title order match animateMermaidSvg and T1-T19. Package identity and tarball name match package.json and prior packed install evidence; no storage or migration changes exist."
+    },
+    {
+      "id": "spec-tests",
+      "status": "pass",
+      "evidence": "Spec lines 60-78 enumerate T1-T19 matching current test files, including T4/T8 no-option and repeated-id assertions, T14-T16 competing-name and whitespace-id fallbacks, T17 XML-invalid titles plus valid astral/interior-tab case, T18 contextual remark XML errors, and T19 foo/foo-title collision characterization. Fresh pnpm test at HEAD fe17967 passed 2 files and 33 tests (24 animate, 9 remark), matching line 80. Spec states review-4 and review-5 add no tests, consistent with git status and log."
+    },
+    {
+      "id": "spec-verification",
+      "status": "pass",
+      "evidence": "Verification commands at spec lines 84-92 use the scoped package @dierkens.dev/mermaid-motion, expected scoped tarball dierkens.dev-mermaid-motion-0.1.0.tgz, scoped import @dierkens.dev/mermaid-motion/render, npm view/post-publish scoped check, and baseline consumer builds with no stale HEAD pin. Pack/install smoke covers packed render and invalid-title rejection. Built-dist and XML smoke commands match prior passing evidence at the unchanged dist outputs. Consumer migration steps referenced to docs/agents/release.md exist at line 10. Did not rerun pnpm check build or pack smoke in this read-only challenge to avoid rewriting tracked dist or repo state."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "Docs updates section accurately describes the scoped package rename in package.json, README install/import specifiers, docs/agents/release.md smoke and consumer migration commands, README.md:90 reserved ${id}-title guidance, README.md:119 title row XML/validation/fallback documentation, and existing dist outputs from b7d16ae unchanged by review-4. Source line 15 cites the existing review-5 and review-6 review reports. Change summary line 21 states review-5 changes no source, package, contract, test, or build output beyond the spec and challenge/review records."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "git status at HEAD fe17967 shows only untracked docs/specs/2026-12-21-accessible-inline-svg-names-review-5.md and docs/reports/review-change-accessible-inline-svg-names-round-6.report.json; no source, package, doc, contract, test, or tracked dist changes exist for review-5. Spec line 21 and line 33 scope the revision to traceability only. Git show confirms fe17967 changed docs/agents/release.md, review-4 spec and challenge records, review-5 report, and review-3 spec status only; d3fe805 changed scoped package/README/release records. No hidden implementation work is implied."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None. Review-6 F1 is addressed at spec line 15 by separating completed review-5 F1/F3 fixes from the deferred review-5 F2 scoped verify/release report generation, and review-6 F2 is addressed by removing all explicit current-HEAD pins (no d3fe805 current HEAD references remain), keeping generic test descriptions, and naming follow-up commit fe17967 in the rollback at line 105. b7d16ae citations are retained only as historical commit/report references. Rollback line 105 matches fe17967 contents (contract commands, review-4 spec/challenge records, review-5 report). No open behavioral decision is hidden."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Spec frontmatter is status draft, date 2026-12-21, Supersedes docs/specs/2026-12-21-accessible-inline-svg-names-review-4.md. Review-4 remains status active on disk and is not modified; review-3 is superseded. Plan remains active. Prior challenge reports cover review-4 rounds 1-3; this is round 1 for review-5 and the prior consecutive revise streak is 0 after review-4 round-3 pass, so the round cap is not reached. This pass does not activate the revision. Only this report file is written."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Fresh scoped verify-change and release-change reports at post-review HEAD are downstream stage artifacts; the spec's deferral to those stages is sufficient and those stages will regenerate them before release approval.",
+      "impact": "low",
+      "validation": "Spec Source line 15 and Change summary line 21 state the deferral; review-6 report assumption records regeneration at post-review HEAD before release approval; SDLC assigns report generation to verify-change and release-change."
+    },
+    {
+      "text": "The package-scope rollback target is the pair d3fe805 and fe17967, and reverting both restores the unscoped package identity and prior spec/report state.",
+      "impact": "low",
+      "validation": "git show d3fe805 and fe17967 confirm the two commits cover package.json, README.md, docs/agents/release.md, review-3 spec status, review-4 spec/challenge reports, and review-5 review report; spec line 105 names both commits."
+    },
+    {
+      "text": "Remaining b7d16ae citations in the spec are historical references to review-3 implementation and pinned historical verification/release reports, not mutable current-HEAD pins.",
+      "impact": "low",
+      "validation": "grep of review-5 spec shows b7d16ae only for historical review-3 commits, preserved historical reports, and dist provenance; no d3fe805 current-HEAD reference remains outside the rollback pairing."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh round-1 challenge on 2026-12-21 at HEAD fe17967 on branch ticket-2-accessible-inline-svg-names with only review-5 spec and round-6 review report untracked. Read review-5 spec, review-4 spec, active plan and round-3 plan challenge report, review-5 and review-6 reports, verify-change and release-change reports, prior review-4 round-3 challenge report, docs/agents/release.md, package.json, README.md, src/options.ts, src/animate.ts, src/render.ts, src/remark.ts, src/index.ts, and git history/status. Ran git show --stat and targeted diffs for fe17967, d3fe805, and b7d16ae; verified test file counts; ran pnpm test (2 files, 33 tests passed). Did not rerun pnpm check build, pack/install smoke, or consumer builds to avoid rewriting tracked dist, creating pack artifacts, or touching consumer checkouts; prior passing evidence and unchanged files support them. No findings remain, no missing required audits, no open risks. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.confidence": 91,
+    "challenge.findings_total": 0,
+    "challenge.risks_open": 0,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 0
+  }
+}

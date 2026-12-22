@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit 25f86a6)",
+  "outcome": "revise",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "HEAD is 25f86a6 on branch ticket-2-accessible-inline-svg-names; working tree clean at review."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "Four lenses ran round 10: behavior found contract citation range off by one, tests found same plus stale challenge report evidence ranges, architecture and security no findings."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Judge accepted two low documentation findings (F1 spec line 44 cites 3-16 instead of 3-17; F2 challenge report evidence ranges 48-56/86-94 stale), rejected none, verdict revise confidence 94, cap 2 of 3."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings rejected."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "fail",
+      "evidence": "Active review-7 spec line 44 labels current 17-line contract but cites docs/agents/release.md:3-16."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "pass",
+      "evidence": "No architecture findings; release contract clean-tree/report-artifact and auth caveat updates verified."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "fail",
+      "evidence": "Documentation traceability defects: active spec citation omits line 17; review-7 challenge report lines 27/37 use stale spec line ranges 48-56 and 86-94 instead of 48-58 and 86-96. No runtime/test defects."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "pass",
+      "evidence": "Security lens found no supported defects."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-7.md:44",
+      "summary": "fix: spec cites release.md:3-16 while calling it current 17-line contract. Fix range to 3-17.",
+      "evidence": "wc -l docs/agents/release.md is 17; line 17 is Follow-up window."
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "location": "docs/reports/challenge-artifact-spec-2026-12-21-accessible-inline-svg-names-review-7-round-1.report.json:27,37",
+      "summary": "fix: challenge report evidence line ranges stale. Fix spec-shapes range to 48-58 and spec-verification range to 86-96 or regenerate.",
+      "evidence": "Active spec line 57-58 contain reserved suffix/native output; verification commands run lines 86-96."
+    }
+  ],
+  "assumptions": [],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed docs-only delta at 25f86a6 with four lenses and judge; two low documentation line-range findings, no runtime/security defects. Cap 2 of 3. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 10,
+    "review.lenses": 4,
+    "review.findings_reported": 3,
+    "review.findings_accepted": 2,
+    "review.findings_rejected": 0,
+    "review.confidence": 94,
+    "review.audits_missing": 0,
+    "review.escalations": 0
+  }
+}

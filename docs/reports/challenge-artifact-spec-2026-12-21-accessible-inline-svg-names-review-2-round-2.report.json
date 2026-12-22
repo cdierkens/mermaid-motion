@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Review-2 traces ticket #2, active plan docs/plans/2026-12-21-accessible-inline-svg-names.md (status active; plan challenge round 3 report verified outcome pass, recommendation proceed, confidence 88), review report docs/reports/review-change-accessible-inline-svg-names-round-2.report.json J1, and the recorded 2026-12-21 human decision at Source line 16. J1 is addressed by changing applyAccessibleTitle to treat empty or ASCII-whitespace-containing root ids as unusable and extending the approved idless aria-label fallback (plan lines 48, 82) without rejecting or sanitizing ids. Review-1 R1-R4 coverage remains retained at Code touchpoints line 32. T15 covers animate and render, T16 covers remark, matching J1's fix direction."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "No new product, scope, or behavior decision is introduced beyond the recorded human decision at Source line 16: fall back to aria-label when the root id is not a single usable IDREF token (empty or contains ASCII whitespace), as an extension of the approved idless fallback; do not reject ids or sanitize ids into new id values. Shapes line 45 records the consequence that raw ids with surrounding spaces are unusable rather than trimmed into new ids, and line 28 gives mechanical code implementing that policy. No gap requires routing back to planning."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "F2 resolved: line 32 no longer cites stale line ranges and instead references retained review-1 test edits T4, T8, and T14 by name and asserted behavior. All current anchors verified at HEAD ea015ecf27e8223a5933d891742375349665171c: src/options.ts title lines 24-25, Resolved title line 38, optionalTitle 72-82, resolveOptions 84-99; src/animate.ts applyAccessibleTitle 521-542, call site line 597; src/render.ts options 7-12 and pass-through 25-33; src/remark.ts options 8-12, spread line 20 and 35-38, per-fence id line 31; src/index.ts re-exports; README.md:119 title row; package.json:30-46 files/exports and docs/agents/release.md committed-dist requirement. Test edits T4, T8, T14, current test contents (21 animate, 7 remark) match line 32. dist/ scope verified: only dist/animate-*.js contains the changed implementation chunk while dist/index.js and dist/render.js import it by stable filename."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Shapes lines 39-46 match current types and behavior: MermaidMotionOptions.title?: string readonly, ResolvedMermaidMotionOptions.title string | undefined, optionalTitle throws RangeError('title must be a non-empty string.') for non-string or whitespace-only values and stores trimmed text, RenderMermaidMotionOptions and RemarkMermaidMotionOptions inherit title with no extra fields. Proposed usableRootId logic at line 28 uses raw root.attribs['id'] with length > 0 and regex /[\\t\\n\\f\\r ]/ rejection, matching the human policy. DOM mutation shapes preserve descriptions, role/roledescription, motion attributes, style-first order, and retain the existing id string while emitting aria-label only for unusable ids. Read-only Node run at HEAD confirmed remark idPrefix ' my-prefix ' produces root id=' my-prefix -0' and current whitespace title reference, matching the T16 fixture; prior round read-only runs confirmed interior space, tab, and render/remark ids. No storage or migration change."
+    },
+    {
+      "id": "spec-tests",
+      "status": "pass",
+      "evidence": "F1 resolved: T15 at line 67 now includes direct animateMermaidSvg assertions for an interior-space id, renderMermaidMotion with id 'order flow', and repeated direct root ids with a tab, empty id, and surrounding whitespace (' order '), each asserting aria-label fallback, no aria-labelledby or <title>, and preserved description/order; T16 at line 68 adds a leading/trailing-space idPrefix case. Current applyAccessibleTitle (src/animate.ts:529-539) trims id edges and emits aria-labelledby for ' order ' and for ids containing whitespace, so T15/T16 would fail before implementation as line 50 claims. Test counts verified: current animate 21 tests (19 declared specs with it.each producing 3 cases, including T14) plus T15 = 22; current remark 7 tests plus T16 = 8; total 30 matches line 70 and verification line 74. pnpm test run confirmed 28 current tests pass."
+    },
+    {
+      "id": "spec-verification",
+      "status": "pass",
+      "evidence": "Verification lines 74-80 use repo-valid commands and outcomes. package.json:53 check runs typecheck, Vitest, tsdown build, and Prettier check; expected 30 tests verified by arithmetic above. Built-dist Node smoke expects false false true true true true true true, matching the retained review-1 command. Pack/install smoke, both consumer baseline builds, and manual Chrome accessibility-tree plus reduced-motion QA remain valid deferred validation from the approved plan. Unit tests cover animate, render, and remark, so no new build command is needed."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "Docs and generated updates lines 84-85 specify the README.md:119 title row addition (root id containing whitespace falls back to aria-label instead of deriving a title reference) while keeping review-1 validation wording; current README.md:119 indeed lacks the whitespace condition. Tracked dist change is correctly scoped: changing src/animate.ts changes dist/animate-4a65f09b.js content and must be committed per package.json:30-46 and docs/agents/release.md; other dist entry files import the chunk via stable filename. Rollback lines 89-90 correctly separate review-2 rollback from full feature rollback including ea015ec and 712c706 and their dist output; listing spec revision metadata in the review-2 commit matches repo convention."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Scope stays within the approved plan and accepted J1 human policy: change only applyAccessibleTitle id-usability handling, add T15/T16 coverage, adjust README title row, rebuild tracked dist/animate chunk, keep review-1 fixes intact. No runtime API shape change, no new option, no consumer edits, no dependency, fence-meta, release, or animation scheduling work. Rollback and stop points are stated."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None; the J1 policy decision is explicitly recorded at line 16 and implemented mechanically at line 28, with shapes lines 44-45 spelling out idless, empty-id, tab/newline/form-feed/carriage-return/space, and surrounding-space cases and tests lines 67-68 pinning them. No hidden product, scope, or behavior decision remains."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Artifact docs/specs/2026-12-21-accessible-inline-svg-names-review-2.md is a new untracked dated review-2 spec with frontmatter title, status: draft, date: 2026-12-21, and Supersedes: docs/specs/2026-12-21-accessible-inline-svg-names-review-1.md at lines 1-6. Review-1 remains active and unmodified; original spec bodies were not rewritten. Prior round for this artifact key is round 1 (partial/revise, two low findings); this is round 2. Zero em dash or en dash characters in the revision. Only this report was written; artifact, code, docs, and tracker were not modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The 2026-12-21 human decision recorded in Source line 16 is authoritative settled input for the whitespace-id fallback policy, and the active plan covers it as an extension of the approved idless aria-label fallback without a new plan revision.",
+      "impact": "low",
+      "validation": "Plan frontmatter status active and plan challenge round 3 report pass/proceed confidence 88 verified; review report J1 open question is answered by line 16; spec line 50 preserves J1 fail-before-implementation rationale."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh round-2 challenge on 2026-12-21 at branch ticket-2-accessible-inline-svg-names HEAD ea015ecf27e8223a5933d891742375349665171c with untracked review-2 spec and review-2 report. Read round-1 challenge report, revised review-2 spec, active plan with round-3 pass report, review-2 report J1, src/options.ts, src/animate.ts, src/render.ts, src/remark.ts, test/animate.test.ts, test/remark.test.ts, README.md, package.json, docs/agents/release.md, dist layout, and ran pnpm test (28 pass) plus read-only Node probes against built dist for the leading/trailing-space remark fixture. Verified F1 resolved (T15 empty-id, tab, and surrounding-space cases; T16 leading/trailing-space idPrefix; boundary behavior would fail current trimmed-id code) and F2 resolved (stale T4/T8 line ranges replaced with behavior-level references; remaining anchors match HEAD). Risk is low: implementation still pending, planned pack/consumer-build/manual accessibility checks remain deferred validation, and no documented calibration exists for this skill version, model, and harness. Confidence would rise only with implementation and fresh review/validation rounds. No required audits missing for spec review.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.confidence": 90,
+    "challenge.findings_total": 0,
+    "challenge.risks_open": 0,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 0
+  }
+}

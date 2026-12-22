@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit 3bcce92702f4945fcc2c8b2592c359d09fb028b3)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "HEAD is 3bcce92702f4945fcc2c8b2592c359d09fb028b3 on branch ticket-2-accessible-inline-svg-names; working tree clean at review."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "All four fresh lenses ran round 11: behavior, architecture, tests, security all returned no supported findings."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Judge verified HEAD/worktree, active plan and review-7 spec challenges, round-10 fixes, package/docs consistency, zero findings/rejections; verdict pass, confidence 95; cap fresh loop closed round 11 within 3-round cap."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings reported or rejected."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "pass",
+      "evidence": "No supported defects; active review-7 spec and release contract align with plan and scoped package."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "pass",
+      "evidence": "No supported defects; doc line references, rollback range, and publish gate consistent."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "pass",
+      "evidence": "No supported defects; 33 tests pass and scoped pack/install smoke, consumer builds pass."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "pass",
+      "evidence": "No supported defects; scoped public publish config, auth caveat, clean-tree gate, rollback/deprecate guidance safe."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Fresh scoped verify-change and release-change reports at post-review HEAD are downstream stage artifacts; token publish permission and 2FA/OTP readiness still require confirmation at release approval.",
+      "impact": "low",
+      "validation": "Regenerate verification and release readiness reports at HEAD 3bcce92; confirm auth readiness before publish."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Four fresh lenses and independent judge found no supported defects at 3bcce92. Round-10 line-range fixes verified; 33 tests, scoped pack/install, and both consumer builds pass. No missing review audits. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 11,
+    "review.lenses": 4,
+    "review.findings_reported": 0,
+    "review.findings_accepted": 0,
+    "review.findings_rejected": 0,
+    "review.confidence": 95,
+    "review.audits_missing": 0,
+    "review.escalations": 0
+  }
+}

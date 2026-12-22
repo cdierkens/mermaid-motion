@@ -21,6 +21,8 @@ export interface MermaidMotionOptions {
   readonly edgeEffect?: EdgeEffect;
   /** Disable all motion under `prefers-reduced-motion: reduce`. Default `true`. */
   readonly respectReducedMotion?: boolean;
+  /** Optional accessible name; trimmed and applied as a title or aria-label on the root SVG. */
+  readonly title?: string;
 }
 
 export interface ResolvedMermaidMotionOptions {
@@ -33,6 +35,7 @@ export interface ResolvedMermaidMotionOptions {
   readonly nodeEffect: NodeEffect;
   readonly edgeEffect: EdgeEffect;
   readonly respectReducedMotion: boolean;
+  readonly title: string | undefined;
 }
 
 const MODES: readonly MotionMode[] = ["load", "scroll"];
@@ -66,6 +69,42 @@ function oneOf<T extends string>(
   return resolved;
 }
 
+function isXml10Text(value: string): boolean {
+  for (const character of value) {
+    const codePoint = character.codePointAt(0);
+    if (
+      codePoint === undefined ||
+      (codePoint !== 0x9 &&
+        codePoint !== 0xa &&
+        codePoint !== 0xd &&
+        (codePoint < 0x20 ||
+          (codePoint >= 0xd800 && codePoint <= 0xdfff) ||
+          codePoint === 0xfffe ||
+          codePoint === 0xffff))
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function optionalTitle(value: string | undefined): string | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "string") {
+    throw new RangeError("title must be a non-empty string.");
+  }
+  if (!isXml10Text(value)) {
+    throw new RangeError(
+      "title contains characters that are not valid in XML 1.0.",
+    );
+  }
+  const trimmed = value.trim();
+  if (trimmed.length === 0) {
+    throw new RangeError("title must be a non-empty string.");
+  }
+  return trimmed;
+}
+
 export function resolveOptions(
   options: MermaidMotionOptions = {},
 ): ResolvedMermaidMotionOptions {
@@ -79,5 +118,6 @@ export function resolveOptions(
     nodeEffect: oneOf(options.nodeEffect, NODE_EFFECTS, "pop", "nodeEffect"),
     edgeEffect: oneOf(options.edgeEffect, EDGE_EFFECTS, "draw", "edgeEffect"),
     respectReducedMotion: options.respectReducedMotion ?? true,
+    title: optionalTitle(options.title),
   };
 }

@@ -1,6 +1,6 @@
 ---
 title: Accessible names for inline SVG diagrams
-status: active
+status: superseded
 date: 2026-12-21
 ---
 

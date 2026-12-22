@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "release readiness ticket-2-accessible-inline-svg-names at 7b3bb44",
+  "outcome": "blocked",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "release-contract",
+      "status": "pass",
+      "evidence": "Read docs/agents/release.md in full (15 lines). It defines release action (publish @dierkens.dev/mermaid-motion publicly to npm and merge approved changes to main), npm scope and GitHub main environments, pnpm check and pnpm publish with publishConfig.access public, scoped npm view verification, exact temporary-install smoke, exact consumer dependency/import migration steps for dierkens.dev and skills, no feature flags, rollback via revert plus patch/deprecate, observability signals, post-release checks, and immediate plus one-business-day follow-up. It matches package.json (name @dierkens.dev/mermaid-motion, version 0.1.0, publishConfig.access public, exports ./render and ./remark, prepublishOnly pnpm check) and ticket #2. It explicitly records @dierkens.dev scope ownership and auth as Unknown with npm whoami E401. Execution gaps are tracked under release-config and release-actions (F1, F2)."
+    },
+    {
+      "id": "release-prerequisites",
+      "status": "pass",
+      "evidence": "HEAD 7b3bb44cc436ea96c6b5e218b693fba22db57baf on branch ticket-2-accessible-inline-svg-names matches docs/reports/review-change-accessible-inline-svg-names-round-8.report.json (pass/proceed, confidence 94, audits_missing 0) and the updated docs/reports/verify-change-accessible-inline-svg-names.report.json (pass/proceed, confidence 93, 13/13 criteria, 6/6 commands, audits_missing 0). Active plan docs/plans/2026-12-21-accessible-inline-svg-names.md and active spec docs/specs/2026-12-21-accessible-inline-svg-names-review-6.md. Ticket #2 is OPEN with label stage:release and both Manual QA boxes checked; the final 2026-12-21 comment records human acceptance of the Chrome 159 CDP QA. git status --porcelain --untracked-files=all shows only modified docs/reports/verify-change-accessible-inline-svg-names.report.json and untracked docs/reports/review-change-accessible-inline-svg-names-round-8.report.json, both allowed report paths. Explicit human release approval has not been granted; that is the next gate after readiness, not a prerequisite defect."
+    },
+    {
+      "id": "release-migrations",
+      "status": "pass",
+      "evidence": "git diff --name-status main..HEAD touches README.md, package.json, src/animate.ts, src/options.ts, test/animate.test.ts, test/remark.test.ts, tracked dist/animate-4a65f09b.js, dist/options-eace6b91.d.ts, docs/agents/release.md, docs specs/plans, and reports. No storage, data, or schema migration exists. The only migration is consumer package/import migration, now specified in docs/agents/release.md line 10 with exact files and lines verified in the sibling repos: dierkens.dev apps/dierkens.dev/package.json:23 (mermaid-motion) and apps/dierkens.dev/astro.config.mjs:8 (mermaid-motion/remark); skills package.json:47 (mermaid-motion) and site/scripts/render-workflow-diagram.ts:3 (mermaid-motion/render). Grep across both consumers found no other unscoped package-specifier imports, only prose mentions in READMEs. Lockfile update and build commands are included and no data is lost."
+    },
+    {
+      "id": "release-config",
+      "status": "fail",
+      "evidence": "Current host state: npm whoami returns E401 Unauthorized for GET https://registry.npmjs.org/-/whoami; npm view @dierkens.dev/mermaid-motion version returns E404 and npm view mermaid-motion version returns E404; registry HTTP probes return 404 for both @dierkens.dev%2Fmermaid-motion and mermaid-motion. /Users/chris/.npmrc is mode 600 and contains a redacted //registry.npmjs.org/:_authToken on line 2, but the token is rejected; no repo .npmrc exists; npm config get @dierkens.dev:registry is undefined (default registry). No repo-level feature flags or environment config are needed for the opt-in title option, but publish credentials and @dierkens.dev scope ownership/first-publish authorization remain unverified. See F1."
+    },
+    {
+      "id": "release-rollout",
+      "status": "pass",
+      "evidence": "docs/agents/release.md states feature flags and rollout are none. The change is an opt-in title option with no-option output preserved (README, tests, review round 8, verify report). Disable path is to omit the option or revert the commits on main; contract rollback covers deprecating a bad published version. No staged rollout or flag is required for this library change."
+    },
+    {
+      "id": "release-rollback",
+      "status": "pass",
+      "evidence": "docs/agents/release.md rollback path: revert the bad commit on main and publish a patch release; published npm versions cannot be replaced; deprecate the bad version with npm deprecate @dierkens.dev/mermaid-motion@<version> \"<reason>\". Pure markup/option change has no storage or data loss. Spec package-scope rollback range was verified independently in a temporary clone at 7b3bb44: git revert --no-edit b7d16ae..HEAD exited 0 and git diff b7d16ae..HEAD was empty, restoring the exact b7d16ae tree. Credential availability needed to publish a patch is covered by F1."
+    },
+    {
+      "id": "release-observability",
+      "status": "pass",
+      "evidence": "Contract lists CI check status on main, npm package page and scoped version lookup, clean temporary-project install smoke importing @dierkens.dev/mermaid-motion/render to render a titled diagram, and both consumer builds after migrating dependency keys and imports. Round-1 F3 is resolved: docs/agents/release.md line 9 gives an exact temporary-install smoke command and expected output; line 10 gives exact consumer migration file/line targets, lockfile update, and build commands. The smoke command mechanics were tested against the locally packed tarball in a clean temp directory and printed release smoke ok with exit 0. The registry install and npm view remain untestable until publish and valid auth (F1)."
+    },
+    {
+      "id": "release-notes",
+      "status": "pass",
+      "evidence": "Branch README.md documents scoped install pnpm add -D @dierkens.dev/mermaid-motion (line 20), scoped imports @dierkens.dev/mermaid-motion/remark (line 30), @dierkens.dev/mermaid-motion/render (line 78), and @dierkens.dev/mermaid-motion (line 95), plus the title option, Mermaid accTitle/accDescr authoring, override precedence, no-option preservation, whitespace-id fallback, XML 1.0 RangeError, repeated direct-render id guidance, and reserved ${id}-title suffix. No CHANGELOG or GitHub release note requirement exists in docs/agents/release.md or package.json; whether 0.1.0 wants a git tag or GitHub release notes remains an open question."
+    },
+    {
+      "id": "release-actions",
+      "status": "fail",
+      "evidence": "docs/agents/release.md now includes exact scoped publish command, exact temporary-install smoke, and consumer migration steps, but branch ticket-2-accessible-inline-svg-names still has no upstream; git ls-remote --heads origin shows only main 7459235 and renovate/configure 699b3b3; no remote branch or PR exists for ticket #2 (gh pr list --state all shows only PR #1 Configure Renovate); no CI run exists for HEAD 7b3bb44 (gh run list shows successful CI only on unrelated main commits and a failing renovate PR run). The contract still does not define whether merge to main happens before or after pnpm publish. npm publish auth fails (F1). Publishing is an irreversible public side effect gated only by prepublishOnly pnpm check and the pending human release approval. See F1 and F2."
+    },
+    {
+      "id": "release-follow-up-window",
+      "status": "pass",
+      "evidence": "docs/agents/release.md specifies immediate post-publish verification plus one business-day health check for install issues. The start is explicit (immediate post-publish) and the length fits observing npm install and package-page health. Post-release checks can run CI status on main, scoped npm view version, the temporary-install render smoke, and both migrated consumer builds. Ticket #2 Follow-up checklist still says None yet; recorded as an open question rather than a window defect."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "Location: docs/agents/release.md Commands and Rollback path (publish auth and @dierkens.dev scope ownership Unknown); current npm configuration and registry state. Trigger: release runs pnpm publish as written without valid npm credentials or confirmed ownership of the @dierkens.dev scope for a first publish of @dierkens.dev/mermaid-motion@0.1.0. Consequence: npm whoami returns E401 because the token in /Users/chris/.npmrc is rejected, so publish cannot proceed; scope ownership and 2FA/OTP or automation-token authorization for the first publish under @dierkens.dev are unverified, and accepting release readiness would authorize an irreversible public publish under an unknown or unauthenticated account. Fix direction: human must re-authenticate or supply a valid npm token with publish rights on @dierkens.dev (or a granular token scoped to the package/scope) with 2FA/OTP readiness, confirm which npm account or org owns @dierkens.dev and will own @dierkens.dev/mermaid-motion, record the owner and access policy in docs/agents/release.md, then re-run npm whoami and an npm publish authorization check before asking for explicit release approval.",
+      "evidence": "npm whoami -> npm error code E401 Unauthorized GET https://registry.npmjs.org/-/whoami; npm view @dierkens.dev/mermaid-motion version -> E404; npm view mermaid-motion version -> E404; GET https://registry.npmjs.org/@dierkens.dev%2Fmermaid-motion -> 404 and GET https://registry.npmjs.org/mermaid-motion -> 404; /Users/chris/.npmrc mode 600 (148 bytes) has redacted //registry.npmjs.org/:_authToken on line 2; no repo .npmrc; npm config get @dierkens.dev:registry -> undefined; docs/agents/release.md line 12 says @dierkens.dev npm scope ownership and publish authentication are Unknown until the human supplies valid npm access and npm whoami returns E401; no git tags exist (git tag -l empty).",
+      "location": "docs/agents/release.md (Commands, Rollback path, npm auth/ownership); current npm configuration and registry state"
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "summary": "Location: docs/agents/release.md Release action and Commands; branch ticket-2-accessible-inline-svg-names at 7b3bb44; GitHub PR, remote ref, and CI state. Trigger: release stage attempts to merge approved changes to main and publish at 7b3bb44. Consequence: the branch has no upstream and is absent from origin (only main 7459235 and renovate/configure exist remotely), no PR exists for ticket #2, there is no CI result for 7b3bb44, and the contract gives no merge-before-publish or publish-after-merge order; nothing can be merged as-is, the commit that would be published has no PR or CI evidence, and publishing before merge could ship an unmerged commit. The working tree also carries modified/untracked report files that must be committed or otherwise accounted for before a clean publish and merge. Fix direction: push ticket-2-accessible-inline-svg-names, open a PR referencing #2 without a closing keyword and include or clean the unconsumed report files, confirm CI and required checks pass for 7b3bb44, record an explicit order in docs/agents/release.md or the release execution step (for example, merge via the recorded gh pr merge --squash --delete-branch --match-head-commit convention and publish from clean main after merge, or publish the verified commit before merge with a stated rationale), and re-check cleanliness before the human release gate.",
+      "evidence": "git branch -vv shows no tracking upstream for ticket-2-accessible-inline-svg-names; git rev-parse --abbrev-ref @{u} -> fatal: no upstream configured; git ls-remote --heads origin -> 7459235 refs/heads/main and 699b3b3 refs/heads/renovate/configure only, no ticket branch; gh pr list --state all -> only PR #1 'Configure Renovate' (open, head renovate/configure); gh run list shows no run for headSha 7b3bb44cc436ea96c6b5e218b693fba22db57baf; .github/workflows/ci.yml triggers pnpm check on push main and pull_request only, so no CI runs for an unpushed branch without a PR; git status --porcelain --untracked-files=all shows modified verify-change report and untracked review-8 report; docs/agents/release.md line 3 requires merging approved changes to main and line 7 lists pnpm publish without ordering.",
+      "location": "docs/agents/release.md (Release action, Commands); remote branch, PR, CI, and working-tree state for ticket-2-accessible-inline-svg-names"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "HEAD 7b3bb44cc436ea96c6b5e218b693fba22db57baf on branch ticket-2-accessible-inline-svg-names is the intended release commit, and the modified verify-change report plus untracked review-8 report are allowed work products.",
+      "impact": "low",
+      "validation": "Prompt states HEAD/base and allowed report paths; git status --porcelain --untracked-files=all shows only those two paths; review-8 and verify reports cite 7b3bb44."
+    },
+    {
+      "text": "The rejected token in /Users/chris/.npmrc is unusable for publish regardless of whether the cause is expiry, revocation, scope, or 2FA policy, and @dierkens.dev/mermaid-motion@0.1.0 is a first publish because both scoped and unscoped registry metadata return 404.",
+      "impact": "high",
+      "validation": "Human must supply valid npm access with @dierkens.dev publish rights, confirm scope ownership, and re-run npm whoami and an authorization check before the release gate."
+    },
+    {
+      "text": "Consumer migration in docs/agents/release.md is intended to be executed in the sibling dierkens.dev and skills repos after publish under approved release execution; the unrelated dirty files observed in those repos were not touched or evaluated as release blockers.",
+      "impact": "medium",
+      "validation": "Confirm with the release owner who will edit and commit the consumer repos and verify the post-migration builds in clean or approved consumer states."
+    }
+  ],
+  "openQuestions": [
+    "Which npm account or organization owns the @dierkens.dev scope and will own @dierkens.dev/mermaid-motion@0.1.0, and is publish 2FA/OTP or a granular automation token ready?",
+    "Should merge to main happen before or after pnpm publish, and should the first 0.1.0 release include a git tag or GitHub release notes?",
+    "Who owns and approves the consumer migration commits in dierkens.dev and skills after publish, and should those edits be recorded as a named follow-up if not executed during this release?",
+    "Ticket #2 Follow-up checklist currently says None yet; should it be populated with the contract's immediate checks and one-business-day health check before release?"
+  ],
+  "uncertainty": {
+    "level": "high",
+    "basis": "Read docs/agents/release.md, issue #2 and comments, active plan, active review-6 spec, review round 8 report, updated verify report, package.json, README.md, .github/workflows/ci.yml, and release-change report. Verified independently: git status/branch/HEAD/main/log/diff, rollback range in a temporary clone (revert rc 0, diff b7d16ae..HEAD empty), temporary tarball install smoke command mechanics (release smoke ok, exit 0), consumer dependency/import line numbers and refs in dierkens.dev and skills, npm whoami (E401), npm view scoped/unscoped (E404), registry HTTP probes (404), npm config redacted token, git remote refs, PR list, CI run list, and ticket labels/checklist. Prior round-1 F3 is resolved by the exact temp-install smoke and consumer migration commands in docs/agents/release.md. Risks left open: F1 npm publish auth and @dierkens.dev scope ownership/first-publish authorization unknown; F2 branch unpushed with no PR or CI for 7b3bb44 and no merge-versus-publish order. Missing audit: npm account/scope ownership and publish authorization could not be verified because npm whoami returns E401 and package metadata is 404; no documented calibration exists for this skill version, model, and harness. Confidence would rise with a working npm whoami and publish-authorization check plus documented scope owner, branch pushed with a PR and passing CI for 7b3bb44, explicit merge/publish order, and explicit human release approval.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "blocked result because npm publish authentication and @dierkens.dev scope ownership require human/access decisions",
+      "high findings F1 (npm credentials and scope ownership/first-publish authorization) and F2 (branch unpushed, no PR or CI for 7b3bb44, missing merge/publish order)",
+      "missing audit: npm account/scope ownership and publish authorization could not be verified",
+      "explicit human release approval has not been granted and is outside this check"
+    ]
+  },
+  "metrics": {
+    "challenge.round": 2,
+    "challenge.confidence": 48,
+    "challenge.findings_total": 2,
+    "challenge.risks_open": 2,
+    "challenge.audits_missing": 1
+  }
+}

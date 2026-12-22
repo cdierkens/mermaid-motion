@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit 9fb25e51105f5f91bf31f769f89908776ed27ea8)",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "HEAD is 9fb25e51105f5f91bf31f769f89908776ed27ea8 on branch ticket-2-accessible-inline-svg-names; worktree clean at review."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "All four fresh lenses ran round 7: behavior, architecture, tests, and security each found the same rollback omission defect at active review-5 spec line 105."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Independent judge merged duplicate findings into F1 medium fix confidence 95, found no rejections, and mapped third consecutive revise to fail/escalate fix-loop-cap at overall confidence 94; cap reached after round 4 pass, rounds 5 and 6 revise."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings rejected; all four lens findings merged into F1."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "fail",
+      "evidence": "Rollback line 105 omits 9fb25e5 while claiming previous spec/report state restored; line 15 claim affected."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "fail",
+      "evidence": "Reverting only d3fe805 and fe17967 leaves 9fb25e5 active review-5 spec and conflicts on review-4 modify/delete and release.md changes; include 9fb25e5 in reverse chronological order."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "fail",
+      "evidence": "Revert sequence needs 9fb25e5 included; 33 tests and scoped commands otherwise pass."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "fail",
+      "evidence": "Rollback leaving active scoped spec contradicts unscoped package metadata; exact conflict evidence reproduced in temp clone."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-5.md:105 (and line 15 rollback claim)",
+      "summary": "fix: package-scope rollback names d3fe805 and fe17967 but omits HEAD 9fb25e5 and claims previous spec/report state restored. Trigger: revert documented commits at 9fb25e5. Consequence: 9fb25e5 leaves active review-5 spec and review-6/report records, and revert fe17967 conflicts modify/delete on review-4 spec. Fix direction: include 9fb25e5 and state reverse chronological order (9fb25e5, fe17967, d3fe805), or narrow claim and document 9fb25e5 separately.",
+      "evidence": "Judge confirmed git diff fe17967^ fe17967 | git apply --reverse --check fails on review-4.md; git show 9fb25e5 modifies review-4 status and adds review-5 spec/reports."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Round 4 passed; rounds 5, 6, and 7 are consecutive revise outcomes, hitting the three-round fix-loop cap.",
+      "impact": "medium",
+      "validation": "Human must reset cap before further automated spec/implementation/review loop."
+    }
+  ],
+  "openQuestions": [
+    "Should the human reset the fix-loop cap to allow the rollback wording fix and fresh review round 8?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Four fresh lenses and independent judge agreed on one medium docs-only rollback traceability defect at 9fb25e5; no runtime, package metadata, security, or test defects. Failure is procedural due to third consecutive revise hitting cap. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "fix-loop-cap reached: third consecutive failed review round",
+      "F1 rollback documentation fix requires cap reset before automated write-spec/implement/review loop"
+    ]
+  },
+  "metrics": {
+    "review.round": 7,
+    "review.lenses": 4,
+    "review.findings_reported": 4,
+    "review.findings_accepted": 1,
+    "review.findings_rejected": 0,
+    "review.confidence": 94,
+    "review.audits_missing": 0,
+    "review.escalations": 1
+  }
+}

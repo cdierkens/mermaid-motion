@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "skill": "release-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit 3bcce92702f4945fcc2c8b2592c359d09fb028b3)",
+  "outcome": "blocked",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "release-contract",
+      "status": "pass",
+      "evidence": "Read docs/agents/release.md in full (17 lines): publishes @dierkens.dev/mermaid-motion publicly; pre-release auth/2FA caveat line 8; exact scoped temp-install smoke lines 9-10; consumer dependency/import migration line 11; merge-before-publish order with report-artifact commit, clean-tree, and origin-main checks line 12; rollback/owner record line 14; follow-up window line 17. npm whoami returns cjdierkens, npm org ls dierkens.dev reports owner, package E404 unpublished; token publish permission and 2FA/OTP readiness explicitly unconfirmed."
+    },
+    {
+      "id": "prerequisites",
+      "status": "pass",
+      "evidence": "HEAD 3bcce92702f4945fcc2c8b2592c359d09fb028b3 matches review round 11 pass/proceed confidence 95 and fresh verify-change pass/proceed confidence 94 13/13 criteria; active plan and active review-7 spec challenges pass; Manual QA checked and human-accepted; working tree only modified verify report and untracked review-11 report (allowed report paths). Explicit release approval not yet granted."
+    },
+    {
+      "id": "readiness",
+      "status": "fail",
+      "evidence": "Fresh challenge-artifact release check round 3 returned blocked/escalate confidence 58. Prior contract/consumer gaps resolved; F1 remains high: npm identity/scope ownership verified (cjdierkens, owner) but token publish permission and 2FA/OTP readiness unconfirmed. Branch unpushed/no PR/CI expected pre-approval per contract. Report docs/reports/challenge-artifact-release-2026-12-21-accessible-inline-svg-names-round-3.report.json."
+    },
+    {
+      "id": "release-approval",
+      "status": "not_run",
+      "evidence": "No explicit human release approval; readiness blocked on npm scope/auth and push/PR/merge-order decisions."
+    },
+    {
+      "id": "release-action",
+      "status": "not_run",
+      "evidence": "Performed no push, PR, merge, publish, deploy, flag, or consumer changes. Branch is local at b7d16ae."
+    },
+    {
+      "id": "release-result",
+      "status": "not_run",
+      "evidence": "No release action occurred; no npm version, merged commit, or production state changed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "summary": "Location: docs/agents/release.md lines 8 and 14; npm registry/auth state. Trigger: publish @dierkens.dev/mermaid-motion after login and org ownership are verified. Consequence: whoami/org ownership prove identity and scope ownership, not token publish rights or 2FA/OTP readiness, so publish may fail auth/OTP or readiness lacks confirmed authorization. Fix direction: human confirms token/session publish rights and 2FA/OTP readiness, records confirmation, then release can proceed after explicit approval.",
+      "evidence": "Round-3 challenge: npm whoami cjdierkens; npm org ls dierkens.dev owner; package E404; npm token/access checks cannot prove token publish permission or OTP readiness; contract caveat lines 8 and 14."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "HEAD 3bcce92 is intended release commit; modified/untracked docs/reports artifacts are allowed and contract requires committing them before push after approval.",
+      "impact": "low",
+      "validation": "Review-11/verify reports pin 3bcce92; after approval commit reports before push."
+    },
+    {
+      "text": "Human owns @dierkens.dev scope as cjdierkens and is logged in; token publish permission and 2FA/OTP readiness need human confirmation.",
+      "impact": "high",
+      "validation": "Human confirms publish rights and OTP readiness before explicit release approval."
+    }
+  ],
+  "openQuestions": [
+    "Do you confirm the logged-in npm session/token can publish under @dierkens.dev and any 2FA/OTP requirement is ready?",
+    "Do you approve release actions: commit report artifacts, push branch, open PR for ticket #2, wait CI, merge-before-publish, pnpm publish, verify npm/temp install, migrate both consumer dependencies/imports and build?"
+  ],
+  "uncertainty": {
+    "level": "high",
+    "basis": "Release readiness round 3 at 3bcce92 blocked confidence 58. Review-11 pass/proceed 95, verify-change 13/13 pass confidence 94, scope ownership and package unpublished verified, contract merge/clean-tree/consumer commands complete. Remaining blocker: token publish permission and 2FA/OTP readiness unconfirmed (missing audit), plus explicit human release approval. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "blocked readiness on token publish permission and 2FA/OTP readiness",
+      "high finding F1 token/OTP readiness unconfirmed",
+      "explicit human release approval required before push, PR, merge, publish, consumer changes",
+      "missing audit: token publish permission and 2FA/OTP readiness"
+    ]
+  },
+  "metrics": {
+    "release.confidence": 58,
+    "release.audits_missing": 1,
+    "release.actions": 0,
+    "release.flags_enabled": 0,
+    "release.success": false
+  }
+}

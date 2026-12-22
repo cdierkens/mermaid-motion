@@ -1,6 +1,9 @@
 {
-  "name": "mermaid-motion",
+  "name": "@dierkens.dev/mermaid-motion",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Build-time animated Mermaid diagrams with CSS, no client JavaScript.",
   "type": "module",
   "license": "MIT",

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit 2f1b4d0)",
+  "outcome": "revise",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "HEAD is 2f1b4d0 on branch ticket-2-accessible-inline-svg-names; delta 7b3bb44..2f1b4d0 changes only docs/agents/release.md; working tree contains only docs/reports report modifications/untracked allowed artifacts."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "Four lenses ran round 9: behavior and tests stale active-spec contract description; architecture same plus clean-tree publish step and publish auth caveat; security no findings."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Judge accepted F1 low stale active-spec contract description (merged from behavior/tests/architecture), F2 medium missing clean-tree step before publish, F3 low owner record overstates publish auth readiness; verdict revise confidence 90; cap round 1 of fresh loop."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings rejected; duplicate stale-spec findings merged into F1."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "fail",
+      "evidence": "Active review-6 spec line 42 describes old 15-line contract with Unknown ownership/auth instead of current 16-line contract with verified owner and merge order."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "fail",
+      "evidence": "Contract merge/publish order lacks explicit commit/clean-tree step so pnpm publish fails ERR_PNPM_GIT_UNCLEAN; owner/auth record omits token publish/2FA caveat; active spec stale."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "fail",
+      "evidence": "Duplicate stale contract description in active spec; no test/build effect."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "pass",
+      "evidence": "Security lens found no supported defects."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-6.md:42",
+      "summary": "fix: active spec stale contract description. Trigger: compare spec touchpoint with current release contract at 2f1b4d0. Consequence: spec says 15-line contract and ownership/auth Unknown, actual 16 lines with verified cjdierkens owner and merge-before-publish order. Fix: update to current 16-line contract state.",
+      "evidence": "wc -l docs/agents/release.md 16; line 11 merge order, line 13 verified owner; spec line 42 still says 15-line/Unknown."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "location": "docs/agents/release.md:11",
+      "summary": "fix: merge/publish order omits clean-tree/report artifact handling. Trigger: publish after merge with modified/untracked docs/reports files. Consequence: pnpm publish fails ERR_PNPM_GIT_UNCLEAN or bypass publishes from unverified state. Fix: commit approved report artifacts before push/merge and verify clean tree and main matches origin/main before pnpm publish; forbid --no-git-checks bypass.",
+      "evidence": "git status shows modified/untracked reports; pnpm 11.9.0 publish git checks refuse dirty trees."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "location": "docs/agents/release.md:13",
+      "summary": "fix: owner record overstates publish readiness. Trigger: operator reads whoami/org owner as proof token can publish. Consequence: token publish permission and 2FA/OTP readiness unverified. Fix: record caveat and pre-release authorization check.",
+      "evidence": "npm whoami/org ls prove identity and ownership only; contract lacked token/2FA caveat."
+    }
+  ],
+  "assumptions": [],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed docs-only delta 2f1b4d0 with four lenses and judge; three accepted documentation findings, security clean. Fixes are mechanical contract/spec wording. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 9,
+    "review.lenses": 4,
+    "review.findings_reported": 4,
+    "review.findings_accepted": 3,
+    "review.findings_rejected": 0,
+    "review.confidence": 90,
+    "review.audits_missing": 0,
+    "review.escalations": 0
+  }
+}

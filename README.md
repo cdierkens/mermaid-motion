@@ -17,7 +17,7 @@ Build-time animated Mermaid diagrams with CSS. No client JavaScript.
 ## Install
 
 ```bash
-pnpm add -D mermaid-motion
+pnpm add -D @dierkens.dev/mermaid-motion
 ```
 
 Requires Node.js 20 or newer. Mermaid 13 is installed as a dependency.
@@ -27,7 +27,7 @@ Requires Node.js 20 or newer. Mermaid 13 is installed as a dependency.
 ```js
 // astro.config.mjs
 import { defineConfig } from "astro/config";
-import remarkMermaidMotion from "mermaid-motion/remark";
+import remarkMermaidMotion from "@dierkens.dev/mermaid-motion/remark";
 
 export default defineConfig({
   markdown: {
@@ -51,6 +51,17 @@ flowchart LR
 
 The fence becomes an inline `<svg>` at build time. You can remove any client-side Mermaid loader from that page.
 
+For per-diagram accessible labels in Markdown, use Mermaid's native `accTitle:` and `accDescr:` lines immediately after the diagram type line, not in frontmatter:
+
+```mermaid
+flowchart LR
+  accTitle: Order flow
+  accDescr: Customers place orders and pay
+  A --> B
+```
+
+When no `title` option is passed, `mermaid-motion` preserves the native `<title>`, `<desc>`, `aria-labelledby`, and `aria-describedby` output. Passing `title` to the plugin overrides those accessible names for every diagram it renders. Use `accTitle` for individual fences and `title` when one label applies to all diagrams or when calling the API directly.
+
 The plugin accepts every motion option plus:
 
 | Option     | Default | Description                       |
@@ -64,7 +75,7 @@ Any remaining render options are passed through, including `id` and `mermaidConf
 Render Mermaid source to an animated SVG string:
 
 ```ts
-import { renderMermaidMotion } from "mermaid-motion/render";
+import { renderMermaidMotion } from "@dierkens.dev/mermaid-motion/render";
 
 const svg = await renderMermaidMotion(
   `sequenceDiagram
@@ -72,18 +83,21 @@ const svg = await renderMermaidMotion(
     participant S as Server
     U->>S: Request
     S-->>U: Response`,
-  { mode: "scroll" },
+  { mode: "scroll", title: "Request flow" },
 );
 ```
+
+Repeat direct renders of the same source in one page with distinct `id` values so root and `<title>` ids stay unique. Explicit root ids also reserve the derived `${id}-title` title id, so do not combine `foo` with `foo-title` in one page.
 
 Animate an SVG that Mermaid already rendered:
 
 ```ts
-import { animateMermaidSvg } from "mermaid-motion";
+import { animateMermaidSvg } from "@dierkens.dev/mermaid-motion";
 
 const animated = animateMermaidSvg(existingMermaidSvg, {
   mode: "load",
   edgeEffect: "draw",
+  title: "Order flow",
 });
 ```
 
@@ -91,17 +105,18 @@ const animated = animateMermaidSvg(existingMermaidSvg, {
 
 ## Options
 
-| Option                 | Default  | Description                                                                         |
-| ---------------------- | -------- | ----------------------------------------------------------------------------------- |
-| `mode`                 | `"load"` | `"load"` runs timed animations on load. `"scroll"` attaches CSS `view()` timelines. |
-| `delay`                | `0`      | Initial delay in milliseconds.                                                      |
-| `stagger`              | `70`     | Extra gap between siblings and sequential messages, in milliseconds.                |
-| `nodeDuration`         | `260`    | Node animation duration in milliseconds.                                            |
-| `edgeDuration`         | `320`    | Edge animation duration in milliseconds.                                            |
-| `labelDuration`        | `220`    | Edge label animation duration in milliseconds.                                      |
-| `nodeEffect`           | `"pop"`  | `"pop"`, `"fade"`, or `"none"`.                                                     |
-| `edgeEffect`           | `"draw"` | `"draw"`, `"fade"`, or `"none"`.                                                    |
-| `respectReducedMotion` | `true`   | Keep motion behind `prefers-reduced-motion: no-preference`.                         |
+| Option                 | Default  | Description                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mode`                 | `"load"` | `"load"` runs timed animations on load. `"scroll"` attaches CSS `view()` timelines.                                                                                                                                                                                                                                                                                        |
+| `delay`                | `0`      | Initial delay in milliseconds.                                                                                                                                                                                                                                                                                                                                             |
+| `stagger`              | `70`     | Extra gap between siblings and sequential messages, in milliseconds.                                                                                                                                                                                                                                                                                                       |
+| `nodeDuration`         | `260`    | Node animation duration in milliseconds.                                                                                                                                                                                                                                                                                                                                   |
+| `edgeDuration`         | `320`    | Edge animation duration in milliseconds.                                                                                                                                                                                                                                                                                                                                   |
+| `labelDuration`        | `220`    | Edge label animation duration in milliseconds.                                                                                                                                                                                                                                                                                                                             |
+| `nodeEffect`           | `"pop"`  | `"pop"`, `"fade"`, or `"none"`.                                                                                                                                                                                                                                                                                                                                            |
+| `edgeEffect`           | `"draw"` | `"draw"`, `"fade"`, or `"none"`.                                                                                                                                                                                                                                                                                                                                           |
+| `respectReducedMotion` | `true`   | Keep motion behind `prefers-reduced-motion: no-preference`.                                                                                                                                                                                                                                                                                                                |
+| `title`                | none     | Optional accessible name; must be a non-empty string, trimmed; empty, whitespace-only, or non-string values throw `RangeError`; XML 1.0-invalid characters throw `RangeError("title contains characters that are not valid in XML 1.0.")`; emits `<title>` and `aria-labelledby` with a single-token id, or `aria-label` without an id or when the id contains whitespace. |
 
 Scroll mode uses `animation-timeline: view()` and `animation-range: entry 0% entry 100%`. Browsers without view timelines keep the timed animation. Browsers with reduced motion enabled show the finished diagram immediately.
 

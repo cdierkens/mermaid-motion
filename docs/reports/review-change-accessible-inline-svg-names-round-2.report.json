@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit ea015ecf27e8223a5933d891742375349665171c)",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "Reviewed full commit ea015ecf27e8223a5933d891742375349665171c on branch ticket-2-accessible-inline-svg-names, base main 7459235, with implementation 712c706 and review-fix commit ea015ec. Working tree clean before and after; pnpm check passed typecheck, 28/28 Vitest tests, build, and Prettier."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "All four required fresh-context lenses ran for round 2: behavior and plan conformance, architecture and maintainability, tests and edge cases, security and data safety. No risk-specific lens needed."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Independent judge adjudicated one reported finding, accepted it with confidence 90 and medium severity, disposition fix, verdict revise, overall confidence 90; no rejected findings."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings were rejected; the single security finding was reproduced against built dist and accepted."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "pass",
+      "evidence": "Behavior and plan conformance lens found no supported defects; round-1 R1-R4 fixes are present and the branch stays within approved plan/spec behavior."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "pass",
+      "evidence": "Architecture and maintainability lens found no supported defects; options validation, animate title application, and render/remark pass-through remain in existing modules and patterns."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "pass",
+      "evidence": "Tests and edge cases lens found no supported defects; R1-R4 fixes verified: README validation wording, T4 absence/count assertions, T8 title element assertions, T14 competing-name removal. 28 tests pass."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "fail",
+      "evidence": "Security lens found and judge accepted J1: whitespace-containing root id or remark idPrefix produces whitespace-containing title id and aria-labelledby IDREF list that cannot resolve, silently breaking the accessible name and emitting invalid ids."
+    }
+  ],
+  "findings": [
+    {
+      "id": "J1",
+      "severity": "medium",
+      "location": "src/animate.ts:529-534 (applyAccessibleTitle), reached from src/render.ts:29-33 and src/remark.ts:31",
+      "summary": "fix: whitespace in a root id or remark idPrefix breaks the derived aria-labelledby IDREF. Trigger: explicit id \"order flow\", animateMermaidSvg root id \"a b\", or remark idPrefix \"my prefix\" with a title option. Consequence: output uses aria-labelledby=\"order flow-title\" and title id \"order flow-title\"; ARIA tokenizes on whitespace so order and flow-title are unresolved, silently losing the accessible name and emitting invalid HTML ids. Fix direction: choose one policy in planning: reject non-single-IDREF ids/prefixes, fall back to aria-label when the root id is not a single IDREF token, or derive a whitespace-safe title id/reference; add tests through animate, render, and remark.",
+      "evidence": "Built-dist Node runs confirmed renderMermaidMotion with id 'order flow' emits aria-labelledby='order flow-title' and title id='order flow-title'; animateMermaidSvg with id 'a b' emits aria-labelledby='a b-title'; remark with idPrefix 'my prefix' emits 'my prefix-0-title'. Judge confidence raised to 90; default mm-hash and default idPrefix paths are unaffected."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Round-1 findings R1-R4 are resolved by commit ea015ec and verified by all lenses; no new defects were found outside J1.",
+      "impact": "low",
+      "validation": "Keep R1-R4 tests and docs in the fix round."
+    },
+    {
+      "text": "The whitespace-id policy is a behavior decision not settled in the approved plan; choosing it requires human input before spec/implementation.",
+      "impact": "medium",
+      "validation": "Human selects policy in decision overview, then write-plan/write-spec records it."
+    }
+  ],
+  "openQuestions": [
+    "For a root id or remark idPrefix that is not a single IDREF token, should mermaid-motion reject it with RangeError, fall back to aria-label, or derive a whitespace-safe title id and reference?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Reviewed full branch at ea015ec against ticket #2, active plan, active review-1 spec revision, original spec, and round-1 review report. pnpm check passed 28/28 tests; all four lenses ran; judge accepted one reproduced medium finding J1 with confidence 90. Residual risk is the unselected id policy; no missing audits. What would raise confidence: human selects policy, write-plan/spec records it, fix is implemented with whitespace id/prefix tests, and fresh review round 3 passes. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "J1 requires a behavior decision for whitespace-containing ids/idPrefixes before write-plan/spec fix"
+    ]
+  },
+  "metrics": {
+    "review.round": 2,
+    "review.lenses": 4,
+    "review.findings_reported": 1,
+    "review.findings_accepted": 1,
+    "review.findings_rejected": 0,
+    "review.confidence": 90,
+    "review.audits_missing": 0,
+    "review.escalations": 1
+  }
+}

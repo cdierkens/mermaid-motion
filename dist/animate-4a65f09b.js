@@ -23,6 +23,21 @@ function oneOf(value, allowed, fallback, name) {
 	if (!allowed.includes(resolved)) throw new RangeError(`${name} must be one of ${allowed.join(", ")}.`);
 	return resolved;
 }
+function isXml10Text(value) {
+	for (const character of value) {
+		const codePoint = character.codePointAt(0);
+		if (codePoint === void 0 || codePoint !== 9 && codePoint !== 10 && codePoint !== 13 && (codePoint < 32 || codePoint >= 55296 && codePoint <= 57343 || codePoint === 65534 || codePoint === 65535)) return false;
+	}
+	return true;
+}
+function optionalTitle(value) {
+	if (value === void 0) return void 0;
+	if (typeof value !== "string") throw new RangeError("title must be a non-empty string.");
+	if (!isXml10Text(value)) throw new RangeError("title contains characters that are not valid in XML 1.0.");
+	const trimmed = value.trim();
+	if (trimmed.length === 0) throw new RangeError("title must be a non-empty string.");
+	return trimmed;
+}
 function resolveOptions(options = {}) {
 	return {
 		mode: oneOf(options.mode, MODES, "load", "mode"),
@@ -33,7 +48,8 @@ function resolveOptions(options = {}) {
 		labelDuration: nonNegative(options.labelDuration, 220, "labelDuration"),
 		nodeEffect: oneOf(options.nodeEffect, NODE_EFFECTS, "pop", "nodeEffect"),
 		edgeEffect: oneOf(options.edgeEffect, EDGE_EFFECTS, "draw", "edgeEffect"),
-		respectReducedMotion: options.respectReducedMotion ?? true
+		respectReducedMotion: options.respectReducedMotion ?? true,
+		title: optionalTitle(options.title)
 	};
 }
 // src/animate.ts
@@ -347,6 +363,24 @@ function motionCss(options) {
 	].join(",")}{animation-delay:0s;animation-duration:1ms;animation-timeline:view();animation-range:entry 0% entry 100%}`;
 	return `${keyframes}${guardedRules}@supports (animation-timeline: view()){${options.respectReducedMotion ? `@media (prefers-reduced-motion: no-preference){${scrollRule}}` : scrollRule}}`;
 }
+function removeRootTitleElements(root) {
+	root.children = root.children.filter((child) => !(isTag(child) && child.name === "title"));
+}
+function applyAccessibleTitle(root, title) {
+	if (title === void 0) return;
+	removeRootTitleElements(root);
+	delete root.attribs["aria-labelledby"];
+	const rawRootId = root.attribs["id"];
+	const rootId = rawRootId !== void 0 && rawRootId.length > 0 && !/[\t\n\f\r ]/.test(rawRootId) ? rawRootId : void 0;
+	if (rootId !== void 0) {
+		delete root.attribs["aria-label"];
+		root.attribs["aria-labelledby"] = `${rootId}-title`;
+		const titleElement = new Element("title", { id: `${rootId}-title` }, [new Text(title)]);
+		root.children.splice(1, 0, titleElement);
+		return;
+	}
+	root.attribs["aria-label"] = title;
+}
 function rootStyle(root, options) {
 	root.attribs["data-mermaid-motion"] = "true";
 	root.attribs["data-mm-mode"] = options.mode;
@@ -377,6 +411,7 @@ function animateMermaidSvg(svg, options = {}) {
 	rootStyle(root, resolved);
 	const style = new Element("style", {}, [new Text(motionCss(resolved))]);
 	root.children.unshift(style);
+	applyAccessibleTitle(root, resolved.title);
 	return serialize(doc, { xmlMode: true });
 }
 export { animateMermaidSvg, resolveOptions };

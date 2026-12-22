@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit fe17967c9c557dddc745086632164f36b8488961)",
+  "outcome": "revise",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "HEAD is fe17967c9c557dddc745086632164f36b8488961 on branch ticket-2-accessible-inline-svg-names; worktree clean."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "All four fresh lenses ran round 6: behavior one stale-reports finding, architecture same finding, tests stale-reports plus stale active-spec HEAD references, security no findings."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Independent judge merged duplicate report findings into F1 medium fix (confidence 96) and spec HEAD-reference F2 low fix (confidence 90), verdict revise, overall confidence 92; cap 2 of 3, not reached."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings rejected; duplicate report instances merged into F1."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "fail",
+      "evidence": "Scoped package metadata, README, spec and release contract fixes check out; fails on stale verification/release reports at b7d16ae and inaccurate active-spec claim F1-F3 all addressed."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "fail",
+      "evidence": "Duplicate stale-report finding; contract migration commands and spec commands verified correct."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "fail",
+      "evidence": "Stale verify/release report evidence plus active spec names d3fe805 as HEAD at reviewed fe17967 and unnamed follow-up rollback commit; 33 tests pass and scoped pack smoke passes."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "pass",
+      "evidence": "Security lens found no supported defects."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-4.md:15; docs/reports/verify-change-accessible-inline-svg-names.report.json:5,12,32; docs/reports/release-change-accessible-inline-svg-names.report.json:5,17,44,50,56",
+      "summary": "fix: verify and release reports remain pinned to b7d16ae and unscoped mermaid-motion, while active spec line 15 claims review-5 F1-F3 addressed. Trigger: release gating at fe17967 reads reports/spec. Consequence: stale pack evidence uses mermaid-motion/render and no scoped current-HEAD report exists; F1 and F3 package/contract fixes are real but F2 report regeneration is deferred to post-review stages. Fix: correct spec line 15 to separate completed F1/F3 fixes from F2 deferral, keep b7d16ae reports historical, and require fresh scoped verify/release reports after review passes.",
+      "evidence": "Verify/release report subjects pin b7d16ae; verify command-pack-install-smoke mentions unscoped mermaid-motion/render; fe17967 added only contract/spec/challenge/review reports; package.json is scoped and scoped pack smoke passed."
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-4.md:31,56,78,103",
+      "summary": "fix: active spec calls d3fe805 current HEAD while reviewed HEAD is fe17967, and rollback line 103 names unnamed follow-up commit. Trigger: HEAD-match audit at fe17967. Consequence: stale traceability and imprecise rollback reference; line ranges and test counts still true. Fix: remove mutable HEAD pins or name fe17967 correctly and identify fe17967 in rollback.",
+      "evidence": "git rev-parse HEAD returned fe17967c9c557dddc745086632164f36b8488961; spec lines cite current HEAD d3fe805; rollback says unnamed follow-up commit."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Fresh scoped verification and release-readiness reports are produced in downstream verify-change and release-change stages after the review gate passes.",
+      "impact": "low",
+      "validation": "Regenerate verify-change and release-change reports at post-review HEAD before release approval."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Reviewed branch at fe17967 with four lenses and judge; two fixes are documentation/traceability only, no runtime or package metadata defects. 33 tests and scoped pack smoke pass. Cap 2 of 3. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 6,
+    "review.lenses": 4,
+    "review.findings_reported": 4,
+    "review.findings_accepted": 2,
+    "review.findings_rejected": 0,
+    "review.confidence": 92,
+    "review.audits_missing": 0,
+    "review.escalations": 0
+  }
+}

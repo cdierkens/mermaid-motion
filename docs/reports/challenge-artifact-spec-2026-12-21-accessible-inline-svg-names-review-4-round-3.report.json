@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names-review-4.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Read docs/specs/2026-12-21-accessible-inline-svg-names-review-4.md, the approved plan docs/plans/2026-12-21-accessible-inline-svg-names.md (frontmatter status active, date 2026-12-21), and docs/reports/challenge-artifact-plan-2026-12-21-accessible-inline-svg-names-round-3.report.json (outcome pass, recommendation proceed, confidence 88, findings_total 0, audits_missing 0). Review-4 traces ticket #2, the active plan, and the recorded 2026-12-21 human decision at Source line 16 to publish under @dierkens.dev as @dierkens.dev/mermaid-motion with public access. Package identity claims match package.json lines 1-6, README.md lines 20,30,78,95, and the scoped docs/agents/release.md. Runtime scope T1-T19 remains traced and unchanged."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "No new product or behavior policy is invented. Package name, public access, README specifiers, release contract scope, and verification commands come from the recorded 2026-12-21 human decision at Source line 16. Review-3 XML validation and reserved-suffix behavior remain as previously settled. Consumer dependency-key and import migration in docs/agents/release.md line 10 is mechanical completion of the scoped rename, matches actual consumer manifests and imports, and consumer repos stay untouched until release approval (spec line 87). Source line 15 cites docs/reports/review-change-accessible-inline-svg-names-round-5.report.json F1-F3, which exists and carries those findings."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "Round-2 F1 resolved: spec line 38 now cites docs/agents/release.md:3-14 within the current 15-line contract. nl -ba docs/agents/release.md shows 15 lines; git diff confirms review-4 modifies lines 3, 4, 7, 8, 9, 10, 12, 13, and 14, including the line-14 post-release bullet that the prior 1-13 range omitted, and line 38 now names lines 8-9 (exact temporary install smoke) and line 10 (consumer migration) accurately. All other touchpoints verified at HEAD d3fe805: src/options.ts isXml10Text 72-89 and optionalTitle 91-106; src/animate.ts applyAccessibleTitle 521-548; src/render.ts RenderMermaidMotionOptions 7-12 and renderMermaidMotion 21-34; src/remark.ts options 8-11, line 20, 35-38, 39-46; package.json 1-6, files 33-35, exports 36-49, scripts 50-58 with prepublishOnly 57; README.md 20,30,78,95,90,119; dist tracked files animate-4a65f09b.js and options-eace6b91.d.ts present; test/animate.test.ts 24 cases (21 single declarations plus it.each with 3 cases) and test/remark.test.ts 9, total 33 passing."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Verified shapes against current source and packed package. MermaidMotionOptions.title?: string at src/options.ts:24-25 and ResolvedMermaidMotionOptions.title string | undefined at line 38 match spec lines 44-46. XML 1.0 Char validation at src/options.ts:72-106 matches spec behavior, with exact messages title must be a non-empty string. and title contains characters that are not valid in XML 1.0. checked before trim. DOM shapes at spec lines 48-52 match applyAccessibleTitle at src/animate.ts:521-548 (single-token id emits title id ${rootId}-title plus aria-labelledby; whitespace, empty, or missing id falls back to aria-label) and T15/T19. Package identity verified from packed tarball: installed package name @dierkens.dev/mermaid-motion, version 0.1.0, publishConfig { access: public }; exports . ./render ./remark at package.json:36-49. No storage or migration shape changes."
+    },
+    {
+      "id": "spec-tests",
+      "status": "pass",
+      "evidence": "T1-T19 at spec lines 58-76 match the current tests including T17 at test/animate.test.ts (eight invalid titles including NUL, vertical tab, form feed, lone high surrogate, U+FFFE, U+FFFF, leading vertical tab and trailing form feed; idless fallback; valid astral and interior-tab case expecting &#128512;), T18 contextual remark errors for NUL and leading vertical tab, and T19 foo/foo-title collision characterization. Fresh pnpm test at HEAD d3fe805 passed 2 files and 33 tests, matching spec line 78 and the 24/9 per-file counts. Review-4 adds no tests and correctly states that. Pack/install smoke in spec line 86 verifies the scoped package identity and render export."
+    },
+    {
+      "id": "spec-verification",
+      "status": "pass",
+      "evidence": "Executed verification commands read-only at HEAD d3fe805. Built-dist smoke (spec line 83) printed false false true true true true true true. XML smoke (spec line 84) printed true true true,true,true,true,true and xmllint --noout exited 0. Pack/install smoke (spec line 86) ran verbatim: pnpm pack produced /tmp/dierkens.dev-mermaid-motion-0.1.0.tgz, pnpm add succeeded, node import from @dierkens.dev/mermaid-motion/render printed true true true, and installed package.json reported @dierkens.dev/mermaid-motion 0.1.0 publishConfig public. pnpm typecheck and pnpm format:check passed; pnpm test passed 33 tests. docs/agents/release.md exact smoke command imports @dierkens.dev/mermaid-motion/render and checks the release-smoke title; consumer migration commands target the verified consumer files and builds. Sibling consumer checkouts were not modified. pnpm check build was not rerun to avoid rewriting tracked dist; typecheck, test, format, and smokes cover its components."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "Docs section accurately describes review-4 package identity updates to package.json, README install/import specifiers, and docs/agents/release.md, while README.md:90 reserved-suffix guidance, README.md:119 title/XML RangeError row, and dist outputs from b7d16ae already exist at HEAD and are unchanged by review-4. docs/agents/release.md is scoped, records exact temporary install smoke (lines 8-9) and consumer dependency/import migration (line 10), keeps npm scope ownership/auth Unknown, and updates post-release checks (line 14). Rollback names d3fe805 plus its follow-up commit containing contract commands and review-4 spec/report records and restores the previous spec/report state. Source line 15 cites the existing review-change round-5 report."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Mechanical scope is unambiguous: Change summary line 21, Source line 16, and every src touchpoint say runtime source, tests, T1-T19 behavior, test count 33, and dist are unchanged by review-4; test section says review-4 adds no tests; touchpoints line 39 says review-4 adds no test edits. Remaining review-4 work is limited to the scoped identity files already changed in d3fe805 and uncommitted release contract, the review-4 spec pack/install command, and landing the review-4 spec/report records and release contract changes. No work beyond the active plan and recorded human decision."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None at spec lines 110-112. No hidden behavioral decision was found. XML validation rules, exact messages, whitespace-id fallback, reserved suffix guidance, package identity, public publishConfig, consumer migration targets, and deferred consumer modification until release approval are all stated in the spec or release contract. Review-5 findings F1-F3 are traceable in Source line 15 to docs/reports/review-change-accessible-inline-svg-names-round-5.report.json. Prior round-1 F1-F4 and round-2 F1 findings are all resolved."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Artifact docs/specs/2026-12-21-accessible-inline-svg-names-review-4.md is a new untracked dated spec with frontmatter title, status draft, date 2026-12-21, and Supersedes docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md. Review-3 remains status active and unmodified on disk, review-2 and earlier remain superseded, and the plan remains active. Rounds 1 and 2 challenge reports exist, so this is round 3; consecutive revise streak was 2 and this round passes, so the round cap is not reached. This pass does not activate the revision. Only this round-3 report file was written; spec, code, docs, and tracker state were not modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The 2026-12-21 human decision for the scoped public package identity extends the active approved plan without requiring a new plan revision.",
+      "impact": "low",
+      "validation": "Plan frontmatter status active and plan challenge round-3 report pass/proceed confidence 88 verified; review-4 Source line 16 records the decision; package.json, README, and release contract match it."
+    },
+    {
+      "text": "Review-3 implementation at b7d16ae is complete accepted HEAD state and d3fe805 is layered on top, so only package identity docs, release contract migration, and review-4 spec/report records remain for review-4.",
+      "impact": "low",
+      "validation": "git log and git show --stat confirm the split; pnpm test passes 33 tests at d3fe805; only docs/agents/release.md is modified and review-4 spec/reports are untracked."
+    },
+    {
+      "text": "Fresh verify-change and release-change reports at current HEAD (review-5 F2) are produced by downstream verification and release stages rather than being spec code touchpoints.",
+      "impact": "low",
+      "validation": "Spec Verification commands cover the current scoped commands and post-publish check, and Source line 15 traces review-5 F1-F3; report generation is stage-owned in this repo's SDLC."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh round-3 challenge on 2026-12-21 at HEAD d3fe805 with uncommitted docs/agents/release.md and untracked review-4 spec, round-1 report, round-2 report, and review-5 report. Read review-4 spec, round-1 and round-2 challenge reports, review-5 report, active plan and its round-3 challenge report, review-3 spec, docs/agents/release.md with line numbers and diff, package.json, README.md, src/options.ts, src/animate.ts, src/render.ts, src/remark.ts, test/animate.test.ts, test/remark.test.ts, and git status/log. Ran pnpm test (2 files, 33 tests passed), pnpm typecheck, pnpm format:check, built-dist smoke (false false true true true true true true), XML smoke plus xmllint (true true true,true,true,true,true; exit 0), and exact pack/import smoke (tarball /tmp/dierkens.dev-mermaid-motion-0.1.0.tgz; installed @dierkens.dev/mermaid-motion 0.1.0 publishConfig public; printed true true true). Did not rerun pnpm check build, consumer baseline builds, or git writes to avoid modifying tracked dist, consumer checkouts, or repo state; current typecheck/test/format checks and prior verification support them. Round-2 F1 (stale release.md line range) is resolved; all prior findings F1-F4 and round-2 F1 are closed. No findings remain, no missing required audits, no open risks. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 3,
+    "challenge.confidence": 92,
+    "challenge.findings_total": 0,
+    "challenge.risks_open": 0,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 0
+  }
+}

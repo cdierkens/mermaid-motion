@@ -512,6 +512,41 @@ function motionCss(options: ResolvedMermaidMotionOptions): string {
   return `${keyframes}${guardedRules}@supports (animation-timeline: view()){${guardedScroll}}`;
 }
 
+function removeRootTitleElements(root: MotionElement): void {
+  root.children = root.children.filter(
+    (child) => !(isTag(child) && child.name === "title"),
+  );
+}
+
+function applyAccessibleTitle(
+  root: MotionElement,
+  title: string | undefined,
+): void {
+  if (title === undefined) return;
+
+  removeRootTitleElements(root);
+  delete root.attribs["aria-labelledby"];
+  const rawRootId = root.attribs["id"];
+  const rootId =
+    rawRootId !== undefined &&
+    rawRootId.length > 0 &&
+    !/[\t\n\f\r ]/.test(rawRootId)
+      ? rawRootId
+      : undefined;
+
+  if (rootId !== undefined) {
+    delete root.attribs["aria-label"];
+    root.attribs["aria-labelledby"] = `${rootId}-title`;
+    const titleElement = new Element("title", { id: `${rootId}-title` }, [
+      new Text(title),
+    ]);
+    root.children.splice(1, 0, titleElement);
+    return;
+  }
+
+  root.attribs["aria-label"] = title;
+}
+
 function rootStyle(
   root: MotionElement,
   options: ResolvedMermaidMotionOptions,
@@ -565,6 +600,7 @@ export function animateMermaidSvg(
   rootStyle(root, resolved);
   const style = new Element("style", {}, [new Text(motionCss(resolved))]);
   root.children.unshift(style);
+  applyAccessibleTitle(root, resolved.title);
 
   return serialize(doc, { xmlMode: true });
 }

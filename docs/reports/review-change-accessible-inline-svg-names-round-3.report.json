@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit a494d795b7896d8cb3ad2461d8b536e61976e564)",
+  "outcome": "fail",
+  "recommendation": "escalate",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "Reviewed full commit a494d795b7896d8cb3ad2461d8b536e61976e564 on branch ticket-2-accessible-inline-svg-names, base main 7459235, commits 712c706, ea015ec, a494d79; working tree clean before and after reading."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "All four required fresh-context lenses ran for round 3: behavior and plan conformance, architecture and maintainability, tests and edge cases, security and data safety."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Judge adjudicated two reported findings, reproduced both against built dist and xmllint, accepted S1 (medium fix, confidence 95) and S2 (low fix, confidence 80), rejected none, and reasoned this would be revise without the fix-loop cap. Third consecutive failed review round triggers fail/escalate fix-loop-cap at overall confidence 92."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings were rejected; both S1 and S2 were independently reproduced."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "pass",
+      "evidence": "Behavior lens found no supported defects; whitespace-id fallback and approved plan/spec behavior are correct."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "pass",
+      "evidence": "Architecture lens found no supported defects; code stays within existing options/animate modules and patterns."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "pass",
+      "evidence": "Tests lens found no supported defects in existing 30 tests, T1-T16 coverage, or whitespace-id boundary cases."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "fail",
+      "evidence": "S1: XML 1.0-invalid characters (U+0000, U+000B, U+000C, lone surrogate) in explicit title are accepted and emitted raw/invalid, producing malformed SVG rejected by xmllint; Mermaid native accTitle strips them. S2: explicit root ids foo and foo-title produce duplicate title/root id foo-title, which can resolve aria-labelledby to the wrong element."
+    }
+  ],
+  "findings": [
+    {
+      "id": "S1",
+      "severity": "medium",
+      "location": "src/options.ts:72-82 (optionalTitle); src/animate.ts:539-547 (applyAccessibleTitle Text and aria-label insertion)",
+      "summary": "fix: XML 1.0-invalid characters in explicit title corrupt the SVG. Trigger: title containing U+0000, U+000B, U+000C, or lone surrogate, e.g. \"a\\fb\" or \"a\\u0000b\". Consequence: optionalTitle accepts and dom-serializer emits invalid character/reference, returned SVG is not well-formed XML, xmllint rejects, and Mermaid native accTitle strips same characters. Fix: validate or strip XML 1.0-invalid code points in optionalTitle or before insertion, matching Mermaid sanitization; add tests for NUL, form feed, vertical tab, lone surrogate through animate, render, and remark. Reject-vs-strip is a behavior policy needing planning/human decision.",
+      "evidence": "Judge independently reproduced against built dist on HEAD: raw invalid chars for form feed/NUL/vertical tab and invalid &#55296; for lone surrogate; xmllint rejected with PCDATA invalid Char value 12, Char 0x0 out of allowed range, invalid xmlChar value 55296; native Mermaid accTitle strips same characters."
+    },
+    {
+      "id": "S2",
+      "severity": "low",
+      "location": "src/animate.ts:539-541 (${rootId}-title derivation); README.md:90",
+      "summary": "fix: derived title id can collide with another diagram explicit root id. Trigger: two diagrams in one document with explicit ids \"foo\" and \"foo-title\". Consequence: first emits title id foo-title and second emits root id foo-title; duplicate DOM id; if foo-title SVG appears first, foo's aria-labelledby can resolve to wrong element and lose/corrupt accessible name. Fix: document explicit ids must avoid another diagram's derived ${id}-title id and add regression test, or change derivation policy (planning/human decision because it conflicts with approved ${rootId}-title convention).",
+      "evidence": "Judge reproduced duplicate id with renderMermaidMotion and direct animateMermaidSvg; existing tests cover unrelated explicit ids and identical default ids only."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Round 1 R1-R4 and round 2 J1 findings are resolved and no lens found regressions outside S1 and S2.",
+      "impact": "low",
+      "validation": "Preserve existing tests/docs if human selects fixes."
+    },
+    {
+      "text": "S1 reject-vs-strip and S2 documentation-only vs new derivation policy are human behavior decisions and cannot be invented in the automated loop.",
+      "impact": "medium",
+      "validation": "Human answers decision overview, then planning/spec can resume outside capped loop."
+    }
+  ],
+  "openQuestions": [
+    "For XML 1.0-invalid characters in title, should optionalTitle reject them with RangeError or strip them to match Mermaid native accTitle sanitization?",
+    "For derived title-id collisions, should we document the reserved ${id}-title suffix and add a regression test, or adopt a different title-id derivation policy?"
+  ],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Reviewed full branch at a494d79 against active plan, active review-2 spec, prior review reports, and repository source/tests; four fresh lenses ran; judge reproduced S1 and S2 read-only against built dist and xmllint. Prior reports record 30 passing tests; judge did not rerun pnpm check to avoid rebuilding tracked dist. Three consecutive revise/fail rounds hit the fix-loop cap, so failure is procedural regardless of overall confidence 92. No missing audits. What would raise confidence: human chooses XML-character and id-collision policies, planning/spec updates, implementation fixes, and a fresh review after explicit human reset of the capped loop. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": true,
+    "reasons": [
+      "fix-loop-cap reached: third consecutive failed review round",
+      "S1 requires human choice between rejecting and stripping XML 1.0-invalid title characters",
+      "S2 requires human choice between documenting reserved title-id suffix collision and changing derivation policy"
+    ]
+  },
+  "metrics": {
+    "review.round": 3,
+    "review.lenses": 4,
+    "review.findings_reported": 2,
+    "review.findings_accepted": 2,
+    "review.findings_rejected": 0,
+    "review.confidence": 92,
+    "review.audits_missing": 0,
+    "review.escalations": 1
+  }
+}

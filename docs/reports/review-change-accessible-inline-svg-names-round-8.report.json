@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit 7b3bb44)",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "pass",
+      "evidence": "HEAD is 7b3bb44 on branch ticket-2-accessible-inline-svg-names; working tree clean before review; branch range 7459235..HEAD includes implementation/fixes plus package-scope commits."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "All four fresh-context lenses ran round 8: behavior and plan conformance, architecture and maintainability, tests and edge cases, security and data safety. All returned no supported findings."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Independent judge verified HEAD/cleanliness, active plan and review-6 spec challenges, rollback range b7d16ae..HEAD resolving round-7 F1, scoped package consistency, and deferred post-review verify/release reports; verdict pass, confidence 94."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings reported by lenses or judge, so none accepted or rejected."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "pass",
+      "evidence": "Behavior lens found no supported defects; scoped package and docs align with plan and active review-6 spec."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "pass",
+      "evidence": "Architecture lens found no supported defects; rollback range stable and contract/docs consistent."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "pass",
+      "evidence": "Tests lens found no supported defects; 33 tests and scoped pack/install smoke pass."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "pass",
+      "evidence": "Security lens found no supported defects; public scoped publish config and safe rollback/consumer migration instructions."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "Fresh scoped verify-change and release-change reports at post-review HEAD are generated after review passes, as stated in active spec review-6.",
+      "impact": "low",
+      "validation": "Regenerate verification and release readiness reports at HEAD 7b3bb44 before release approval."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Four fresh lenses and independent judge found no supported defects at 7b3bb44. Prior round-7 rollback wording fixed via stable range b7d16ae..HEAD tested cleanly. 33 tests, typecheck, Prettier, scoped pack smoke, and scope consistency verified. No missing review audits. Fresh verify/release reports remain downstream artifacts. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 8,
+    "review.lenses": 4,
+    "review.findings_reported": 0,
+    "review.findings_accepted": 0,
+    "review.findings_rejected": 0,
+    "review.confidence": 94,
+    "review.audits_missing": 0,
+    "review.escalations": 0
+  }
+}

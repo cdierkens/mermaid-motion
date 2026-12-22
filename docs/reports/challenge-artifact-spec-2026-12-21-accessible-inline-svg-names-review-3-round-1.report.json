@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md",
+  "outcome": "partial",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Review-3 traces ticket #2, active plan docs/plans/2026-12-21-accessible-inline-svg-names.md (frontmatter status active, approved 2026-12-21; plan challenge round 3 report outcome pass, recommendation proceed, confidence 88 verified), review report docs/reports/review-change-accessible-inline-svg-names-round-3.report.json S1/S2, and the two 2026-12-21 human decisions at Source line 16. S1 is implemented as XML 1.0 Char validation rejecting invalid titles with RangeError before trim; S2 is implemented as README reserved-suffix guidance plus T19 foo/foo-title characterization with no derivation change. Review-2 behavior, T15/T16 boundary coverage, and review-1 T4/T8/T14 coverage remain intact."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "No policy is invented beyond the recorded human decisions at Source line 16: reject XML 1.0-invalid title characters with RangeError rather than stripping, and document the reserved ${id}-title derivation plus regression test rather than change derivation. Mechanical details are specified: validation after the non-string check and before trim, exact error messages, lone-surrogate and astral handling, XML 1.0 Char ranges, and artifact metadata. No gap requires routing to planning."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "Verified at HEAD a494d795b7896d8cb3ad2461d8b536e61976e564 plus untracked docs: src/options.ts optionalTitle at lines 72-82 (non-string 74-76, trim/empty 77-80), resolveOptions call line 97; src/animate.ts applyAccessibleTitle lines 521-548 and serialize call line 605; src/render.ts RenderMermaidMotionOptions lines 7-12 and pass-through 25-33; src/remark.ts RemarkMermaidMotionOptions lines 8-12, spread line 20 and render call 35-38, contextual error wrap 39-45; src/index.ts exports options and resolveOptions; README.md:90 is the repeated direct-render guidance sentence and README.md:119 is the title option row; package.json:30-46 is files/exports and docs/agents/release.md requires committed dist. Test counts verified: test/animate.test.ts has 19 it declarations plus it.each with 3 cases = 22; test/remark.test.ts has 8. dist verified: src/options.ts is bundled into dist/animate-4a65f09b.js (optionalTitle at lines 26-31), dist/index.js and dist/render.js import that stable chunk filename (a494d79 changed chunk content without renaming it), so only dist/animate-*.js needs to change; dist/options-eace6b91.d.ts is unchanged because public types do not change."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Shapes lines 63-71 match current types and observed runtime: title?: string readonly on MermaidMotionOptions (src/options.ts:24-25), Resolved title string|undefined (line 38); non-string and whitespace-only throw RangeError('title must be a non-empty string.'), XML 1.0-invalid strings checked pre-trim throw RangeError('title contains characters that are not valid in XML 1.0.'), valid strings stored trimmed. The isXml10Text pseudocode at lines 31-48 is correct for the XML 1.0 Char production: for...of iterates code points; 0x9/0xA/0xD accepted; 0x0-0x8, 0xB, 0xC, 0xE-0x1F rejected via codePoint<0x20; 0xD800-0xDFFF rejected (lone surrogates; valid pairs yield 0x10000-0x10FFFF and are accepted); 0xFFFE/0xFFFF rejected; 0x20-0xD7FF, 0xE000-0xFFFD, and 0x10000-0x10FFFF accepted; undefined guard harmless. DOM shapes for explicit title replacement, no-option native preservation, idless/whitespace-id aria-label fallback, and reserved ${id}-title suffix verified against animate.ts:521-548 and read-only dist runs (foo emits title id foo-title; foo-title emits aria-labelledby foo-title-title). No storage or migration change."
+    },
+    {
+      "id": "spec-tests",
+      "status": "fail",
+      "evidence": "F1: T17 line 93 asserts output contains literal <title id=\"valid-xml-title\">Line\\tBreak 😀</title>, but dom-serializer at src/animate.ts:3/605 emits &#128512; for the astral character, so a correct implementation that only edits src/options.ts fails T17's valid-title assertion. F2: T18 line 94 says 'Repeat or include a second prefix check' with \"Leading\\u000BTitle\" without pinning a prefix, fixture, or expected contextual message. Favorable evidence: counts 22+2=24 animate, 8+1=9 remark, total 33; T17's invalid cases and T18 fail on current code (current optionalTitle accepts or trims the invalid characters); T19 reproduces at HEAD and pins foo/foo-title collision (first title id foo-title, second title id foo-title-title, matching aria-labelledby)."
+    },
+    {
+      "id": "spec-verification",
+      "status": "fail",
+      "evidence": "F1: line 103 XML smoke expects 'true true true,true,true,true,true', but valid.includes('😀') is false because serialized output uses &#128512;; actual current run prints 'true false false,false,false,false,false' and post-implementation would print 'true false true,true,true,true,true'. F3: line 103 says to write valid output to /tmp/mm-xml-valid.svg and run xmllint, but neither the smoke command nor another command writes the file. Favorable evidence: line 101 pnpm check matches package.json:53 (typecheck, test, build, format:check) and expected 33 tests matches the verified count; line 102 smoke command executed against current dist prints 'false false true true true true true true' as expected; line 105 pack path was verified to output an absolute tarball path (/tmp/mermaid-motion-0.1.0.tgz); line 107 relative consumer paths resolve from mermaid-motion root to existing sibling checkouts; a manual write plus xmllint --noout on the real valid output exited 0."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "Docs and generated updates lines 112-114 correctly target README.md:90 (append that explicit root ids reserve derived ${id}-title, so foo and foo-title must not be combined) and README.md:119 (title row adds XML 1.0-invalid RangeError message) and scope the tracked dist/animate-*.js rebuild per package.json:30-46 and docs/agents/release.md. Current README lines 90 and 119 lack these additions as claimed. Rollback lines 118-120 separate review-3 rollback from review-2 fix a494d79, review-1 fix ea015ec, and implementation 712c706. Stop points lines 121-122 cover XML validation rejecting valid astral/interior whitespace, malformed XML slipping through, reserved-suffix policy change, accDescr preservation, serialization corruption, child order, consumer builds, and the active-plan gate. No release publication or migration changes."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Scope stays within the approved plan and the two human decisions: edit src/options.ts optionalTitle plus helper, add T17/T18/T19 and count updates, append README lines 90/119, rebuild tracked dist/animate-*.js. No change to animate.ts derivation, render/remark pass-through, public option fields, consumers, dependencies, release, or scheduling. Rollback scope is stated."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None; no hidden behavior decision found. Validation order (after non-string, before trim), exact error messages, XML 1.0 Char set, astral acceptance, lone-surrogate rejection, id fallback and preservation rules, and reserved suffix collision characterization are stated in Change summary, touchpoints, shapes, and tests. F1-F3 are test and verification expectation defects, not unstated product decisions."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Artifact docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md is a new untracked dated review-3 spec with frontmatter title, status: draft, date: 2026-12-21, and Supersedes review-2 at lines 1-6; review-2 remains status active and unchanged on disk; original spec bodies were not rewritten. No earlier challenge-artifact-spec-2026-12-21-accessible-inline-svg-names-review-3-round-* report exists, so this is round 1 (the review-change round-3 report is a different skill and cap reset was recorded). Only this report was written; spec, code, docs, and tracker state were not modified."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md T17 line 93 and XML 1.0 smoke check line 103. Trigger: a valid title containing an astral character ('Line\\tBreak 😀') is serialized by the existing dom-serializer call (src/animate.ts:3,605) as <title id=\"valid-xml-title\">Line\\tBreak &#128512;</title> and the aria-label path as &#128512;. Consequence: the spec says animate.ts needs no edit, so a correct implementation keeps numeric-reference serialization; T17's literal emoji substring assertion fails, and the line 103 smoke command prints 'true false ...' instead of expected 'true true ...', causing false test/verification failures and tempting an implementer to change serialization (breaking no-option output compatibility) or weaken assertions. Fix direction: update T17's valid-title expectation to the actual serialized form <title id=\"valid-xml-title\">Line\\tBreak &#128512;</title> (or assert title id plus '&#128512;'), and update the line 103 smoke check to test valid.includes('&#128512;') expected true (or expect false for raw emoji) while keeping xmllint, which passes on the numeric reference.",
+      "evidence": "Read-only Node runs at HEAD a494d795b7896d8cb3ad2461d8b536e61976e564 against dist/render.js: renderMermaidMotion('flowchart LR\\n A --> B', { id: 'xml-valid', title: 'Line\\tBreak 😀' }) returned '<title id=\"xml-valid-title\">Line\\tBreak &#128512;</title>'; extracted line 103 command printed 'true false false,false,false,false,false'; manual write of valid output then xmllint --noout exited 0; src/animate.ts:3 imports dom-serializer and line 605 calls serialize(doc, { xmlMode: true }); spec line 51 says src/animate.ts requires no edit.",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md Test cases T17 line 93 and Verification commands XML 1.0 smoke line 103"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md T18 line 94. Trigger: the second leading-vertical-tab check is phrased 'Repeat or include a second prefix check with \"Leading\\u000BTitle\"' without naming an idPrefix, fixture shape, or expected message. Consequence: an implementer may treat it as optional or choose arbitrary fixture/id values, leaving the pre-trim rejection through remark under-pinned and the test non-exact. Fix direction: specify a concrete second transform, for example a one-fence tree with remarkMermaidMotion({ idPrefix: 'leading-vt', title: '\\u000BLeading' }) asserting rejection with message containing 'mermaid-motion failed to render diagram leading-vt-0: title contains characters that are not valid in XML 1.0.'.",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md line 94 text 'Repeat or include a second prefix check with \"Leading\\u000BTitle\" to pin validation before trim through remark.'; src/remark.ts:39-45 wraps errors as 'mermaid-motion failed to render diagram ${id}: ${message}'; T18 first check uses idPrefix 'bad-xml' and title 'Bad\\u0000title'.",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md Test cases T18 line 94"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "summary": "Location: docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md XML 1.0 smoke check line 103. Trigger: the spec says 'additionally write valid output to /tmp/mm-xml-valid.svg and run xmllint --noout /tmp/mm-xml-valid.svg' but the smoke command only logs booleans and never writes the file, and no separate write command is given. Consequence: running the cited verification steps in order then xmllint fails because /tmp/mm-xml-valid.svg does not exist; the implementer must improvise the write step. Fix direction: include the write in the smoke command or provide an exact separate command, e.g. node --input-type=module -e \"import { renderMermaidMotion } from './dist/render.js'; import { writeFile } from 'node:fs/promises'; const valid = await renderMermaidMotion('flowchart LR\\n A --> B', { id: 'xml-valid', title: 'Line\\tBreak 😀' }); await writeFile('/tmp/mm-xml-valid.svg', valid)\" before running xmllint.",
+      "evidence": "docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md line 103; extracted line 103 command contains no writeFile or redirection; manual Node write of the valid output then xmllint --noout exited 0, confirming only the write step is missing.",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md Verification commands XML 1.0 smoke line 103"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The 2026-12-21 human decisions recorded in Source line 16 are authoritative settled input for XML 1.0-invalid title rejection and reserved ${id}-title documentation, extending the active plan without a new plan revision.",
+      "impact": "low",
+      "validation": "Plan frontmatter status active and plan challenge round 3 pass/proceed confidence 88 verified; review report S1/S2 open questions are answered at line 16; review-3 spec preserves review-2 behavior."
+    },
+    {
+      "text": "Post-implementation serialization leaves dom-serializer behavior unchanged, so astral characters continue to serialize as numeric character references rather than becoming raw UTF-8.",
+      "impact": "medium",
+      "validation": "Spec marks src/animate.ts as no edit; observed output from current dist/render.js uses &#128512;; only F1's expected assertions depend on this."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh round-1 challenge on 2026-12-21 at HEAD a494d795b7896d8cb3ad2461d8b536e61976e564 with untracked review-3 spec and review-change round-3 report. Read review-3 spec, active review-2 spec, active plan, plan challenge round-3 report, review-change round-3 report, review-2 spec challenge reports, src/options.ts, src/animate.ts, src/render.ts, src/remark.ts, src/index.ts, test/animate.test.ts, test/remark.test.ts, README.md, package.json, tsdown.config.ts, docs/agents/release.md, dist files, and git history for 712c706/ea015ec/a494d79. Ran read-only Node probes against current dist: line 102 smoke matched expected output; line 103 smoke and T17 valid-title expectation contradict actual numeric-reference serialization; T19 collision fixture reproduced; xmllint accepted manually written valid output; pack command produced absolute tarball path. Test counts verified (22 animate + 8 remark = 30 current; 33 after review-3). Three findings remain (one medium test/verification expectation mismatch, two low T18 clarity and missing write-command defects), so the spec is not clear for implementation yet. Risks: implementation pending; pack/install, consumer baseline builds, and manual Chrome accessibility-tree/reduced-motion QA are deferred validation steps; no missing required audits for spec review. Confidence would rise by correcting F1-F3 expectations and rechecking in a fresh round. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.confidence": 82,
+    "challenge.findings_total": 3,
+    "challenge.risks_open": 3,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 2
+  }
+}
