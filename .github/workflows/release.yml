@@ -1,0 +1,84 @@
+name: Release
+
+# A release is a v* tag push. The publish job authenticates to npm with OIDC
+# trusted publishing, so there is no NPM_TOKEN and npm attaches provenance
+# automatically.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    # Required reviewers gate this job. The tag push is the first key; the
+    # environment is the second.
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@dierkens.dev/mermaid-motion
+
+    permissions:
+      contents: read
+      # The permission npm trusted publishing needs for the OIDC exchange.
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      # Do not set registry-url: setup-node writes an empty _authToken line,
+      # which makes npm think auth is configured and skip the OIDC exchange.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Trusted publishing authenticates through the npm CLI, which must be
+      # >= 11.5.1.
+      - run: npm install -g npm@^11.5.1
+
+      # Guard 1: the tag must name the package version being published.
+      - name: Assert the tag matches package.json
+        run: |
+          set -euo pipefail
+          pkg="$(node -p "require('./package.json').version")"
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$pkg" != "$tag" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match package.json version ${pkg}"
+            exit 1
+          fi
+
+      # Guard 2: a release must come from main.
+      - name: Assert the tagged commit is on main
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::${GITHUB_REF_NAME} is not an ancestor of main"
+            exit 1
+          fi
+
+      # Prereleases go to next; final releases move latest.
+      - name: Choose the dist-tag
+        id: dist
+        run: |
+          set -euo pipefail
+          pkg="$(node -p "require('./package.json').version")"
+          case "$pkg" in
+            *-*) echo "tag=next" >> "$GITHUB_OUTPUT" ;;
+            *)   echo "tag=latest" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      # prepublishOnly runs pnpm check. Use npm publish directly for the OIDC
+      # exchange and to avoid pnpm's detached-HEAD git check.
+      - run: npm publish --access public --tag "${{ steps.dist.outputs.tag }}"
