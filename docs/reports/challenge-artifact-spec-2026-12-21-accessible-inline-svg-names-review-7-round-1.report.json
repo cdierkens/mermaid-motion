@@ -24,7 +24,7 @@
     {
       "id": "spec-shapes",
       "status": "pass",
-      "evidence": "Spec lines 48-56 are unchanged from review-6 and match current source: optional readonly title, validation order non-string then XML 1.0 before trim then trimmed-empty check, exact RangeError messages, DOM mutation shapes for usable id and idless/whitespace fallback, reserved ${id}-title collision, preserved native accTitle/accDescr output. No source or dist changed since b7d16ae (git diff b7d16ae HEAD touches only package.json, README.md, docs/agents/release.md, and docs specs/reports). Fresh pnpm test passed 2 files and 33 tests."
+      "evidence": "Spec lines 48-58 are unchanged from review-6 and match current source: optional readonly title, validation order non-string then XML 1.0 before trim then trimmed-empty check, exact RangeError messages, DOM mutation shapes for usable id and idless/whitespace fallback, reserved ${id}-title collision, preserved native accTitle/accDescr output. No source or dist changed since b7d16ae (git diff b7d16ae HEAD touches only package.json, README.md, docs/agents/release.md, and docs specs/reports). Fresh pnpm test passed 2 files and 33 tests."
     },
     {
       "id": "spec-tests",
@@ -34,7 +34,7 @@
     {
       "id": "spec-verification",
       "status": "pass",
-      "evidence": "Spec lines 86-94 verification commands remain scoped to @dierkens.dev/mermaid-motion, pack tarball dierkens.dev-mermaid-motion-0.1.0.tgz, scoped import @dierkens.dev/mermaid-motion/render, scoped npm view, and consumer baseline builds, with no stale HEAD pin. package.json:56 check script matches typecheck, test, build, format:check. Fresh pnpm test confirms 33 tests. Built-dist smoke, XML smoke, pack/install smoke, full pnpm check build, and consumer builds were not rerun here to avoid rewriting tracked dist, creating pack artifacts, or touching consumer checkouts; source, package, tests, and dist are unchanged since the passing verify-change report at 7b3bb44."
+      "evidence": "Spec lines 86-96 verification commands remain scoped to @dierkens.dev/mermaid-motion, pack tarball dierkens.dev-mermaid-motion-0.1.0.tgz, scoped import @dierkens.dev/mermaid-motion/render, scoped npm view, and consumer baseline builds, with no stale HEAD pin. package.json:56 check script matches typecheck, test, build, format:check. Fresh pnpm test confirms 33 tests. Built-dist smoke, XML smoke, pack/install smoke, full pnpm check build, and consumer builds were not rerun here to avoid rewriting tracked dist, creating pack artifacts, or touching consumer checkouts; source, package, tests, and dist are unchanged since the passing verify-change report at 7b3bb44."
     },
     {
       "id": "spec-docs",
