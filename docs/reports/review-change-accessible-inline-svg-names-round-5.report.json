@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "skill": "review-change",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "ticket-2-accessible-inline-svg-names (branch ticket-2-accessible-inline-svg-names, commit d3fe8055729db342e513dc62904b6f7efc6cacda)",
+  "outcome": "revise",
+  "recommendation": "revise",
+  "checks": [
+    {
+      "id": "head-match",
+      "status": "fail",
+      "evidence": "Commit identity matches d3fe8055729db342e513dc62904b6f7efc6cacda on branch ticket-2-accessible-inline-svg-names, but judge noted worktree had uncommitted docs/agents/release.md edit and untracked review-4 draft spec/challenge report at review time; those fixes are outside reviewed commit."
+    },
+    {
+      "id": "lenses-run",
+      "status": "pass",
+      "evidence": "All four required fresh-context lenses ran round 5 on scoped package rename d3fe805: behavior/plan no findings, security no findings, tests 2 findings, architecture 2 findings."
+    },
+    {
+      "id": "judge",
+      "status": "pass",
+      "evidence": "Independent judge merged duplicate F1, accepted F1-F3 with severity medium and disposition fix (confidence 95, 90, 95), verdict revise, overall confidence 90; cap round 1 of 3 since round 4 pass, not reached."
+    },
+    {
+      "id": "judge-rejections",
+      "status": "pass",
+      "evidence": "No findings rejected; duplicate stale active-spec import finding merged into F1."
+    },
+    {
+      "id": "behavior-plan-conformance",
+      "status": "pass",
+      "evidence": "Behavior lens found no supported defects in scoped package metadata/docs/imports."
+    },
+    {
+      "id": "architecture-maintainability",
+      "status": "fail",
+      "evidence": "Architecture lens found active spec review-3 pack/install command imports old unscoped package and release contract consumer post-check lacks dependency-key/import migration commands, allowing false pass."
+    },
+    {
+      "id": "tests-edge-cases",
+      "status": "fail",
+      "evidence": "Tests lens found active spec command fails module resolution against scoped tarball, and verify/release reports still pin b7d16ae and unscoped package identity with no current-HEAD scoped evidence."
+    },
+    {
+      "id": "security-data-safety",
+      "status": "pass",
+      "evidence": "Security lens found no supported defects in scoped public publish config, exports, credentials, or rollback/deprecation safety."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "location": "docs/specs/2026-12-21-accessible-inline-svg-names-review-3.md:105",
+      "summary": "fix: active spec pack/install smoke still imports 'mermaid-motion/render'. Trigger: run spec command after pnpm pack against scoped package at d3fe805. Consequence: module resolution fails because packed tarball only contains @dierkens.dev/mermaid-motion@0.1.0. Fix: activate superseding spec revision importing @dierkens.dev/mermaid-motion/render and record scoped tarball name; rerun smoke.",
+      "evidence": "package.json:2 is @dierkens.dev/mermaid-motion; pnpm pack produced dierkens.dev-mermaid-motion-0.1.0.tgz; scoped render import passed and unscoped import failed ERR_MODULE_NOT_FOUND."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "location": "docs/reports/verify-change-accessible-inline-svg-names.report.json:5,32; docs/reports/release-change-accessible-inline-svg-names.report.json:5",
+      "summary": "fix: verify and release reports pin commit b7d16ae and unscoped package identity. Trigger: rely on them as evidence at d3fe805 for scoped package. Consequence: no current-HEAD scoped verification or release readiness evidence and pack/install evidence claims old import. Fix: preserve b7d16ae reports as historical; add fresh verification and release reports at current HEAD using scoped name/import, publishConfig public, and clean temporary scoped install.",
+      "evidence": "Verify subject commit b7d16ae and command-pack-install-smoke imported mermaid-motion/render; release report subject b7d16ae and text named mermaid-motion@0.1.0; no scoped report existed at review."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "location": "docs/agents/release.md:12 (d3fe805); consumer manifests outside repo",
+      "summary": "fix: release contract post-release consumer signal lacks migration steps for scoped package. Trigger: run consumer verification at d3fe805. Consequence: consumers pin github:cdierkens/mermaid-motion#851fed3 and import unscoped paths; changing only dependency key leaves imports unresolved, while unchanged builds exercise old pins and falsely pass. Fix: add exact migration and verification commands changing both dependency keys and imports (or alias), pnpm install, builds, and clean temporary scoped install; rerun release readiness.",
+      "evidence": "dierkens.dev apps/dierkens.dev/package.json:23 and skills package.json:47 pin github:cdierkens/mermaid-motion#851fed3; astro.config.mjs:8 imports mermaid-motion/remark; render-workflow-diagram.ts:3 imports mermaid-motion/render; release contract d3fe805 lacked migration commands."
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Human decision to publish under @dierkens.dev scope is recorded in package.json/README/release contract; npm scope ownership/auth remains an open release audit.",
+      "impact": "medium",
+      "validation": "Fresh release readiness check must re-evaluate with valid npm auth/owner before approval."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "medium",
+    "basis": "Reviewed full branch at d3fe805 with four lenses and independent judge. Two medium findings on stale spec command and stale reports, one medium finding on consumer migration contract; no security/behavior defects. Cap round 1 of 3 since round 4 pass. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "review.round": 5,
+    "review.lenses": 4,
+    "review.findings_reported": 4,
+    "review.findings_accepted": 3,
+    "review.findings_rejected": 0,
+    "review.confidence": 90,
+    "review.audits_missing": 0,
+    "review.escalations": 0
+  }
+}
