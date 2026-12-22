@@ -1,6 +1,6 @@
 ---
 title: Accessible names for inline SVG diagrams (review 6)
-status: active
+status: superseded
 date: 2026-12-21
 Supersedes: docs/specs/2026-12-21-accessible-inline-svg-names-review-5.md
 ---

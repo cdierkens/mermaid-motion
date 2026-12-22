@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "skill": "challenge-artifact",
+  "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
+  "subject": "docs/specs/2026-12-21-accessible-inline-svg-names-review-7.md",
+  "outcome": "pass",
+  "recommendation": "proceed",
+  "checks": [
+    {
+      "id": "spec-plan-fit",
+      "status": "pass",
+      "evidence": "Read docs/specs/2026-12-21-accessible-inline-svg-names-review-7.md in full, the approved active plan docs/plans/2026-12-21-accessible-inline-svg-names.md (status active, 2026-12-21), and docs/reports/challenge-artifact-plan-2026-12-21-accessible-inline-svg-names-round-3.report.json (pass, proceed, confidence 88, findings_total 0). diff -u review-6 vs review-7 shows only frontmatter supersede/status, Source line 15 review-9 finding record, Change summary line 21, and touchpoint line 44. Review-7 traces ticket #2, the plan, the 2026-12-21 scoped-package human decision, and review-9 F1-F3 in docs/reports/review-change-accessible-inline-svg-names-round-9.report.json. Runtime behavior T1-T19 and 33 tests stay traced and unchanged."
+    },
+    {
+      "id": "spec-design-decisions",
+      "status": "pass",
+      "evidence": "No product, behavior, API, or scope decision is introduced. The only edits from review-6 restate the 2026-12-21 human scope decision, cite the existing round-9 report F1-F3, and update the release contract touchpoint to current working-tree wording already present in docs/agents/release.md. The release contract wording matches round-9 F2 (clean-tree/report-artifact commit gate in line 12) and F3 (pre-release token/2FA caveat lines 8 and 14); no new policy is invented in the spec."
+    },
+    {
+      "id": "spec-touchpoints",
+      "status": "pass",
+      "evidence": "Verified cited touchpoints against current files: src/options.ts isXml10Text lines 72-89 and optionalTitle lines 91-106; src/animate.ts applyAccessibleTitle lines 521-548; src/render.ts RenderMermaidMotionOptions lines 7-12 and renderMermaidMotion lines 21-34; src/remark.ts options lines 8-11, destructure line 20, render call lines 35-38, error wrap lines 39-46; src/index.ts re-exports; package.json:1-6 scoped name @dierkens.dev/mermaid-motion, version 0.1.0, publishConfig access public, files lines 33-35, exports lines 36-49, scripts lines 50-58 with prepublishOnly pnpm check; README.md lines 20,30,78,95 scoped specifiers and docs lines 90 and 119; tracked dist/animate-4a65f09b.js and dist/options-eace6b91.d.ts exist. docs/agents/release.md has 17 lines (wc -l = 17). Spec line 44 cites current 17-line contract line 8 pre-release authorization caveat, lines 9-10 exact temp install smoke, line 11 consumer migration, line 12 merge-before-publish order with report-artifact commit, clean-tree, origin-main checks and no-git-checks prohibition, line 14 verified cjdierkens owner and publish authorization/2FA caveat plus deprecate command. All match the file line by line."
+    },
+    {
+      "id": "spec-shapes",
+      "status": "pass",
+      "evidence": "Spec lines 48-56 are unchanged from review-6 and match current source: optional readonly title, validation order non-string then XML 1.0 before trim then trimmed-empty check, exact RangeError messages, DOM mutation shapes for usable id and idless/whitespace fallback, reserved ${id}-title collision, preserved native accTitle/accDescr output. No source or dist changed since b7d16ae (git diff b7d16ae HEAD touches only package.json, README.md, docs/agents/release.md, and docs specs/reports). Fresh pnpm test passed 2 files and 33 tests."
+    },
+    {
+      "id": "spec-tests",
+      "status": "pass",
+      "evidence": "Spec lines 62-82 enumerate T1-T19 matching test/animate.test.ts (24 cases: 21 it declarations plus it.each with 3 cases) and test/remark.test.ts (9 cases), total 33. Fresh pnpm test at this HEAD passed 2 files and 33 tests. Review-7 adds no tests and changes no test files."
+    },
+    {
+      "id": "spec-verification",
+      "status": "pass",
+      "evidence": "Spec lines 86-94 verification commands remain scoped to @dierkens.dev/mermaid-motion, pack tarball dierkens.dev-mermaid-motion-0.1.0.tgz, scoped import @dierkens.dev/mermaid-motion/render, scoped npm view, and consumer baseline builds, with no stale HEAD pin. package.json:56 check script matches typecheck, test, build, format:check. Fresh pnpm test confirms 33 tests. Built-dist smoke, XML smoke, pack/install smoke, full pnpm check build, and consumer builds were not rerun here to avoid rewriting tracked dist, creating pack artifacts, or touching consumer checkouts; source, package, tests, and dist are unchanged since the passing verify-change report at 7b3bb44."
+    },
+    {
+      "id": "spec-docs",
+      "status": "pass",
+      "evidence": "Docs and generated updates lines 98-105 remain accurate for scoped package.json, README specifiers, docs/agents/release.md, README reserved-suffix and title rows, and unchanged tracked dist from b7d16ae. Rollback line 109 uses git revert --no-edit b7d16ae..HEAD and remains valid: independently tested in a temporary clone with current HEAD 2f1b4d0 plus a simulated commit containing the uncommitted release.md edits, review-7 spec, review-8/9 reports, updated verify/release reports, and challenge reports. git revert --no-edit b7d16ae..HEAD exited 0, git diff b7d16ae..HEAD was empty, git status was clean, docs/specs review-3 was active, review-4 through review-7 specs were removed, and package.json restored to unscoped mermaid-motion. Range reverts every commit after b7d16ae newest-first so it stays valid as documentation commits are added."
+    },
+    {
+      "id": "spec-scope",
+      "status": "pass",
+      "evidence": "Review-7 is traceability-only. Working tree changes are docs/agents/release.md wording (17 lines, +2 lines net vs HEAD), modified docs/reports verify-change and release-change reports, untracked review-8/review-9/challenge-artifact-release reports, and the new review-7 spec. No src, test, package.json, README, or dist change exists beyond b7d16ae. Spec lines 21 and 23 state no source, package, test, or build output change beyond spec, release contract wording, and challenge/review records. No implementation or consumer work is smuggled in."
+    },
+    {
+      "id": "spec-gaps",
+      "status": "pass",
+      "evidence": "Open gaps is None. Round-9 F1 is resolved: line 44 replaces the stale 15-line/Unknown-ownership description with the current 17-line working-tree contract, verified cjdierkens owner, merge-before-publish order, and pre-release authorization caveat at lines 8 and 14. F2 is resolved by release.md line 12 (commit approved report artifacts before push, verify main matches origin/main and clean status, forbid --no-git-checks) and recorded in spec lines 21 and 44. F3 is resolved by release.md line 8 pre-release auth check and line 14 caveat, reflected in spec lines 15, 21, and 44. Prior review-5/6/7 findings remain traced. No hidden behavioral decisions or open gaps found."
+    },
+    {
+      "id": "spec-status",
+      "status": "pass",
+      "evidence": "Artifact docs/specs/2026-12-21-accessible-inline-svg-names-review-7.md has frontmatter title, status draft, date 2026-12-21, Supersedes docs/specs/2026-12-21-accessible-inline-svg-names-review-6.md. Review-6 remains status active and unmodified on disk; review-1 through review-5 are superseded; review-3 animated-spec rollback target still exists. No prior challenge-artifact-spec report exists for the review-7 artifact key, so this is round 1 with no revise streak. This pass does not activate the revision; only this round-1 report file was written and spec, code, docs, and tracker state were not modified."
+    }
+  ],
+  "findings": [],
+  "assumptions": [
+    {
+      "text": "The uncommitted docs/agents/release.md wording (17 lines), new review-7 spec, and report files are intended to be committed before the next review or release step; line refs in spec line 44 describe the working tree including the pre-release authorization caveat line.",
+      "impact": "low",
+      "validation": "They will produce diff b7d16ae..HEAD still doc-only; range rollback re-tested in a temp clone with all these files committed and reverted cleanly with empty diff against b7d16ae."
+    },
+    {
+      "text": "Modified verify-change and release-change reports in the working tree are allowed downstream report artifacts updated to HEAD 7b3bb44/2f1b4d0, not spec or product changes.",
+      "impact": "low",
+      "validation": "git status shows only docs/reports modifications plus release.md and untracked spec/reports; prior review-9 report already treated report modifications as allowed artifacts."
+    },
+    {
+      "text": "Prior passing pnpm check build, pack/install smoke, and consumer baseline builds remain valid evidence because no source, test, package, dist, or consumer contract file changed since the 7b3bb44 verify report except release contract wording.",
+      "impact": "low",
+      "validation": "git diff b7d16ae HEAD is doc and package-scope metadata only; fresh pnpm test passed 33 tests; release contract edits do not affect build/test behavior."
+    }
+  ],
+  "openQuestions": [],
+  "uncertainty": {
+    "level": "low",
+    "basis": "Fresh round-1 challenge on 2026-12-21 at HEAD 2f1b4d02c1ee4172383621422026e40bdab4032a on branch ticket-2-accessible-inline-svg-names with uncommitted release contract edits and untracked review-7 spec/reports. Read review-7 and review-6 specs, review-9/review-8/review-change and verify/release reports, active plan and its round-3 challenge, release contract in full, source files, tests, package.json, and README. Verified diff review-6 to review-7 is only traceability lines, release.md is 17 lines with all cited line refs matching, fresh pnpm test passes 33 tests, and temp-clone git revert --no-edit b7d16ae..HEAD exits 0 with empty diff against b7d16ae and active review-3 spec. Did not rerun pnpm check build, pack/install smoke, or consumer builds to avoid writing tracked dist, pack artifacts, or consumer checkouts; unchanged source/dist plus prior passing evidence support them. No findings, no missing audits, no open risks. No documented calibration exists for this skill version, model, and harness.",
+    "calibration": "uncalibrated"
+  },
+  "humanReview": {
+    "required": false,
+    "reasons": []
+  },
+  "metrics": {
+    "challenge.round": 1,
+    "challenge.confidence": 94,
+    "challenge.findings_total": 0,
+    "challenge.risks_open": 0,
+    "challenge.audits_missing": 0,
+    "challenge.checks": 10,
+    "challenge.checks_failed": 0
+  }
+}
