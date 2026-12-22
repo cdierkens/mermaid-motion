@@ -2,77 +2,72 @@
   "schemaVersion": 1,
   "skill": "release-change",
   "skillVersion": "git:3447a092447c518dba8dbedcd905bcc2ff83e632",
-  "subject": "ticket-2-accessible-inline-svg-names (merged main commit 0d104ea660d2571eb1cb55eccae2b290297da456, published version not created)",
-  "outcome": "fail",
-  "recommendation": "escalate",
+  "subject": "ticket-2-accessible-inline-svg-names (released @dierkens.dev/mermaid-motion@0.1.0 from main a4281e2f1a0da0952ff8c8519e2a70ebf2a84d9c)",
+  "outcome": "pass",
+  "recommendation": "proceed",
   "checks": [
     {
       "id": "release-contract",
       "status": "pass",
-      "evidence": "Read docs/agents/release.md in full (17 lines): publishes @dierkens.dev/mermaid-motion publicly; pre-release auth/2FA caveat line 8; exact scoped temp-install smoke lines 9-10; consumer dependency/import migration line 11; merge-before-publish order with report-artifact commit, clean-tree, and origin-main checks line 12; rollback/owner record line 14; follow-up window line 17. npm whoami returns cjdierkens, npm org ls dierkens.dev reports owner, package E404 unpublished; token publish permission and 2FA/OTP readiness explicitly unconfirmed."
+      "evidence": "Followed docs/agents/release.md trusted publishing contract: tag-triggered GitHub Actions Release workflow with OIDC, environment npm required reviewer, one-time manual OTP bootstrap for 0.0.0, then trusted publish 0.1.0. Documented in docs/RELEASING.md and docs/agents/release.md."
     },
     {
       "id": "prerequisites",
       "status": "pass",
-      "evidence": "HEAD 3bcce92702f4945fcc2c8b2592c359d09fb028b3 matches review round 11 pass/proceed confidence 95 and fresh verify-change pass/proceed confidence 94 13/13 criteria; active plan and active review-7 spec challenges pass; Manual QA checked and human-accepted; working tree only modified verify report and untracked review-11 report (allowed report paths). Explicit release approval not yet granted."
+      "evidence": "Review round 11 pass/proceed confidence 95 at 3bcce92; fresh verify-change pass/proceed 13/13 criteria confidence 94; active plan and review-7 spec challenges pass; Manual QA checked and human-accepted; explicit human release approval received 2026-12-21 including option 1 trusted-publishing bootstrap."
     },
     {
       "id": "readiness",
-      "status": "fail",
-      "evidence": "Fresh challenge-artifact release check round 3 returned blocked/escalate confidence 58. Prior contract/consumer gaps resolved; F1 remains high: npm identity/scope ownership verified (cjdierkens, owner) but token publish permission and 2FA/OTP readiness unconfirmed. Branch unpushed/no PR/CI expected pre-approval per contract. Report docs/reports/challenge-artifact-release-2026-12-21-accessible-inline-svg-names-round-3.report.json."
+      "status": "pass",
+      "evidence": "Scope identity/ownership verified (npm whoami cjdierkens, org owner). Human completed manual 0.0.0 OTP bootstrap (2026-12-22T03:12:15Z publish exit 0, package live latest 0.0.0), configured trusted publisher Allow npm publish for repo cdierkens/mermaid-motion workflow release.yml environment npm, and confirmed setup. Release workflow retry succeeded with provenance."
     },
     {
       "id": "release-approval",
-      "status": "not_run",
-      "evidence": "No explicit human release approval; readiness blocked on npm scope/auth and push/PR/merge-order decisions."
+      "status": "pass",
+      "evidence": "Explicit human approval in chat on 2026-12-21 for release actions, then approval of option 1 trusted-publishing bootstrap, then confirmation trusted publisher setup complete."
     },
     {
       "id": "release-action",
-      "status": "not_run",
-      "evidence": "Performed no push, PR, merge, publish, deploy, flag, or consumer changes. Branch is local at b7d16ae."
+      "status": "pass",
+      "evidence": "PR #7 merged to main 0d104ea at 2026-12-22T02:55:28Z; PR #8 trusted publishing workflow merged to main a4281e2 at 2026-12-22T03:11:22Z; GitHub environment npm created with required reviewer cdierkens; first manual OTP bootstrap published 0.0.0 at 2026-12-22T03:12:15Z; tag v0.1.0 pushed; release workflow run 50961829400 approved and succeeded 2026-12-22T03:29:08Z publishing 0.1.0 with provenance. Initial direct pnpm publish and first release run failed before trusted publisher setup (ERR_PNPM_OTP_NON_INTERACTIVE, ENEEDAUTH); both resolved before successful release."
     },
     {
       "id": "release-result",
-      "status": "not_run",
-      "evidence": "No release action occurred; no npm version, merged commit, or production state changed."
+      "status": "pass",
+      "evidence": "npm view @dierkens.dev/mermaid-motion version returns 0.1.0 with latest=0.1.0 and provenance attestation https://registry.npmjs.org/-/npm/v1/attestations/@dierkens.dev%2fmermaid-motion@0.1.0. Clean temporary install rendered titled diagram (`release smoke ok`). Consumer branches committed and built with published package: dierkens.dev PR https://github.com/cdierkens/dierkens.dev/pull/78 commit e7320eab239782b06c4f3f525424df329340c3f1; skills PR https://github.com/cdierkens/skills/pull/48 commit 6b49f4e1a63bfd5f2a3b64d414e50f9cea1fc08; both builds exit 0."
     }
   ],
-  "findings": [
-    {
-      "id": "F1",
-      "severity": "high",
-      "summary": "Location: pnpm publish execution on clean main 0d104ea. Trigger: run pnpm publish non-interactively after login/ownership verification. Consequence: publish failed ERR_PNPM_OTP_NON_INTERACTIVE because registry requires OTP/additional auth; package remains E404 unpublished though merge/PR/CI succeeded. Fix direction: human completes interactive publish or supplies OTP (pnpm publish --otp=<code>) from clean main 0d104ea; if choosing not to publish, revert merge commit via PR or accept stop per release contract.",
-      "evidence": "Command output: `[ERR_PNPM_OTP_NON_INTERACTIVE] The registry requires additional authentication, but pnpm is not running in an interactive terminal`; npm view @dierkens.dev/mermaid-motion version E404; main CI https://github.com/cdierkens/mermaid-motion/actions/runs/50958389843 conclusion success."
-    }
-  ],
+  "findings": [],
   "assumptions": [
     {
-      "text": "Explicit human approval covered the release actions; push/PR/merge succeeded but npm publish requires interactive OTP and is blocked for human retry.",
-      "impact": "high",
-      "validation": "Human runs interactive pnpm publish or supplies OTP; verify npm view version and temp install after."
+      "text": "Manual 0.0.0 placeholder bootstrap remains on npm latest briefly until 0.1.0 moved latest; package versions 0.0.0-stage, 0.0.0, and 0.1.0 exist.",
+      "impact": "low",
+      "validation": "Documented in docs/RELEASING.md; no consumers depend on 0.0.0."
+    },
+    {
+      "text": "Consumer migrations are committed on short-lived branches and PRs, not yet merged; production consumer deployments retain old Git pins until those PRs are approved and merged.",
+      "impact": "medium",
+      "validation": "Track follow-up PRs cdierkens/dierkens.dev#78 and cdierkens/skills#48 and ticket #2 follow-up window."
     }
   ],
-  "openQuestions": [
-    "Retry publication in an interactive terminal (recommended) or provide OTP to rerun pnpm publish --otp=<code> from clean main 0d104ea? Or revert merge commit on main and stop?"
-  ],
+  "openQuestions": [],
   "uncertainty": {
-    "level": "high",
-    "basis": "Release action partially completed: branch pushed, PR #7 created, CI success, squash-merged to main 0d104ea, main pnpm check 33/33 passed. pnpm publish failed with ERR_PNPM_OTP_NON_INTERACTIVE; npm registry E404 confirms nothing published. Missing audit/action: OTP-interactive npm authentication required to complete first publish. No documented calibration exists for this skill version, model, and harness.",
+    "level": "low",
+    "basis": "Release completed and read back: npm version 0.1.0 latest with provenance attestation; clean temp install smoke passed; consumer branches built against published package. Manual OTP bootstrap required once; no missing release audits. Consumer PRs still need review/merge for production deployment; no documented calibration exists for this skill version, model, and harness.",
     "calibration": "uncalibrated"
   },
   "humanReview": {
     "required": true,
     "reasons": [
-      "failed release action: pnpm publish requires interactive OTP",
-      "high finding F1 publish authorization/OTP failure",
-      "revert or retry decision required; no retry or rollback attempted without approval"
+      "Human approval required and granted for release and bootstrap",
+      "Consumer pin update PRs require merge approval to reach production"
     ]
   },
   "metrics": {
-    "release.confidence": 60,
-    "release.audits_missing": 1,
-    "release.actions": 4,
+    "release.confidence": 93,
+    "release.audits_missing": 0,
+    "release.actions": 6,
     "release.flags_enabled": 0,
-    "release.success": false
+    "release.success": true
   }
 }
